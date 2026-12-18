@@ -1,0 +1,176 @@
+---
+title: "Tuần 07 — Swing Nâng cao: JTable, Custom TableModel, Renderer & JTree"
+description: "Quý 1 • Tháng 2 (15/02/2027 – 20/02/2027)"
+sidebar:
+  label: "Tuần 07"
+  order: 7
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 2" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 15/02/2027 – 20/02/2027
+
+  **Trọng tâm Database:** Truy vấn dữ liệu bảng lớn, sắp xếp và lọc phối hợp DB & Bộ nhớ
+
+  **Trọng tâm Java GUI:** AbstractTableModel, DefaultTableCellRenderer, TableRowSorter, JComboBox Model, JTree
+
+  **Đầu ra:** Hiển thị và chỉnh sửa dữ liệu DB chuyên nghiệp trên JTable & JTree
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Core Java, Vol. II, 13th Ed. — Ch. 11 (11.8: Modal Dialogs & Data Exchange) & Ch. 12 (12.1: AbstractTableModel, 12.2: Sorting & Filtering Rows, 12.3: Cell Rendering & Editing, 12.4: JTree)
+- 2. Java Swing, 2nd Ed. — Ch. 7 (ComboBoxModel), Ch. 10 (Dialogs/FileChooser), Ch. 15–17 (Tables & Trees), Ch. 26 (Look & Feel)
+
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Core Java Vol. II Ch. 12.1–12.3 & Java Swing Ch. 15–16]: Xây dựng `BookTableModel extends AbstractTableModel` (gọi đúng `fireTableRows*`), kèm `CurrencyCellRenderer`, `StockStatusRenderer` và `TableRowSorter` (chuyển chỉ số qua `convertRowIndexToModel`).
+- BT2 [Core Java Vol. II Ch. 11.8, 12.4 & Java Swing Ch. 7, 17, 26]: Dựng cây danh mục đa cấp `JTree` từ cột `parent_id` lọc bảng bên phải, kết hợp hộp thoại modal `BookEditorDialog` và giao diện `FlatLaf`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 15/02/2027 (2h)
+
+**Mã buổi:** `M2-W07-D1` · **Chủ đề:** Giải phẫu `JTable` & Xây dựng Custom `AbstractTableModel` thay vì `DefaultTableModel`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 12 (12.1: Tables — A Simple Table, Table Models, AbstractTableModel)
+- 2. Java Swing, 2nd Ed. — Ch. 15 (Tables: Implementing AbstractTableModel & TableModelEvents)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 12 (12.1) & Java Swing — Ch. 15]: Viết `BookTableModel extends AbstractTableModel` trực tiếp quản lý `List<Book>` từ `BookDao`, cài đặt chuẩn `getRowCount()`, `getColumnCount()`, `getValueAt()`, `getColumnClass()`.
+- BT2 [Theo Java Swing — Ch. 15 (TableModelEvents)]: Viết các phương thức `addBook()`, `updateBook()`, `removeBook()` gọi đúng `fireTableRowsInserted()`, `fireTableRowsUpdated()`, `fireTableRowsDeleted()` thay vì nạp lại toàn bảng.
+
+**Đầu ra cần đạt:** Custom `BookTableModel` hiệu năng cao
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 16/02/2027 (2h)
+
+**Mã buổi:** `M2-W07-D2` · **Chủ đề:** Custom `TableCellRenderer` & `TableCellEditor` (Định dạng tiền tệ, ngày tháng, trạng thái màu)
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 12 (12.3: Cell Rendering and Editing — TableCellRenderer, TableCellEditor)
+- 2. Java Swing, 2nd Ed. — Ch. 15 (Custom Renderers & Editors) & Ch. 16 (Advanced Table Examples)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 12 (12.3) & Java Swing — Ch. 15–16]: Tạo `CurrencyCellRenderer` (căn phải, định dạng `#,### VNĐ`) và `StockStatusRenderer` tô màu xen kẽ (zebra striping) + bôi đỏ sách hết tồn kho/quá hạn.
+- BT2 [Theo Core Java Vol. II — Ch. 12 (12.3: Cell Editing)]: Ghi đè `isCellEditable()` và `setValueAt()` kết hợp Custom `TableCellEditor` cho phép sửa trực tiếp số lượng tồn kho trên ô `JTable` kèm kiểm tra số dương và lưu xuống DB.
+
+**Đầu ra cần đạt:** JTable hiển thị màu sắc trạng thái & chỉnh sửa inline
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 17/02/2027 (2h)
+
+**Mã buổi:** `M2-W07-D3` · **Chủ đề:** Sắp xếp & Lọc bảng với `TableRowSorter`, `RowFilter` và Xử lý chọn dòng (`ListSelectionListener`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 12 (12.2: Working with Rows and Columns — Sorting Rows, Filtering Rows, Row Selection)
+- 2. Java Swing, 2nd Ed. — Ch. 15 (Table Selection Models & Row/Model Index Conversion)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 12 (12.2: Sorting & Filtering Rows)]: Gắn `TableRowSorter<BookTableModel>` kết hợp `RowFilter.regexFilter()` lọc nhanh theo từ khóa và sắp xếp đúng theo kiểu `BigDecimal`/`LocalDate` (nhờ `getColumnClass()`).
+- BT2 [Theo Core Java Vol. II — Ch. 12 (12.2) & Java Swing — Ch. 15]: Lắng nghe `ListSelectionListener`, dùng `table.convertRowIndexToModel(viewRow)` để lấy chính xác đối tượng `Book` khi bảng đang sort/filter và đổ sang Form chi tiết.
+
+**Đầu ra cần đạt:** Giao diện Master-Detail mượt mà trên JTable
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 18/02/2027 (2h)
+
+**Mã buổi:** `M2-W07-D4` · **Chủ đề:** Tùy biến `JComboBox` (ComboBoxModel/Renderer) & `JTree` phân cấp danh mục
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 12 (12.4: Trees — Simple Trees, Node Enumeration, Rendering Tree Nodes)
+- 2. Java Swing, 2nd Ed. — Ch. 7 (Lists and Combo Boxes: ComboBoxModel & ListCellRenderer) & Ch. 17 (Trees: JTree, DefaultMutableTreeNode, TreeSelectionListener)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Swing — Ch. 7 (ComboBoxModel & ListCellRenderer)]: Đổ danh sách `Category` từ DB vào `JComboBox<Category>` dùng Custom `DefaultListCellRenderer` hiển thị tên thể loại nhưng vẫn giữ nguyên đối tượng `Category` (có ID).
+- BT2 [Theo Core Java Vol. II — Ch. 12 (12.4) & Java Swing — Ch. 17]: Dựng `JTree` từ bảng danh mục tự tham chiếu (`parent_id`) bằng `DefaultMutableTreeNode`, gắn `TreeSelectionListener` để bấm vào nhánh nào sẽ lọc `JTable` sách theo nhánh đó.
+
+**Đầu ra cần đạt:** JComboBox gắn Object + JTree phân cấp động từ DB
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 19/02/2027 (2h)
+
+**Mã buổi:** `M2-W07-D5` · **Chủ đề:** Custom Dialogs (`JDialog` modal), `JFileChooser` & Tạo Look & Feel hiện đại (FlatLaf)
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 11 (11.8: Dialog Boxes — Modal Dialogs, Data Exchange, File Choosers)
+- 2. Java Swing, 2nd Ed. — Ch. 10 (Dialogs & JFileChooser) & Ch. 26 (Look & Feel Concepts)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 11 (11.8: Data Exchange & Modal Dialogs)]: Thiết kế `BookEditorDialog extends JDialog` (modal) dùng chung cho Thêm mới và Chỉnh sửa sách, trả về trạng thái `isConfirmed()` và đối tượng `Book` đã cập nhật.
+- BT2 [Theo Java Swing — Ch. 10, 26]: Dùng `JFileChooser` chọn file ảnh bìa/CSV kết hợp cấu hình Look & Feel hiện đại bằng `FlatLaf` (`FlatLightLaf` / `FlatDarkLaf`) qua `UIManager.setLookAndFeel()`.
+
+**Đầu ra cần đạt:** Dialog Thêm/Sửa chuyên nghiệp + Giao diện FlatLaf
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 20/02/2027 (2h)
+
+**Mã buổi:** `M2-W07-D6` · **Chủ đề:** Ôn tập Tuần 7: Swing JTable/JTree + Hoàn thành 5 bài thực hành Tuần 7
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 12 (12.1–12.4: Tables & Trees Review)
+- 2. Java Swing, 2nd Ed. — Ch. 15–17 (Tables & Trees)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 12 (12.1–12.2) & Java Swing — Ch. 15]: Xây dựng thanh phân trang Swing (`Trang đầu`, `Trước`, `Sau`, `Cuối`, `Page X / Y`) phối hợp `LIMIT/OFFSET` nạp từng trang vào `BookTableModel`.
+- BT2 [Theo Core Java Vol. II — Ch. 12 & Java Swing — Ch. 15–17]: Hoàn thành 5 bài tập thực hành Tuần 7 (Sheet `Bai_Tap_Tuan_120`: W07-BT1..BT5).
+
+**Đầu ra cần đạt:** JTable có phân trang DB + 5/5 BT Tuần W07
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W07-BT1` | Java GUI | Trung bình | Tạo Custom `AbstractTableModel` hiển thị danh sách Sinh viên/Sách từ DB hỗ trợ thêm/sửa/xóa dòng không cần nạp lại toàn bộ bảng. | Gọi đúng các phương thức `fireTableRows*` |
+| `W07-BT2` | Java GUI | Trung bình | Viết Custom `TableCellRenderer` tô màu xen kẽ các dòng (Zebra Striping) và bôi đỏ các bản ghi đã quá hạn trả sách. | Màu sắc hiển thị chuẩn kể cả khi dòng đang được chọn |
+| `W07-BT3` | Java GUI | Trung bình | Cấu hình `TableRowSorter` cho phép sắp xếp đúng theo cột Ngày tháng và cột Giá tiền (số thực), kết hợp lọc theo ô tìm kiếm. | 100.000 đứng sau 20.000 (không sort theo bảng chữ cái) |
+| `W07-BT4` | Java GUI | Khá | Xây dựng `JTree` tải cây phòng ban đa cấp từ bảng SQL có cột `parent_id`, bấm vào nút nào lọc bảng bên phải theo phòng ban đó. | Hỗ trợ tối thiểu 3 cấp cha-con động từ DB |
+| `W07-BT5` | Tích hợp DB + GUI | Trung bình | Tạo hộp thoại `JDialog` modal dùng chung cho chức năng Thêm và Sửa, tích hợp giao diện `FlatLaf` sáng/tối. | Chặn thao tác cửa sổ chính khi đang mở dialog, cập nhật bảng ngay sau khi lưu |

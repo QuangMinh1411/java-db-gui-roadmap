@@ -1,0 +1,174 @@
+---
+title: "Tuần 18 — Quan hệ JPA/Hibernate, Xử lý LazyInitializationException & Bài toán N+1"
+description: "Quý 2 • Tháng 5 (03/05/2027 – 08/05/2027)"
+sidebar:
+  label: "Tuần 18"
+  order: 18
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 5" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 03/05/2027 – 08/05/2027
+
+  **Trọng tâm Database:** @OneToMany, @ManyToOne, @ManyToMany, LAZY vs EAGER, JOIN FETCH, EntityGraph
+
+  **Trọng tâm Java GUI:** Hiển thị dữ liệu quan hệ cha-con (Phòng ban - Nhân viên) trên JavaFX không lỗi Lazy
+
+  **Đầu ra:** Chế ngự hoàn toàn 2 lỗi kinh điển nhất của Hibernate trên Desktop: LazyInitializationException và N+1
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 7–9 (Associations: @OneToMany/@ManyToOne, orphanRemoval, @ManyToMany, @OneToOne/@MapsId), Ch. 12 (Fetch Plans & EntityGraph), Ch. 15 (Criteria API)
+- 2. High-Performance Java Persistence — Part II: Ch. 10 (Relationships Best Practices) & Ch. 14 (Fetching, LazyInitializationException & N+1 Query)
+
+- [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Java Persistence Ch. 7–9 & High-Performance Java Persistence Ch. 10]: Ánh xạ quan hệ 2 chiều `Department–Employee` (helper `addEmployee`/`removeEmployee`), tách N-N `Employee–Project` thành `ProjectAssignment`, và dùng `@MapsId` cho `EmployeeProfile`.
+- BT2 [Java Persistence Ch. 12, 15 & High-Performance Java Persistence Ch. 14]: Tái hiện và tiêu diệt triệt để `LazyInitializationException` + bài toán N+1 (51 → 1 query bằng `JOIN FETCH`/`@EntityGraph` qua Hibernate Statistics), kết hợp bộ lọc động Criteria API.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 03/05/2027 (2h)
+
+**Mã buổi:** `M5-W18-D1` · **Chủ đề:** Ánh xạ quan hệ `@ManyToOne` & `@OneToMany` (Hai chiều), `mappedBy`, Cascade & `orphanRemoval`
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 7 (Mapping Collections) & Ch. 8 (Mapping Entity Associations: @ManyToOne, @OneToMany, mappedBy, Cascade, orphanRemoval)
+- 2. High-Performance Java Persistence — Part II: Ch. 10 (Relationships: Bidirectional @OneToMany Best Practices)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 10 & Java Persistence — Ch. 8]: Ánh xạ quan hệ 2 chiều `Department (1) – Employee (N)` và `Employee (1) – Attendance (N)`, cài đặt cặp helper methods `addEmployee()` / `removeEmployee()` đồng bộ cả 2 phía.
+- BT2 [Theo Java Persistence with Spring Data & Hibernate — Ch. 8 (orphanRemoval)]: Cấu hình `cascade = CascadeType.ALL, orphanRemoval = true` cho danh sách chi tiết phụ cấp lương của nhân viên và kiểm chứng xóa bản ghi con khi gỡ khỏi list.
+
+**Đầu ra cần đạt:** Quan hệ 1-N đồng bộ 2 chiều chuẩn mực
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 04/05/2027 (2h)
+
+**Mã buổi:** `M5-W18-D2` · **Chủ đề:** Ánh xạ quan hệ `@ManyToMany` (Tách bảng trung gian thành Entity) & `@OneToOne` (`@MapsId`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 8–9 (Advanced Entity Associations: @OneToOne with Shared Primary Key / @MapsId, @ManyToMany with Intermediate Entity)
+- 2. High-Performance Java Persistence — Part II: Ch. 10 (The Best Way to Map @OneToOne with @MapsId & @ManyToMany)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence — Ch. 8–9 & High-Performance Java Persistence — Ch. 10]: Mô hình hóa quan hệ N-N giữa `Employee` và `Project` (có thêm thuộc tính `role`, `joinedDate`) bằng thực thể trung gian `ProjectAssignment` với 2 quan hệ `@ManyToOne`.
+- BT2 [Theo High-Performance Java Persistence — Ch. 10 (@MapsId)]: Ánh xạ `@OneToOne` giữa `Employee` và `EmployeeProfile` sử dụng `@MapsId` để chia sẻ chung khóa chính (loại bỏ cột FK dư và tiết kiệm 1 Index).
+
+**Đầu ra cần đạt:** Ánh xạ N-N có thuộc tính phụ & 1-1 tối ưu
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 05/05/2027 (2h)
+
+**Mã buổi:** `M5-W18-D3` · **Chủ đề:** Chiến lược tải `LAZY` vs `EAGER` & Giải quyết dứt điểm `LazyInitializationException` trên JavaFX
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 12 (Fetch Plans, Strategies, and Profiles: Lazy vs Eager Loading, Proxies & LazyInitializationException)
+- 2. High-Performance Java Persistence — Part II: Ch. 14 (Fetching: Why EAGER Is a Code Smell & Solving LazyInitializationException)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence — Ch. 12 & High-Performance Java Persistence — Ch. 14]: Tái hiện có chủ đích lỗi `LazyInitializationException` khi `TableView` JavaFX đọc `employee.getDepartment().getName()` sau khi `EntityManager` đã đóng.
+- BT2 [Theo High-Performance Java Persistence — Ch. 14]: Khắc phục triệt để bằng 2 giải pháp chuẩn (giữ nguyên `FetchType.LAZY` mặc định): (a) dùng `JOIN FETCH` trong JPQL và (b) trả về DTO Projection từ tầng Service.
+
+**Đầu ra cần đạt:** Xử lý sạch 100% `LazyInitializationException`
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 06/05/2027 (2h)
+
+**Mã buổi:** `M5-W18-D4` · **Chủ đề:** Phát hiện & Tiêu diệt bài toán **N+1 Query** với `JOIN FETCH`, `@EntityGraph` & `@BatchSize`
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part II: Ch. 14 (Fetching: Detecting & Fixing the N+1 Query Problem with JOIN FETCH, @EntityGraph & @BatchSize)
+- 2. Java Persistence with Spring Data and Hibernate — Ch. 12 (Fetch Strategies & Entity Graphs)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 14]: Bật Hibernate Statistics (`hibernate.generate_statistics=true`) để đo và chứng minh bài toán N+1 Query khi tải 50 Phòng ban kèm danh sách Nhân viên (sinh ra 51 câu SQL).
+- BT2 [Theo Java Persistence — Ch. 12 & High-Performance Java Persistence — Ch. 14]: Tối ưu truy vấn xuống còn đúng 1 câu SQL bằng `LEFT JOIN FETCH` và `@EntityGraph(attributePaths = "employees")`, so sánh lại bộ đếm câu lệnh.
+
+**Đầu ra cần đạt:** Giảm từ 51 truy vấn xuống 1 truy vấn duy nhất
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 07/05/2027 (2h)
+
+**Mã buổi:** `M5-W18-D5` · **Chủ đề:** Truy vấn động phức tạp bằng **Criteria API** / Specification cho bộ lọc tìm kiếm nhiều tiêu chí
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 15 (Creating Dynamic Queries with JPA Criteria API: CriteriaBuilder, CriteriaQuery, Root, Predicate)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 15 (Criteria API)]: Xây dựng bộ lọc Nhân sự đa tiêu chí động (Phòng ban, Khoảng lương từ–đến, Chức vụ, Ngày vào làm, Từ khóa) an toàn kiểu dữ liệu bằng JPA Criteria API.
+- BT2 [Theo Java Persistence with Spring Data & Hibernate — Ch. 15]: Ghép nối bộ lọc Criteria API vào thanh công cụ tìm kiếm JavaFX kèm phân trang chuẩn (kết hợp count query và data query).
+
+**Đầu ra cần đạt:** Bộ lọc động đa tiêu chí không cộng chuỗi SQL
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 08/05/2027 (2h)
+
+**Mã buổi:** `M5-W18-D6` · **Chủ đề:** Ôn tập Tuần 18: Associations/N+1/Criteria + Hoàn thành 5 bài thực hành Tuần 18
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 7–9, 12, 15
+- 2. High-Performance Java Persistence — Part II (Ch. 10, 14)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 14]: Kiểm toán toàn bộ câu lệnh SQL sinh ra bởi Hibernate trên màn hình Master-Detail Phòng ban – Nhân viên (xác nhận 0 lỗi Lazy, 0 lỗi N+1).
+- BT2 [Tổng hợp Tuần 18]: Hoàn thành 5 bài tập thực hành Tuần 18 (Sheet `Bai_Tap_Tuan_120`: W18-BT1..BT5).
+
+**Đầu ra cần đạt:** Tầng JPA sạch bóng N+1 + 5/5 BT Tuần W18
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W18-BT1` | Database / SQL | Trung bình | Cài đặt quan hệ `@OneToMany` / `@ManyToOne` 2 chiều kèm phương thức đồng bộ 2 đầu và kiểm thử `orphanRemoval = true`. | Xóa phần tử khỏi List tự động phát sinh câu `DELETE` tương ứng |
+| `W18-BT2` | Database / SQL | Trung bình | Ánh xạ quan hệ N-N giữa Nhân viên và Dự án bằng thực thể trung gian có thêm vai trò và ngày tham gia. | Không dùng `@ManyToMany` thuần khi bảng trung gian có cột dữ liệu |
+| `W18-BT3` | Tích hợp DB + GUI | Khá | Tái hiện lỗi `LazyInitializationException` trên JavaFX `TableView` và khắc phục triệt để bằng DTO Projection / `JOIN FETCH`. | Giữ toàn bộ quan hệ ở chế độ `FetchType.LAZY` |
+| `W18-BT4` | Kiến trúc & Tối ưu | Khá | Dùng Hibernate Statistics chứng minh lỗi N+1 Query (1 + N câu SQL) và tối ưu xuống đúng 1 câu SQL bằng `@EntityGraph`. | Số lượng SQL thực thi ghi nhận giảm từ &gt;20 xuống 1 |
+| `W18-BT5` | Database / SQL | Khá | Xây dựng bộ lọc tìm kiếm nhân viên động theo 5 điều kiện tùy chọn bằng JPA Criteria API. | Bỏ trống điều kiện nào tự động bỏ qua mệnh đề WHERE tương ứng |

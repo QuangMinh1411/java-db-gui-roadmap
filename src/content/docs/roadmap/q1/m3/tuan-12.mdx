@@ -1,0 +1,182 @@
+---
+title: "Tuần 12 — JavaFX Charts, Mini Project Tháng 3 & MILESTONE PROJECT QUÝ 1"
+description: "Quý 1 • Tháng 3 (22/03/2027 – 27/03/2027)"
+sidebar:
+  label: "Tuần 12"
+  order: 12
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 3" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 22/03/2027 – 27/03/2027
+
+  **Trọng tâm Database:** Tổng hợp truy vấn báo cáo phân tích đa chiều & Toàn vẹn dữ liệu Quý 1
+
+  **Trọng tâm Java GUI:** PieChart, BarChart, LineChart cập nhật động theo ObservableList & Tích hợp toàn diện Quý 1
+
+  **Đầu ra:** Hoàn thành Mini Project Tháng 3 (MP-03) & Milestone Project Quý 1 (QP-01: Phòng khám & Nhà thuốc)
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Mastering JavaFX 10 — Ch. 6 (Charts: PieChart, BarChart, LineChart)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 6 (Charts & Graphics)
+- 3. Tổng hợp Quý 1: Beginning DB Design Solutions (Ch. 5–8), Core Java Vol. II (Ch. 5), Head First Design Patterns (Ch. 12), Learn JavaFX 17 (Ch. 3–16)
+
+- [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+- [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+- [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Mastering JavaFX 10 Ch. 6 & Learn JavaFX 17 Ch. 13, 16]: Hoàn thiện `MP-03` (Tài chính Cá nhân) với `PieChart` (có `Tooltip` %) và `BarChart` 6 tháng tự cập nhật tức thì khi thêm/sửa/xóa giao dịch.
+- BT2 [Tổng hợp Quý 1 — Milestone QP-01]: Hoàn thiện Hệ thống Phòng khám & Nhà thuốc (8 bảng chuẩn 3NF, Master-Detail `TableView`, cảnh báo lô cận hạn) với thuật toán xuất kho FEFO trong 1 JDBC Transaction.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 22/03/2027 (2h)
+
+**Mã buổi:** `M3-W12-D1` · **Chủ đề:** Biểu đồ JavaFX (`PieChart`, `BarChart`, `LineChart`) tự động cập nhật từ dữ liệu DB
+
+**Sách &amp; mục cụ thể:**
+- 1. Mastering JavaFX 10 — Ch. 6 (Charts: PieChart, BarChart, LineChart, Styling & Interactivity)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 6 (Charts and Graphics)
+
+**Liên kết chính thức:**
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+  - [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Mastering JavaFX 10 — Ch. 6 & JavaFX 9 by Example — Ch. 6]: Dựng `PieChart` biểu diễn cơ cấu chi tiêu theo danh mục từ dữ liệu SQL `GROUP BY`, gắn `Tooltip` hiện chính xác số tiền và tỷ lệ % khi di chuột qua từng lát cắt.
+- BT2 [Theo Mastering JavaFX 10 — Ch. 6 (BarChart & XYChart.Series)]: Dựng `BarChart<String, Number>` gồm 2 `Series` so sánh Tổng Thu và Tổng Chi 6 tháng gần nhất, tự động cập nhật khi `ObservableList` thay đổi.
+
+**Đầu ra cần đạt:** Dashboard biểu đồ trực quan động
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 23/03/2027 (2h)
+
+**Mã buổi:** `M3-W12-D2` · **Chủ đề:** Mini Project Ôn tập Tháng 3: Ứng dụng Quản lý Tài chính Cá nhân (JavaFX + FXML + JDBC)
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 13, 16 (TableView & FXML)
+- 2. Mastering JavaFX 10 — Ch. 6 (Charts & Dashboard Integration)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 13, 16 & Mastering JavaFX 10 — Ch. 6]: Hoàn thiện Mini Project Tháng 3 (`MP-03`: Quản lý Tài chính Cá nhân) kết nối trọn vẹn 4 tab (Dashboard Charts, Giao dịch có ảnh hóa đơn, Chuyển tiền giữa Ví bằng Transaction, Cảnh báo vượt Ngân sách).
+- BT2 [Theo Learn JavaFX 17 — Ch. 3–5]: Kiểm thử tính phản ứng (reactivity): thêm/sửa/xóa một giao dịch bất kỳ đảm bảo số dư Ví, thẻ KPI `StatCard` và cả 2 biểu đồ tự cập nhật tức thì.
+
+**Đầu ra cần đạt:** Mini Project Tháng 3 (MP-03) hoàn chỉnh
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 24/03/2027 (2h)
+
+**Mã buổi:** `M3-W12-D3` · **Chủ đề:** MILESTONE PROJECT QUÝ 1 (Phòng khám & Nhà thuốc - Phần 1): Thiết kế ERD 3NF & Kiến trúc JavaFX + JDBC
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Ch. 5–8 (Case Study: Multi-Table 3NF Design)
+- 2. Head First Design Patterns, 2nd Ed. — Ch. 12 (MVC Architecture)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+  - [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Beginning DB Design Solutions — Ch. 5–8]: Khởi động Milestone Project Quý 1 (`QP-01`: Phòng khám & Nhà thuốc) — thiết kế ERD chuẩn 3NF gồm 8 bảng (`patients`, `doctors`, `appointments`, `medical_records`, `medicines`, `medicine_batches`, `prescriptions`, `invoices`) và chạy script DDL/Seed.
+- BT2 [Theo Head First Design Patterns — Ch. 12]: Khởi tạo cấu trúc dự án phân tầng chuẩn MVC (`ui/fxml`, `controller`, `service`, `dao`, `model`, `util`) với `DaoFactory` và `TransactionManager`.
+
+**Đầu ra cần đạt:** ERD + Schema DB + Khung dự án Milestone Quý 1
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 25/03/2027 (2h)
+
+**Mã buổi:** `M3-W12-D4` · **Chủ đề:** MILESTONE PROJECT QUÝ 1 (Phần 2): Xây dựng phân hệ Bệnh nhân, Lịch khám & Quản lý Kho thuốc (CRUD + Lọc)
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 13, 16 (Master-Detail TableView & FXML)
+- 2. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.4–5.5: JDBC CRUD & Dynamic Search)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 13, 16 & Core Java Vol. II — Ch. 5]: Xây dựng phân hệ Bệnh nhân & Lịch sử khám theo mẫu Master-Detail (chọn Bệnh nhân ở `TableView` trên, tự nạp danh sách hồ sơ khám ở bảng dưới).
+- BT2 [Theo Learn JavaFX 17 — Ch. 13 (Custom TableRow/Cell)]: Xây dựng màn hình Quản lý Kho thuốc theo Lô (`medicine_batches`), tô màu đỏ lô sắp hết hạn (&lt; 30 ngày) và màu vàng lô tồn kho dưới ngưỡng cảnh báo.
+
+**Đầu ra cần đạt:** Phân hệ Bệnh nhân & Kho thuốc chạy ổn định
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 26/03/2027 (2h)
+
+**Mã buổi:** `M3-W12-D5` · **Chủ đề:** MILESTONE PROJECT QUÝ 1 (Phần 3): Kê đơn, Xuất bán thuốc (JDBC Transaction) & Dashboard Doanh thu
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.9: JDBC Transactions)
+- 2. Mastering JavaFX 10 — Ch. 6 (Charts & Reporting Dashboard)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.9: Transactions)]: Cài đặt nghiệp vụ Kê đơn & Bán thuốc áp dụng thuật toán trừ kho FEFO (First Expired, First Out — xuất lô hết hạn sớm nhất trước, tự tách qua lô kế tiếp nếu thiếu) trong duy nhất 1 JDBC Transaction.
+- BT2 [Theo Mastering JavaFX 10 — Ch. 6]: Xây dựng màn hình Dashboard Phòng khám hiển thị doanh thu theo ngày/tháng (`BarChart`) và Top 5 thuốc bán chạy (`PieChart`).
+
+**Đầu ra cần đạt:** Hoàn thiện lõi nghiệp vụ & Dashboard Milestone Quý 1
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 27/03/2027 (2h)
+
+**Mã buổi:** `M3-W12-D6` · **Chủ đề:** Tổng kết Quý 1: Nghiệm thu Milestone Project Quý 1 (QP-01) & Hoàn thành 5 bài thực hành Tuần 12
+
+**Sách &amp; mục cụ thể:**
+- 1. Tổng hợp 11 Sách Quý 1 — Trọng tâm: Core Java Vol. II (Ch. 5), Beginning DB Design Solutions (Ch. 5–8), Learn JavaFX 17 (Ch. 3–16), SQL Performance Explained (Ch. 1–2, 6)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [SQL Performance Explained](https://sql-performance-explained.com/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Tổng hợp Quý 1 — Nghiệm thu QP-01]: Thực hiện kiểm thử End-to-End tối thiểu 20 kịch bản (gồm kiểm chứng trừ kho FEFO nhiều lô và rollback khi hết thuốc), hoàn thiện `README.md` + Video demo lên GitHub.
+- BT2 [Tổng hợp Tuần 12]: Hoàn thành 5 bài tập thực hành Tuần 12 (Sheet `Bai_Tap_Tuan_120`: W12-BT1..BT5).
+
+**Đầu ra cần đạt:** Hoàn tất Quý 1 (MP-03 + QP-01) + 5/5 BT Tuần W12
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W12-BT1` | Java GUI | Trung bình | Xây dựng Dashboard có cả `PieChart` và `BarChart` gắn `Tooltip` chi tiết và tự động đổi dữ liệu khi đổi bộ lọc Tháng/Năm. | Biểu đồ không bị chồng chữ, số liệu khớp 100% DB |
+| `W12-BT2` | Database / SQL | Trung bình | Viết 4 truy vấn báo cáo phân tích cho Milestone Project Quý 1 (Doanh thu theo bác sĩ, Top thuốc bán chạy, Lô thuốc sắp hết hạn, Tần suất khám). | Chạy nhanh và trả về đúng dữ liệu tổng hợp |
+| `W12-BT3` | Tích hợp DB + GUI | Nâng cao | Cài đặt thuật toán xuất thuốc theo FEFO (lô hết hạn sớm xuất trước) nằm trong 1 JDBC Transaction duy nhất cho Milestone Quý 1. | Tự động trừ qua nhiều lô nếu lô đầu không đủ, rollback nếu tổng tồn không đủ |
+| `W12-BT4` | Kiến trúc & Tối ưu | Khá | Kiểm tra chéo kiến trúc Milestone Project Quý 1: Đảm bảo phân tầng rõ ràng, đóng tài nguyên DB chuẩn và thông báo lỗi thân thiện. | Không có truy vấn SQL nằm trong FXML Controller |
+| `W12-BT5` | Tích hợp DB + GUI | Khá | Lập danh sách 20 ca kiểm thử đầu-cuối (End-to-End) cho Milestone Project Quý 1 và xác nhận 100% ca đạt yêu cầu. | Báo cáo test đầy đủ cho mọi luồng nghiệp vụ chính |

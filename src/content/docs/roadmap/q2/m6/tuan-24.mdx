@@ -1,0 +1,200 @@
+---
+title: "Tuần 24 — ĐỒ ÁN CUỐI KHÓA (CAPSTONE PROJECT): HỆ THỐNG DESKTOP ERP TOÀN DIỆN"
+description: "Quý 2 • Tháng 6 (14/06/2027 – 19/06/2027)"
+sidebar:
+  label: "Tuần 24"
+  order: 24
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 6" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 14/06/2027 – 19/06/2027
+
+  **Trọng tâm Database:** Tổng hợp toàn bộ: 3NF, Flyway, HikariCP, Spring Data JPA, Locking, Indexing, Testcontainers
+
+  **Trọng tâm Java GUI:** Tổng hợp toàn bộ: JavaFX MVVM, AtlantaFX/ControlsFX, Đa luồng, Charts, JasperReports, TestFX, jpackage
+
+  **Đầu ra:** BÀN GIAO ĐỒ ÁN CUỐI KHÓA (CAP-01): Desktop ERP hoàn chỉnh sẵn sàng triển khai thực tế
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Tổng hợp toàn bộ 20 Sách Tham khảo — Trọng tâm:
+- Beginning DB Design Solutions (Ch. 5–9) & Clean Architecture (Ch. 22)
+- Learn JavaFX 17 (Ch. 3–18) & Mastering JavaFX 10 (Ch. 6)
+- Java Persistence with Spring Data & Hibernate, High-Performance Java Persistence & Spring Start Here
+- JUnit in Action, SQL Performance Explained, Troubleshooting Java & Oracle jpackage Guide
+
+- [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+- [Clean Architecture](https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326)
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+- [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+- [Spring Start Here](https://www.manning.com/books/spring-start-here)
+- [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+- [SQL Performance Explained](https://sql-performance-explained.com/)
+- [Troubleshooting Java](https://www.manning.com/books/troubleshooting-java)
+- [Oracle JDK 21 Packaging Tool (jpackage) Guide](https://docs.oracle.com/en/java/javase/21/jpackage/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Clean Architecture + Spring/JPA + JavaFX MVVM]: Hoàn thiện trọn bộ 5 phân hệ Đồ án Cuối khóa (`CAP-01`: Mini Desktop ERP — 12+ bảng Flyway, RBAC/BCrypt, POS Optimistic Locking, Dashboard song song `CompletableFuture`, xuất PDF/Excel).
+- BT2 [JUnit in Action + SQL Performance Explained + Troubleshooting Java + jpackage]: Nghiệm thu chất lượng Production: Testcontainers + TestFX đạt &gt; 75% coverage, kiểm chứng `EXPLAIN ANALYZE`, chạy VisualVM 15 phút không rò rỉ bộ nhớ và phát hành bộ cài `v1.0.0`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 14/06/2027 (2h)
+
+**Mã buổi:** `M6-W24-D1` · **Chủ đề:** ĐỒ ÁN CUỐI KHÓA (Ngày 1): Phân tích yêu cầu, Kiến trúc Clean/MVVM & Lược đồ DB ERP (12+ bảng)
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Ch. 5–9 (Enterprise 3NF Schema Design)
+- 2. Clean Architecture — Ch. 22 (System Boundaries, Clean Architecture + MVVM)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+  - [Clean Architecture](https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Beginning DB Design Solutions Ch. 5–9 & Clean Architecture Ch. 22]: Khởi động Đồ án Cuối khóa (`CAP-01`: Mini Desktop ERP) — chốt đặc tả 5 phân hệ (Hệ thống/RBAC/AuditLog, Danh mục/Khách hàng/NCC, Kho hàng & Lô, Bán hàng POS, Công nợ & Báo cáo) và thiết kế ERD chuẩn 3NF 12+ bảng.
+- BT2 [Theo Clean Architecture Ch. 22 & Flyway Docs]: Khởi tạo repository `Mini-Desktop-ERP` cấu trúc 4 tầng Clean Architecture + MVVM, cấu hình sẵn Spring Boot Non-Web, JavaFX, HikariCP và chuỗi migration Flyway `V1..V4`.
+
+**Đầu ra cần đạt:** Bản thiết kế kiến trúc + ERD + Repo khởi tạo ERP
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 15/06/2027 (2h)
+
+**Mã buổi:** `M6-W24-D2` · **Chủ đề:** ĐỒ ÁN CUỐI KHÓA (Ngày 2): Hoàn thiện Phân hệ Hệ thống (Đăng nhập BCrypt, RBAC, AuditLog) & Danh mục
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 4, 14–15 (Spring Data JPA & Specifications)
+- 2. Spring Start Here — Ch. 3–5, 13 & OWASP Password Storage Cheat Sheet
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Spring Start Here & OWASP Cheat Sheet]: Hoàn thiện Phân hệ 1 (Đăng nhập BCrypt, Quản trị Người dùng/Vai trò/Quyền RBAC, ẩn/khóa menu FXML động và ghi `AuditLog` tự động).
+- BT2 [Theo Java Persistence — Ch. 4, 15]: Hoàn thiện Phân hệ 2 (Quản lý Sản phẩm kèm ảnh `BYTEA`, Khách hàng, Nhà cung cấp) có phân trang `Pageable` và bộ lọc động Criteria/Specification.
+
+**Đầu ra cần đạt:** Phân hệ RBAC & Danh mục hoạt động trơn tru
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 16/06/2027 (2h)
+
+**Mã buổi:** `M6-W24-D3` · **Chủ đề:** ĐỒ ÁN CUỐI KHÓA (Ngày 3): Hoàn thiện Phân hệ Kho hàng & Bán hàng POS Đa luồng (Locking + Transaction)
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part II: Ch. 13 (Batching) & Ch. 16 (Optimistic Locking)
+- 2. Learn JavaFX 17 — Ch. 17 (Service/Task) & Java Concurrency in Practice — Ch. 6, 9
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 16]: Hoàn thiện Phân hệ 3 & 4 (Nhập kho từ NCC theo lô, Tạo đơn hàng & Thanh toán POS trừ tồn kho bảo vệ bằng Optimistic Locking `@Version` trong `@Transactional`).
+- BT2 [Theo Learn JavaFX 17 — Ch. 17 & Java Concurrency in Practice — Ch. 9]: Tích hợp tìm kiếm sản phẩm Debounce 300ms, thanh toán và đồng bộ tồn kho trên `javafx.concurrent.Service` kèm `LoadingOverlay` đảm bảo Zero UI Freeze.
+
+**Đầu ra cần đạt:** Phân hệ Kho & Bán hàng xử lý đồng thời chuẩn xác
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 17/06/2027 (2h)
+
+**Mã buổi:** `M6-W24-D4` · **Chủ đề:** ĐỒ ÁN CUỐI KHÓA (Ngày 4): Dashboard Quản trị Trực quan & Hệ thống Xuất Báo cáo PDF/Excel
+
+**Sách &amp; mục cụ thể:**
+- 1. Mastering JavaFX 10 — Ch. 6 (Charts) & Core Java Vol. I — Ch. 12 (12.8: CompletableFuture)
+- 2. Apache POI & JasperReports Official Documentation
+
+**Liên kết chính thức:**
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Apache POI Spreadsheet Documentation](https://poi.apache.org/components/spreadsheet/)
+  - [JasperReports Official Documentation](https://community.jaspersoft.com/documentation/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Mastering JavaFX 10 Ch. 6 & Core Java Vol. I Ch. 12.8]: Hoàn thiện Phân hệ 5 (Dashboard ERP tải song song 4 chỉ số KPI — Doanh thu, Lợi nhuận, Tồn kho cảnh báo, Công nợ — bằng `CompletableFuture.allOf()` kèm Biểu đồ xu hướng 12 tháng).
+- BT2 [Theo JasperReports & Apache POI Docs]: Hoàn thiện xuất Hóa đơn bán hàng PDF tiếng Việt Unicode (JasperReports) và Báo cáo Kinh doanh tổng hợp Excel có công thức (Apache POI) trên luồng nền.
+
+**Đầu ra cần đạt:** Dashboard quản trị + Bộ báo cáo PDF/Excel hoàn chỉnh
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 18/06/2027 (2h)
+
+**Mã buổi:** `M6-W24-D5` · **Chủ đề:** ĐỒ ÁN CUỐI KHÓA (Ngày 5): Kiểm thử Tự động (JUnit/Testcontainers/TestFX), Profiling & Đóng gói `jpackage`
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. (Ch. 8, 11, 14–16), SQL Performance Explained (Ch. 7: EXPLAIN ANALYZE), Troubleshooting Java (Ch. 6–8) & Oracle JDK 21 jpackage Guide
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+  - [SQL Performance Explained](https://sql-performance-explained.com/)
+  - [Troubleshooting Java](https://www.manning.com/books/troubleshooting-java)
+  - [Oracle JDK 21 Packaging Tool (jpackage) Guide](https://docs.oracle.com/en/java/javase/21/jpackage/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action, SQL Performance Explained Ch. 7 & Troubleshooting Java Ch. 6–8]: Chạy trọn bộ JUnit + Mockito + Testcontainers + TestFX (đạt coverage &gt; 75%), kiểm tra `EXPLAIN (ANALYZE, BUFFERS)` cho các báo cáo chính và chạy VisualVM 15 phút xác nhận không rò rỉ bộ nhớ.
+- BT2 [Theo Oracle JDK 21 jpackage Guide]: Đóng gói bộ cài đặt `.exe`/`.msi`/`.dmg` phiên bản `v1.0.0` bằng `jlink` + `jpackage` và cài đặt thử thành công trên môi trường sạch.
+
+**Đầu ra cần đạt:** Bộ cài đặt ERP độc lập + Báo cáo Test/Profiling
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 19/06/2027 (2h)
+
+**Mã buổi:** `M6-W24-D6` · **Chủ đề:** BẢO VỆ & TỔNG KẾT LỘ TRÌNH 6 THÁNG: Bàn giao Đồ án Cuối khóa & Hoàn thành 5 BT Tuần 24
+
+**Sách &amp; mục cụ thể:**
+- 1. Tổng hợp toàn bộ 20 Sách Tham khảo (Trọng tâm: Core Java Vol. I–II, Beginning DB Design Solutions, Learn JavaFX 17, Java Concurrency in Practice, Java Persistence with Spring Data & Hibernate, High-Performance Java Persistence, Spring Start Here, JUnit in Action, Clean Architecture, Troubleshooting Java)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+  - [Clean Architecture](https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326)
+  - [Troubleshooting Java](https://www.manning.com/books/troubleshooting-java)
+
+**2 Bài tập áp dụng:**
+- BT1 [Tổng kết 6 Tháng — Bàn giao Đồ án Cuối khóa CAP-01]: Hoàn thiện Portfolio chuyên nghiệp trên GitHub (`README.md`, sơ đồ Clean Architecture & ERD, báo cáo Test/VisualVM, ảnh/video demo, link Release bộ cài `v1.0.0`).
+- BT2 [Tổng hợp Tuần 24]: Hoàn thành 5 bài tập tổng kết cuối khóa Tuần 24 (Sheet `Bai_Tap_Tuan_120`: W24-BT1..BT5).
+
+**Đầu ra cần đạt:** TỐT NGHIỆP LỘ TRÌNH 6 THÁNG + CAP-01 + 120/120 BT Tuần
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W24-BT1` | Database / SQL | Nâng cao | Kiểm toán toàn bộ lược đồ 12+ bảng, Flyway migrations, Index và `EXPLAIN ANALYZE` của Đồ án Cuối khóa (Desktop ERP). | Không còn truy vấn N+1 hay `Seq Scan` trên bảng lớn |
+| `W24-BT2` | Kiến trúc & Tối ưu | Nâng cao | Kiểm toán kiến trúc tổng thể Desktop ERP: Phân tách rõ Clean/MVVM, Spring Context, RBAC và xử lý ngoại lệ tập trung. | Mã nguồn sạch, dễ bảo trì và mở rộng thêm phân hệ mới |
+| `W24-BT3` | Testing & DevOps | Nâng cao | Chạy trọn bộ kiểm thử tự động (Unit + Testcontainers + TestFX) và kiểm tra VisualVM 15 phút vận hành liên tục không rò rỉ bộ nhớ. | Coverage &gt; 75%, RAM ổn định, không treo giao diện |
+| `W24-BT4` | Testing & DevOps | Khá | Đóng gói phiên bản Release v1.0.0 của Desktop ERP bằng `jpackage` và cài đặt thử nghiệm thành công trên môi trường sạch. | File cài đặt hoàn chỉnh, tự tạo shortcut và chạy ổn định |
+| `W24-BT5` | Kiến trúc & Tối ưu | Khá | Viết tài liệu kỹ thuật bàn giao (System Architecture, ERD, Hướng dẫn cài đặt & sử dụng, Video demo 5 phút) hoàn thiện Portfolio. | Hồ sơ dự án chuẩn chỉnh sẵn sàng giới thiệu doanh nghiệp/nhà tuyển dụng |

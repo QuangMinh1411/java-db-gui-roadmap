@@ -1,0 +1,181 @@
+---
+title: "Tuần 04 — Swing Layout Managers, Event Handling & Mini Project Ôn tập Tháng 1"
+description: "Quý 1 • Tháng 1 (25/01/2027 – 30/01/2027)"
+sidebar:
+  label: "Tuần 04"
+  order: 4
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 1" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 25/01/2027 – 30/01/2027
+
+  **Trọng tâm Database:** Hoàn thiện bộ truy vấn SQL & Kiểm tra toàn vẹn dữ liệu cho Mini Project Tháng 1
+
+  **Trọng tâm Java GUI:** BorderLayout, FlowLayout, GridLayout, GridBagLayout, ActionListener, Key/DocumentListener
+
+  **Đầu ra:** Hoàn thành Mini Project Tháng 1 (MP-01): Ứng dụng Quản lý Danh bạ & Ghi chú
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Core Java, Vol. II, 13th Ed. — Ch. 2 (2.4: Text Files), Ch. 10 (10.4: Event Handling, InputMap/ActionMap), Ch. 11 (11.2: Layout Management, 11.6: GridBagLayout)
+- 2. Java Swing, 2nd Ed. — Ch. 9 (JSplitPane, JTabbedPane), Ch. 11 (Layout Managers), Ch. 13 (Borders)
+- 3. Beginning Database Design Solutions, 2nd Ed. — Ch. 9–10
+- 4. Java: A Beginner's Guide, 9th Ed. — Ch. 16 (Swing Events)
+
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+- [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+- [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Core Java Vol. II Ch. 11.2, 11.6 & Java Swing Ch. 9, 11]: Thiết kế hoàn chỉnh giao diện `MP-01` (Danh bạ & Ghi chú) kết hợp `BorderLayout`, `JSplitPane`, `JTabbedPane` và Form co giãn bằng `GridBagLayout` (`GridBagConstraints`).
+- BT2 [Core Java Vol. II Ch. 10.4 & Java Swing Ch. 13]: Cài đặt lọc tức thì qua `DocumentListener`, phím tắt `Ctrl+N`/`Ctrl+S` qua `InputMap`/`ActionMap` và `InputValidator` bôi viền `LineBorder(Color.RED)` cho ô nhập sai.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 25/01/2027 (2h)
+
+**Mã buổi:** `M1-W04-D1` · **Chủ đề:** Swing Layout Managers cơ bản: `BorderLayout`, `FlowLayout`, `GridLayout`, `BoxLayout` & Lồng Panel
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 11 (11.2: Introduction to Layout Management: BorderLayout, FlowLayout, GridLayout)
+- 2. Java Swing, 2nd Ed. — Ch. 11 (Layout Managers: FlowLayout, BorderLayout, GridLayout, BoxLayout & Borders)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 11 (11.2) & Java Swing — Ch. 11]: Bố trí toàn bộ `MainFrame` bằng `BorderLayout` lồng ghép nhiều `JPanel` (North: tìm kiếm, West: danh mục nhóm, Center: danh sách liên hệ, South: nút thao tác).
+- BT2 [Theo Java Swing — Ch. 11 (BoxLayout & EmptyBorder)]: Căn chỉnh thanh nút bấm bằng `BoxLayout` kết hợp `Box.createHorizontalGlue()` và `BorderFactory.createEmptyBorder()` để giao diện thoáng, đều khi thay đổi kích thước.
+
+**Đầu ra cần đạt:** Bố cục màn hình đa vùng responsive khi kéo giãn
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 26/01/2027 (2h)
+
+**Mã buổi:** `M1-W04-D2` · **Chủ đề:** Làm chủ `GridBagLayout` & `JSplitPane` / `JTabbedPane` cho Form chuyên nghiệp
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 11 (11.6: The Grid Bag Layout: GridBagConstraints, weightx/weighty, fill, insets)
+- 2. Java Swing, 2nd Ed. — Ch. 9 (Internal Frames, Tabbed Panes & Split Panes) & Ch. 11 (GridBagLayout)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 11 (11.6) & Java Swing — Ch. 11]: Tái thiết kế `ContactFormPanel` bằng `GridBagLayout` sử dụng `GridBagConstraints` (`gridx`, `gridy`, `weightx`, `fill = HORIZONTAL`, `insets`) để nhãn thẳng hàng và ô nhập tự giãn ngang khi phóng to.
+- BT2 [Theo Java Swing — Ch. 9 (JSplitPane & JTabbedPane)]: Dùng `JSplitPane` chia đôi màn hình (trái: danh sách liên hệ, phải: `JTabbedPane` gồm 2 tab Chi tiết Liên hệ và Danh sách Ghi chú).
+
+**Đầu ra cần đạt:** Giao diện SplitPane + TabbedPane chuyên nghiệp
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 27/01/2027 (2h)
+
+**Mã buổi:** `M1-W04-D3` · **Chủ đề:** Event Handling chuyên sâu: `ActionListener`, `DocumentListener`, `KeyListener` & `WindowListener`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 10 (10.4: Event Handling, Semantic vs Low-Level Events, Action Interface, Keystrokes & InputMap/ActionMap)
+- 2. Java: A Beginner's Guide, 9th Ed. — Ch. 16 (Event Handling in Swing)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 10 (10.4) & Ch. 11 (11.3: DocumentListener)]: Gắn `DocumentListener` (`insertUpdate`, `removeUpdate`, `changedUpdate`) lên ô tìm kiếm để lọc danh sách liên hệ tức thì theo từng ký tự gõ.
+- BT2 [Theo Core Java Vol. II — Ch. 10 (10.4: WindowAdapter & Actions/KeyStrokes)]: Gắn `WindowAdapter` hỏi xác nhận lưu khi đóng cửa sổ và cấu hình phím tắt `Ctrl+N`, `Ctrl+S`, `Ctrl+F` thông qua `InputMap` và `ActionMap`.
+
+**Đầu ra cần đạt:** Cơ chế tìm kiếm tức thì và phím tắt trên GUI
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 28/01/2027 (2h)
+
+**Mã buổi:** `M1-W04-D4` · **Chủ đề:** Mini Project Ôn tập Tháng 1 (Phần 1): Xây dựng toàn bộ giao diện & Validation
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 10–11 (10.4: Event Handling, 11.2–11.8: Swing Components, Layouts & Dialogs)
+- 2. Java Swing, 2nd Ed. — Ch. 11 (Layout Managers) & Ch. 13 (Borders)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 11 & Java Swing — Ch. 11]: Hoàn thiện toàn bộ màn hình Mini Project Tháng 1 (`MP-01`: Quản lý Danh bạ & Ghi chú) với đủ thao tác Thêm/Sửa/Xóa/Lọc nhóm trên bố cục `JSplitPane` + `GridBagLayout`.
+- BT2 [Theo Java Swing — Ch. 13 (Borders) & Core Java Vol. II — Ch. 11 (11.3)]: Viết lớp `InputValidator` kiểm tra 5 quy tắc (rỗng, email, SĐT, độ dài, trùng tên) và đổi viền ô nhập sai sang `LineBorder(Color.RED)` kèm `ToolTipText` giải thích lỗi.
+
+**Đầu ra cần đạt:** UI hoàn chỉnh + Bộ kiểm tra hợp lệ dữ liệu
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 29/01/2027 (2h)
+
+**Mã buổi:** `M1-W04-D5` · **Chủ đề:** Mini Project Ôn tập Tháng 1 (Phần 2): Ghép nối dữ liệu In-Memory + Xuất/Nhập SQL & Kiểm thử
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Ch. 9–10 (Physical Design Verification & Data Integrity)
+- 2. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 2 (2.1, 2.4: Working with Files & Text Output)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Beginning DB Design Solutions — Ch. 9–10 & Core Java Vol. II — Ch. 2 (2.4)]: Ghép nối giao diện Swing với `InMemoryRepository` tuân thủ cấu trúc bảng 3NF; viết tính năng xuất dữ liệu ra file `export_inserts.sql` bằng `java.nio.file.Files`.
+- BT2 [Theo Beginning DB Design Solutions — Ch. 9–10]: Lập bảng 15 kịch bản kiểm thử biên (trùng email, ký tự `'`, xóa nhóm có liên hệ, chuỗi dài), chạy kiểm tra trên GUI và sửa triệt để lỗi.
+
+**Đầu ra cần đạt:** Mini Project Tháng 1 (MP-01) chạy hoàn chỉnh
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 30/01/2027 (2h)
+
+**Mã buổi:** `M1-W04-D6` · **Chủ đề:** Tổng kết Tháng 1: Nghiệm thu MP-01 & Hoàn thành 5 bài thực hành Tuần 4
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume I, 13th Ed. (Ch. 4–9) & Core Java, Volume II, 13th Ed. (Ch. 10–11)
+- 2. Beginning Database Design Solutions, 2nd Ed. (Ch. 1–10)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+
+**2 Bài tập áp dụng:**
+- BT1 [Tổng hợp Sách #2, #3, #5]: Đóng gói Mini Project Tháng 1 (`MP-01`) kèm file `README.md` có sơ đồ ERD chuẩn 3NF, ảnh chụp giao diện Swing và đẩy lên GitHub.
+- BT2 [Tổng hợp Tuần 4]: Hoàn thành 5 bài tập thực hành Tuần 4 (Sheet `Bai_Tap_Tuan_120`: W04-BT1..BT5) đạt đủ Acceptance Criteria.
+
+**Đầu ra cần đạt:** Hoàn tất Tháng 1 + MP-01 + 5/5 BT Tuần W04
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W04-BT1` | Java GUI | Trung bình | Tái thiết kế 1 form phức tạp bằng `GridBagLayout` sao cho khi phóng to cửa sổ, các ô nhập tự động giãn chiều ngang hợp lý. | Không bị vỡ layout hay che mất chữ khi resize |
+| `W04-BT2` | Java GUI | Trung bình | Kết hợp `JSplitPane` và `JTabbedPane` dựng giao diện xem danh sách bên trái và 2 tab chi tiết/lịch sử bên phải. | Thanh chia kéo giãn mượt mà, lưu tỷ lệ mặc định |
+| `W04-BT3` | Java GUI | Trung bình | Cài đặt cơ chế lọc tức thì (`DocumentListener`) và phím tắt `Ctrl+F` tự động focus vào ô tìm kiếm. | Gõ ký tự lọc ngay lập tức không cần bấm nút |
+| `W04-BT4` | Tích hợp DB + GUI | Trung bình | Viết bộ `InputValidator` kiểm tra 5 quy tắc (không rỗng, email, SĐT VN, ngày sinh hợp lệ, độ dài) hiển thị lỗi cạnh ô nhập. | Chặn lưu khi còn ít nhất 1 trường sai |
+| `W04-BT5` | Kiến trúc & Tối ưu | Khá | Rà soát và chuẩn hóa mã nguồn Mini Project Tháng 1 (tách lớp UI và lớp dữ liệu, bổ sung JavaDoc cho các phương thức chính). | Mã nguồn sạch, không chứa logic nghiệp vụ dài dòng trong Event Listener |

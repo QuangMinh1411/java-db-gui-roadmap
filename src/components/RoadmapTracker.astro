@@ -1,0 +1,569 @@
+---
+import data from '../data/roadmap.json';
+const baseUrl = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const seed = JSON.stringify(data).replace(/</g, '\\u003c');
+---
+
+<div class="rt-root" data-base={baseUrl}>
+  <div id="rt-kpis" class="rt-kpi-grid"></div>
+
+  <div class="rt-toolbar">
+    <div class="rt-tabs" role="tablist" aria-label="Chế độ xem Tracker">
+      <button type="button" data-tab="day" class="is-active">Ngày (144)</button>
+      <button type="button" data-tab="week">Tuần (24)</button>
+      <button type="button" data-tab="month">Tháng (6)</button>
+      <button type="button" data-tab="quarter">Quý &amp; 22 TC</button>
+      <button type="button" data-tab="assets">Dự án &amp; Sách</button>
+    </div>
+
+    <div class="rt-actions">
+      <button type="button" id="rt-export">Xuất JSON</button>
+      <label class="rt-btn-file">
+        Nhập JSON
+        <input type="file" id="rt-import" accept="application/json" hidden />
+      </label>
+      <button type="button" id="rt-reset" class="rt-danger">Xóa tiến độ</button>
+    </div>
+  </div>
+
+  <div id="rt-filter-bar" class="rt-filters" style="margin-bottom:0.85rem;">
+    <select id="rt-q-filter" aria-label="Lọc theo quý">
+      <option value="all">Mọi quý</option>
+      <option value="Q1">Quý 1</option>
+      <option value="Q2">Quý 2</option>
+    </select>
+    <select id="rt-m-filter" aria-label="Lọc theo tháng">
+      <option value="all">Mọi tháng</option>
+      <option value="M1">Tháng 1</option>
+      <option value="M2">Tháng 2</option>
+      <option value="M3">Tháng 3</option>
+      <option value="M4">Tháng 4</option>
+      <option value="M5">Tháng 5</option>
+      <option value="M6">Tháng 6</option>
+    </select>
+    <input type="search" id="rt-search" placeholder="Tìm mã buổi, chủ đề, SQL, JavaFX..." />
+  </div>
+
+  <div id="rt-view"></div>
+</div>
+
+<script is:inline type="application/json" id="rt-seed" set:html={seed}></script>
+
+<script is:inline>
+(() => {
+  const STORAGE_KEY = 'java-db-gui-roadmap-v1';
+  const root = document.querySelector('.rt-root');
+  const seedEl = document.getElementById('rt-seed');
+  if (!root || !seedEl) return;
+
+  const DATA = JSON.parse(seedEl.textContent || '{}');
+  const BASE = root.getAttribute('data-base') || '/';
+  const kpisEl = document.getElementById('rt-kpis');
+  const viewEl = document.getElementById('rt-view');
+  const filterBar = document.getElementById('rt-filter-bar');
+  const qSel = document.getElementById('rt-q-filter');
+  const mSel = document.getElementById('rt-m-filter');
+  const searchEl = document.getElementById('rt-search');
+
+  const esc = (s) =>
+    String(s ?? '').replace(/[&<>"']/g, (c) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;',
+    }[c]));
+  const linkOf = (href) => (href ? BASE + String(href).replace(/^\/+/, '') : '');
+  const pct = (a, b) => (b > 0 ? Math.min(100, Math.round((a / b) * 100)) : 0);
+  const fmtDate = (iso) => {
+    if (!iso) return '';
+    const [y, m, d] = iso.split('-');
+    return `${d}/${m}/${y}`;
+  };
+
+  function emptyState() {
+    return { sessions: {}, exercises: {}, projects: {}, books: {}, competencies: {} };
+  }
+
+  function loadState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+      return { ...emptyState(), ...(raw && typeof raw === 'object' ? raw : {}) };
+    } catch {
+      return emptyState();
+    }
+  }
+
+  let state = loadState();
+  let tab = 'day';
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch {}
+  }
+
+  function sEntry(id) {
+    return state.sessions[id] || { status: 'Chưa học', btDone: 0, actualHours: 0 };
+  }
+
+  function isProjScore(pId) {
+    const st = state.projects[pId] || 'Chưa bắt đầu';
+    return st === 'Đã hoàn thành' || st === 'Đã đóng gói' ? 1 : st === 'Đang thực hiện' ? 0.5 : 0;
+  }
+
+  function sumExCount(list) {
+    return list.reduce((acc, s) => acc + (Number(s.exerciseCount) || 0), 0);
+  }
+
+  function calcMonthPct(mKey) {
+    const mSessions = DATA.sessions.filter((s) => s.month === mKey);
+    const mEx = DATA.weeklyExercises.filter((e) => e.month === mKey);
+    const mBooks = DATA.books.filter((b) => b.month === mKey);
+    const mProj = DATA.projects.find((p) => p.level === 'month' && p.month === mKey);
+
+    const sDone = mSessions.filter((s) => sEntry(s.id).status === 'Hoàn thành').length;
+    const btDayTotal = sumExCount(mSessions);
+    const btDayDone = mSessions.reduce((acc, s) => acc + (Number(sEntry(s.id).btDone) || 0), 0);
+    const btWeekDone = mEx.filter((e) => state.exercises[e.id] === 'Hoàn thành').length;
+    const bDone = mBooks.filter((b) => state.books[b.id] === 'Hoàn thành').length;
+    const mpVal = mProj ? isProjScore(mProj.id) : 0;
+
+    const score =
+      0.35 * (mSessions.length ? sDone / mSessions.length : 0) +
+      0.20 * (btDayTotal ? btDayDone / btDayTotal : 0) +
+      0.20 * (mEx.length ? btWeekDone / mEx.length : 0) +
+      0.15 * mpVal +
+      0.10 * (mBooks.length ? bDone / mBooks.length : 0);
+
+    return {
+      score: Math.round(score * 100),
+      sDone,
+      sTotal: mSessions.length,
+      btDayDone,
+      btDayTotal,
+      btWeekDone,
+      btWeekTotal: mEx.length,
+      bDone,
+      bTotal: mBooks.length,
+      mpId: mProj ? mProj.id : '',
+      mpStatus: mProj ? (state.projects[mProj.id] || 'Chưa bắt đầu') : '',
+    };
+  }
+
+  function calcQuarterPct(qKey) {
+    const qSessions = DATA.sessions.filter((s) => s.quarter === qKey);
+    const qEx = DATA.weeklyExercises.filter((e) => e.quarter === qKey);
+    const qProjs = DATA.projects.filter((p) => p.quarter === qKey);
+    const qBooks = DATA.books.filter((b) => b.quarter === qKey);
+
+    const sDone = qSessions.filter((s) => sEntry(s.id).status === 'Hoàn thành').length;
+    const btDayTotal = sumExCount(qSessions);
+    const btDayDone = qSessions.reduce((acc, s) => acc + (Number(sEntry(s.id).btDone) || 0), 0);
+    const btWeekDone = qEx.filter((e) => state.exercises[e.id] === 'Hoàn thành').length;
+    const pVal = qProjs.reduce((acc, p) => acc + isProjScore(p.id), 0);
+    const bDone = qBooks.filter((b) => state.books[b.id] === 'Hoàn thành').length;
+
+    const score =
+      0.30 * (qSessions.length ? sDone / qSessions.length : 0) +
+      0.15 * (btDayTotal ? btDayDone / btDayTotal : 0) +
+      0.15 * (qEx.length ? btWeekDone / qEx.length : 0) +
+      0.30 * (qProjs.length ? pVal / qProjs.length : 0) +
+      0.10 * (qBooks.length ? bDone / qBooks.length : 0);
+
+    const qComp = DATA.competencies.filter((c) => c.quarter === qKey);
+    const compPts = qComp.reduce((acc, c) => {
+      const lv = state.competencies[c.id] || 'Chưa đạt';
+      return acc + (lv === 'Thành thạo' ? 2 : lv === 'Đang rèn luyện' ? 1 : 0);
+    }, 0);
+
+    return {
+      score: Math.round(score * 100),
+      sDone,
+      sTotal: qSessions.length,
+      btDayDone,
+      btDayTotal,
+      btWeekDone,
+      btWeekTotal: qEx.length,
+      pDone: qProjs.filter((p) => isProjScore(p.id) === 1).length,
+      pTotal: qProjs.length,
+      bDone,
+      bTotal: qBooks.length,
+      compPts,
+      compMax: qComp.length * 2,
+    };
+  }
+
+  function renderKPIs() {
+    const totalBtDay = sumExCount(DATA.sessions);
+    const totalBtWeek = DATA.weeklyExercises.length;
+    const totalBtAll = totalBtDay + totalBtWeek;
+    const totalProjs = DATA.projects.length;
+    const totalBooks = DATA.books.length;
+
+    const sDone = DATA.sessions.filter((s) => sEntry(s.id).status === 'Hoàn thành').length;
+    const btDayDone = DATA.sessions.reduce((acc, s) => acc + (Number(sEntry(s.id).btDone) || 0), 0);
+    const btWeekDone = DATA.weeklyExercises.filter((e) => state.exercises[e.id] === 'Hoàn thành').length;
+    const pDone = DATA.projects.filter((p) => isProjScore(p.id) === 1).length;
+    const bDone = DATA.books.filter((b) => state.books[b.id] === 'Hoàn thành').length;
+    const actualH = DATA.sessions.reduce((acc, s) => acc + (Number(sEntry(s.id).actualHours) || 0), 0);
+    const q1 = calcQuarterPct('Q1');
+    const q2 = calcQuarterPct('Q2');
+    const overall = Math.round((q1.score + q2.score) / 2);
+
+    const cards = [
+      { label: 'Tổng thể', val: `${overall}%`, p: overall, sub: `${actualH.toFixed(1)}/${DATA.meta.totalSessionHours}h buổi` },
+      { label: 'Buổi học', val: `${sDone}/${DATA.sessions.length}`, p: pct(sDone, DATA.sessions.length), sub: `Quý 1: ${q1.score}% • Quý 2: ${q2.score}%` },
+      { label: 'Bài tập', val: `${btDayDone + btWeekDone}/${totalBtAll}`, p: pct(btDayDone + btWeekDone, totalBtAll), sub: `Ngày: ${btDayDone}/${totalBtDay} • Tuần: ${btWeekDone}/${totalBtWeek}` },
+      { label: 'Dự án & Sách', val: `${pDone}/${totalProjs} DA • ${bDone}/${totalBooks}`, p: pct(pDone + bDone, totalProjs + totalBooks), sub: `Checklist: ${q1.compPts + q2.compPts}/${q1.compMax + q2.compMax} điểm` },
+    ];
+
+    kpisEl.innerHTML = cards
+      .map(
+        (c) => `
+      <div class="rt-card">
+        <div class="rt-kpi-top"><span>${esc(c.label)}</span><strong>${esc(c.val)}</strong></div>
+        <div class="rt-bar"><span style="width:${c.p}%"></span></div>
+        <div class="rt-kpi-sub">${esc(c.sub)}</div>
+      </div>`
+      )
+      .join('');
+  }
+
+  function matchesFilter(obj, text) {
+    const q = qSel.value;
+    const m = mSel.value;
+    const kw = (searchEl.value || '').trim().toLowerCase();
+    if (q !== 'all' && obj.quarter && obj.quarter !== q) return false;
+    if (m !== 'all' && obj.month && obj.month !== m) return false;
+    if (kw && !String(text || '').toLowerCase().includes(kw)) return false;
+    return true;
+  }
+
+  function renderDay() {
+    const rows = DATA.sessions.filter((s) => matchesFilter(s, `${s.id} ${s.weekLabel} ${s.topic} ${s.outcome}`));
+    if (!rows.length) {
+      viewEl.innerHTML = '<p class="rt-empty">Không có buổi học nào khớp bộ lọc.</p>';
+      return;
+    }
+    viewEl.innerHTML = `<div class="rt-list">${rows
+      .map((s) => {
+        const st = sEntry(s.id);
+        const done = st.status === 'Hoàn thành';
+        const maxBt = Number(s.exerciseCount) || 2;
+        const btOpts = Array.from({ length: maxBt + 1 }, (_, i) => i);
+        return `
+        <div class="rt-item ${done ? 'is-done' : ''}">
+          <div>
+            <div class="rt-badges">
+              <span class="rt-badge">${esc(s.id)}</span>
+              <span class="rt-badge">${esc(s.weekLabel)}</span>
+              <span class="rt-badge">${esc(s.dayLabel)} • ${fmtDate(s.plannedDate)}</span>
+              <span class="rt-badge">${s.plannedHours}h KH</span>
+            </div>
+            <div class="rt-title"><strong>${esc(s.topic)}</strong></div>
+            <div class="rt-meta">Đầu ra: ${esc(s.outcome)}</div>
+          </div>
+          <div class="rt-item-controls">
+            <select data-kind="session-status" data-id="${esc(s.id)}" aria-label="Trạng thái buổi học">
+              ${['Chưa học', 'Đang học', 'Hoàn thành', 'Dời lịch']
+                .map((opt) => `<option value="${opt}" ${st.status === opt ? 'selected' : ''}>${opt}</option>`)
+                .join('')}
+            </select>
+            <select data-kind="session-bt" data-id="${esc(s.id)}" aria-label="Số bài tập ngày đã xong">
+              ${btOpts.map((n) => `<option value="${n}" ${Number(st.btDone) === n ? 'selected' : ''}>${n}/${maxBt} BT</option>`).join('')}
+            </select>
+            <input type="number" step="0.5" min="0" max="12" value="${st.actualHours ?? 0}" data-kind="session-hr" data-id="${esc(s.id)}" aria-label="Giờ học thực tế" title="Giờ thực tế" />
+            <a class="rt-badge" href="${linkOf(s.href)}">Mở bài</a>
+          </div>
+        </div>`;
+      })
+      .join('')}</div>`;
+  }
+
+  function renderWeek() {
+    const weeks = DATA.weeks.filter((w) => matchesFilter(w, `${w.id} ${w.weekLabel} ${w.theme} ${w.milestone}`));
+    const htmlWeeks = weeks
+      .map((w) => {
+        const ws = DATA.sessions.filter((s) => s.week === w.id);
+        const wx = DATA.weeklyExercises.filter((e) => e.week === w.id);
+        const sDone = ws.filter((s) => sEntry(s.id).status === 'Hoàn thành').length;
+        const btDone = wx.filter((e) => state.exercises[e.id] === 'Hoàn thành').length;
+        const p = pct(sDone + btDone, ws.length + wx.length);
+        return `
+        <tr>
+          <td><a href="${linkOf(w.href)}"><strong>${esc(w.weekLabel)}</strong></a><div class="rt-meta">${fmtDate(w.startDate)} – ${fmtDate(w.endDate)}</div></td>
+          <td>${esc(w.theme)}</td>
+          <td>${sDone}/${ws.length}</td>
+          <td>${btDone}/${wx.length}</td>
+          <td><strong>${p}%</strong></td>
+        </tr>`;
+      })
+      .join('');
+
+    const exList = DATA.weeklyExercises.filter((e) => matchesFilter(e, `${e.id} ${e.category} ${e.difficulty} ${e.content}`));
+    const exRows = exList.length
+      ? exList
+          .map((e) => {
+            const st = state.exercises[e.id] || 'Chưa làm';
+            return `
+            <div class="rt-item ${st === 'Hoàn thành' ? 'is-done' : ''}">
+              <div>
+                <div class="rt-badges">
+                  <span class="rt-badge">${esc(e.id)}</span>
+                  <span class="rt-badge">${esc(e.category)}</span>
+                  <span class="rt-badge">${esc(e.difficulty)}</span>
+                </div>
+                <div class="rt-title">${esc(e.content)}</div>
+              </div>
+              <div class="rt-item-controls">
+                <select data-kind="exercise" data-id="${esc(e.id)}" aria-label="Trạng thái bài tập tuần">
+                  ${['Chưa làm', 'Đang làm', 'Hoàn thành']
+                    .map((opt) => `<option value="${opt}" ${st === opt ? 'selected' : ''}>${opt}</option>`)
+                    .join('')}
+                </select>
+                <a class="rt-badge" href="${linkOf(e.href)}">Xem tuần</a>
+              </div>
+            </div>`;
+          })
+          .join('')
+      : '<p class="rt-empty">Không có bài tập tuần nào khớp bộ lọc.</p>';
+
+    viewEl.innerHTML = `
+      <div class="rt-table-wrap" style="margin-bottom:1rem;">
+        <table class="rt-table">
+          <thead><tr><th>Tuần</th><th>Chủ đề trọng tâm</th><th>Buổi</th><th>BT Tuần</th><th>Tiến độ</th></tr></thead>
+          <tbody>${htmlWeeks || '<tr><td colspan="5" class="rt-empty">Không có tuần nào khớp bộ lọc.</td></tr>'}</tbody>
+        </table>
+      </div>
+      <h3>Danh sách ${DATA.weeklyExercises.length} bài tập tuần</h3>
+      <div class="rt-list">${exRows}</div>`;
+  }
+
+  function renderMonth() {
+    const months = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6'];
+    const rows = months
+      .map((m) => {
+        const c = calcMonthPct(m);
+        const q = Number(m.slice(1)) <= 3 ? 'Quý 1' : 'Quý 2';
+        return `
+        <tr>
+          <td><strong>Tháng ${m.slice(1)}</strong> (${q})</td>
+          <td>${c.sDone}/${c.sTotal}</td>
+          <td>${c.btDayDone}/${c.btDayTotal}</td>
+          <td>${c.btWeekDone}/${c.btWeekTotal}</td>
+          <td>${c.bDone}/${c.bTotal}</td>
+          <td>${esc(c.mpId)}: ${esc(c.mpStatus)}</td>
+          <td><strong>${c.score}%</strong></td>
+        </tr>`;
+      })
+      .join('');
+    viewEl.innerHTML = `
+      <div class="rt-table-wrap">
+        <table class="rt-table">
+          <thead><tr><th>Tháng</th><th>Buổi</th><th>BT Ngày</th><th>BT Tuần</th><th>Sách</th><th>Mini Project</th><th>Tiến độ TH</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <p class="rt-gate">Công thức chuẩn Excel: 35% Buổi + 20% BT Ngày + 20% BT Tuần + 15% Mini Project (Đang thực hiện = 50%) + 10% Sách tháng.</p>`;
+  }
+
+  function renderQuarter() {
+    const q1 = calcQuarterPct('Q1');
+    const q2 = calcQuarterPct('Q2');
+    const qRows = [
+      { key: 'Q1', label: 'Quý 1 (T1–T3)', c: q1 },
+      { key: 'Q2', label: 'Quý 2 (T4–T6)', c: q2 },
+    ]
+      .map(
+        ({ label, c }) => `
+        <tr>
+          <td><strong>${label}</strong></td>
+          <td>${c.sDone}/${c.sTotal}</td>
+          <td>${c.btDayDone}/${c.btDayTotal}</td>
+          <td>${c.btWeekDone}/${c.btWeekTotal}</td>
+          <td>${c.pDone}/${c.pTotal} DA • ${c.bDone}/${c.bTotal} sách</td>
+          <td><strong>${c.compPts}/${c.compMax}</strong></td>
+          <td><strong>${c.score}%</strong></td>
+        </tr>`
+      )
+      .join('');
+
+    const compRows = DATA.competencies
+      .map((c) => {
+        const lv = state.competencies[c.id] || 'Chưa đạt';
+        return `
+        <div class="rt-item ${lv === 'Thành thạo' ? 'is-done' : ''}">
+          <div>
+            <div class="rt-badges">
+              <span class="rt-badge">${esc(c.id)}</span>
+              <span class="rt-badge">${esc(c.quarterLabel)}</span>
+              <span class="rt-badge">${esc(c.group)}</span>
+            </div>
+            <div class="rt-title">${esc(c.criterion)}</div>
+          </div>
+          <div class="rt-item-controls">
+            <select data-kind="comp" data-id="${esc(c.id)}" aria-label="Mức độ đạt tiêu chí">
+              ${['Chưa đạt', 'Đang rèn luyện', 'Thành thạo']
+                .map((opt) => `<option value="${opt}" ${lv === opt ? 'selected' : ''}>${opt}</option>`)
+                .join('')}
+            </select>
+          </div>
+        </div>`;
+      })
+      .join('');
+
+    viewEl.innerHTML = `
+      <div class="rt-table-wrap">
+        <table class="rt-table">
+          <thead><tr><th>Quý</th><th>Buổi</th><th>BT Ngày</th><th>BT Tuần</th><th>Dự án &amp; Sách</th><th>Checklist</th><th>Tiến độ Quý</th></tr></thead>
+          <tbody>${qRows}</tbody>
+        </table>
+      </div>
+      <p class="rt-gate">Cổng sẵn sàng (Excel): Q1 → Q2 khuyến nghị ≥ 16/${q1.compMax} điểm Checklist (80%) + hoàn thành QP-01; tốt nghiệp ≥ 38/${q1.compMax + q2.compMax} điểm (85%) + phát hành CAP-01 v1.0.0.</p>
+      <h3>${DATA.competencies.length} Tiêu chí kiểm định năng lực đầu ra</h3>
+      <div class="rt-list">${compRows}</div>`;
+  }
+
+  function renderAssets() {
+    const pHtml = DATA.projects
+      .map((p) => {
+        const st = state.projects[p.id] || 'Chưa bắt đầu';
+        return `
+        <div class="rt-item ${isProjScore(p.id) === 1 ? 'is-done' : ''}">
+          <div>
+            <div class="rt-badges">
+              <span class="rt-badge">${esc(p.id)}</span>
+              <span class="rt-badge">${esc(p.levelLabel)}</span>
+              <span class="rt-badge">Hạn: ${fmtDate(p.deadline)} • ${p.suggestedHours}h</span>
+            </div>
+            <div class="rt-title"><strong>${esc(p.name)}</strong></div>
+          </div>
+          <div class="rt-item-controls">
+            <select data-kind="project" data-id="${esc(p.id)}" aria-label="Trạng thái dự án">
+              ${['Chưa bắt đầu', 'Đang thực hiện', 'Đã hoàn thành', 'Đã đóng gói']
+                .map((opt) => `<option value="${opt}" ${st === opt ? 'selected' : ''}>${opt}</option>`)
+                .join('')}
+            </select>
+            <a class="rt-badge" href="${linkOf(p.href)}">Rubric</a>
+          </div>
+        </div>`;
+      })
+      .join('');
+
+    const bHtml = DATA.books
+      .map((b) => {
+        const st = state.books[b.id] || 'Chưa đọc';
+        return `
+        <div class="rt-item ${st === 'Hoàn thành' ? 'is-done' : ''}">
+          <div>
+            <div class="rt-badges">
+              <span class="rt-badge">#${b.index}</span>
+              <span class="rt-badge">${esc(b.quarter)} / ${esc(b.month)}</span>
+              <span class="rt-badge">${esc(b.weeksApplied)}</span>
+            </div>
+            <div class="rt-title"><a href="${esc(b.url)}" target="_blank" rel="noopener"><strong>${esc(b.title)}</strong></a></div>
+            <div class="rt-meta">${esc(b.author)}</div>
+          </div>
+          <div class="rt-item-controls">
+            <select data-kind="book" data-id="${esc(b.id)}" aria-label="Trạng thái đọc sách">
+              ${['Chưa đọc', 'Đang đọc', 'Hoàn thành']
+                .map((opt) => `<option value="${opt}" ${st === opt ? 'selected' : ''}>${opt}</option>`)
+                .join('')}
+            </select>
+          </div>
+        </div>`;
+      })
+      .join('');
+
+    viewEl.innerHTML = `
+      <h3>${DATA.projects.length} Dự án (MP-01..06, QP-01..02, CAP-01)</h3>
+      <div class="rt-list" style="margin-bottom:1.25rem;">${pHtml}</div>
+      <h3>${DATA.books.length} Sách tham khảo</h3>
+      <div class="rt-list">${bHtml}</div>`;
+  }
+
+  function render() {
+    renderKPIs();
+    filterBar.style.display = tab === 'day' || tab === 'week' ? 'flex' : 'none';
+    if (tab === 'day') renderDay();
+    else if (tab === 'week') renderWeek();
+    else if (tab === 'month') renderMonth();
+    else if (tab === 'quarter') renderQuarter();
+    else renderAssets();
+  }
+
+  root.querySelectorAll('.rt-tabs button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      root.querySelectorAll('.rt-tabs button').forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      tab = btn.getAttribute('data-tab') || 'day';
+      render();
+    });
+  });
+
+  [qSel, mSel].forEach((el) => el.addEventListener('change', render));
+  searchEl.addEventListener('input', render);
+
+  viewEl.addEventListener('change', (e) => {
+    const t = e.target;
+    const kind = t.getAttribute('data-kind');
+    const id = t.getAttribute('data-id');
+    if (!kind || !id) return;
+
+    if (kind === 'session-status' || kind === 'session-bt' || kind === 'session-hr') {
+      const cur = { ...sEntry(id) };
+      if (kind === 'session-status') cur.status = t.value;
+      if (kind === 'session-bt') cur.btDone = Number(t.value);
+      if (kind === 'session-hr') cur.actualHours = Math.max(0, Number(t.value) || 0);
+      state.sessions[id] = cur;
+    } else if (kind === 'exercise') state.exercises[id] = t.value;
+    else if (kind === 'project') state.projects[id] = t.value;
+    else if (kind === 'book') state.books[id] = t.value;
+    else if (kind === 'comp') state.competencies[id] = t.value;
+
+    saveState();
+    render();
+  });
+
+  document.getElementById('rt-export').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `java-db-gui-progress-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('rt-import').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || '{}'));
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          state = { ...emptyState(), ...parsed };
+          saveState();
+          render();
+        }
+      } catch {
+        alert('File JSON sao lưu không hợp lệ.');
+      }
+    };
+    reader.readAsText(file);
+    e.target.value = '';
+  });
+
+  document.getElementById('rt-reset').addEventListener('click', () => {
+    if (confirm('Xóa toàn bộ trạng thái đã đánh dấu trên trình duyệt này?')) {
+      state = emptyState();
+      saveState();
+      render();
+    }
+  });
+
+  render();
+})();
+</script>

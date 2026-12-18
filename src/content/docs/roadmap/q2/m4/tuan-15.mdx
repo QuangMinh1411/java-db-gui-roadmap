@@ -1,0 +1,171 @@
+---
+title: "Tuần 15 — Connection Pooling (HikariCP), Database Migration (Flyway) & Nội tại CSDL"
+description: "Quý 2 • Tháng 4 (12/04/2027 – 17/04/2027)"
+sidebar:
+  label: "Tuần 15"
+  order: 15
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 4" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 12/04/2027 – 17/04/2027
+
+  **Trọng tâm Database:** HikariCP tuning, Flyway schema versioning, B-Tree Storage & Write-Ahead Log (WAL)
+
+  **Trọng tâm Java GUI:** Hiển thị trạng thái sức khỏe Pool kết nối & Tự động nâng cấp DB khi mở app
+
+  **Đầu ra:** Chuyển đổi hoàn toàn sang HikariCP + Flyway tự động hóa quản trị lược đồ DB
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. High-Performance Java Persistence — Part I: Ch. 1 (Schema Migrations) & Ch. 2 (Connection Management, HikariCP Sizing, Leak Detection & JMX Monitoring)
+- 2. Database Internals — Ch. 1–3 (Storage Engines, B-Tree Splits, Slotted Pages) & Ch. 5 (Transaction Processing, WAL, Recovery & MVCC)
+- 3. Flyway Official Documentation (Redgate)
+
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+- [Database Internals](https://www.oreilly.com/library/view/database-internals/9781492040330/)
+- [Flyway Official Documentation (Redgate)](https://documentation.red-gate.com/fd)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [High-Performance Java Persistence Part I & Flyway Docs]: Thay `DriverManager` bằng `HikariDataSource`, benchmark 1.000 truy vấn đa luồng, dựng màn hình `DB Health Monitor` (`HikariPoolMXBean`), kích hoạt `leakDetectionThreshold` và tích hợp Flyway (`V1..V3`).
+- BT2 [Database Internals — Ch. 2–3, 5]: Thực nghiệm so sánh dung lượng & tốc độ insert 200.000 dòng giữa khóa `BIGSERIAL` vs `UUID v4` (B-Tree page split), đồng thời truy vấn `ctid, xmin, xmax` minh họa MVCC & `VACUUM ANALYZE`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 12/04/2027 (2h)
+
+**Mã buổi:** `M4-W15-D1` · **Chủ đề:** Tại sao không dùng `DriverManager`? Cài đặt & Cấu hình Connection Pooling với **HikariCP**
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part I: Ch. 1 (Performance & Scaling) & Ch. 2 (Connection Management: DriverManager vs DataSource, Connection Pooling, HikariCP Sizing & Tuning)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Part I, Ch. 2 (Connection Pooling & HikariCP)]: Thay thế hoàn toàn `DriverManager` bằng `HikariDataSource`, cấu hình chuẩn các thông số `maximumPoolSize`, `minimumIdle`, `connectionTimeout`, `maxLifetime`, `leakDetectionThreshold`.
+- BT2 [Theo High-Performance Java Persistence — Part I, Ch. 2]: Viết benchmark chạy 1.000 truy vấn đơn luồng và 16 luồng song song so sánh thời gian thực thi giữa `DriverManager` và `HikariCP`.
+
+**Đầu ra cần đạt:** DataSource HikariCP + Bảng so sánh tốc độ
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 13/04/2027 (2h)
+
+**Mã buổi:** `M4-W15-D2` · **Chủ đề:** Phát hiện Connection Leak & Giám sát chỉ số Pool (HikariPoolMXBean) trên giao diện Quản trị
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part I: Ch. 2 (Connection Pool Monitoring, Leak Detection & JMX Metrics / HikariPoolMXBean)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Part I, Ch. 2]: Cố tình viết 1 hàm quên đóng `Connection`, bật `leakDetectionThreshold = 2000` (2 giây) để quan sát cảnh báo kèm Stack Trace chỉ đúng dòng code gây rò rỉ trong log.
+- BT2 [Theo High-Performance Java Persistence — Part I, Ch. 2 (Monitoring)]: Xây dựng cửa sổ nhỏ `DB Health Monitor` trên JavaFX đọc `HikariPoolMXBean` hiển thị theo thời gian thực số kết nối Active, Idle, Total và Threads Awaiting Connection.
+
+**Đầu ra cần đạt:** Công cụ giám sát HikariCP trực tiếp trên GUI
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 14/04/2027 (2h)
+
+**Mã buổi:** `M4-W15-D3` · **Chủ đề:** Quản lý phiên bản Lược đồ CSDL chuyên nghiệp với **Flyway** (`V1__init.sql`, `V2__add_index.sql`)
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part I: Ch. 1 (Schema Management & Automated Migrations)
+- 2. Flyway Official Documentation (Redgate) — Concepts: Versioned Migrations, Schema History Table & Java API
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Flyway Official Documentation (Redgate)](https://documentation.red-gate.com/fd)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Flyway Official Documentation (Java API)]: Tích hợp `flyway-core` (+ `flyway-database-postgresql`) vào Maven/Gradle và gọi `Flyway.configure().dataSource(hikariDs).load().migrate()` tự động khi ứng dụng Desktop khởi động.
+- BT2 [Theo Flyway Official Documentation (Versioned Migrations)]: Tạo chuỗi 3 tệp migration chuẩn (`V1__create_pos_tables.sql`, `V2__seed_products.sql`, `V3__add_version_column.sql`), chạy và kiểm tra bảng `flyway_schema_history`.
+
+**Đầu ra cần đạt:** Hệ thống Migration DB tự động bằng Flyway
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 15/04/2027 (2h)
+
+**Mã buổi:** `M4-W15-D4` · **Chủ đề:** Nội tại CSDL (Database Internals): Cấu trúc trang dữ liệu (Pages) & Cây **B-Tree**
+
+**Sách &amp; mục cụ thể:**
+- 1. Database Internals — Part I: Ch. 1 (Introduction and Overview: Memory vs Disk), Ch. 2 (B-Tree Basics: Ubiquitous B-Trees, Hierarchy, Splits & Merges) & Ch. 3 (File Formats: Slotted Pages)
+
+**Liên kết chính thức:**
+  - [Database Internals](https://www.oreilly.com/library/view/database-internals/9781492040330/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Database Internals — Ch. 2–3 (B-Tree Splits & Slotted Pages)]: Vẽ sơ đồ giải thích cơ chế tách trang (Page Split) trên B-Tree khi chèn khóa chính `UUID v4` ngẫu nhiên so với khóa tăng dần tuần tự `BIGSERIAL` / `UUID v7`.
+- BT2 [Theo Database Internals — Ch. 2–3]: Thực nghiệm tạo 2 bảng chứa 200.000 dòng trên PostgreSQL (1 bảng khóa `BIGSERIAL`, 1 bảng khóa `UUID` ngẫu nhiên), đo và so sánh thời gian insert và dung lượng bảng/index (`pg_total_relation_size`).
+
+**Đầu ra cần đạt:** Ghi chú kiến thức B-Tree + Thực nghiệm dung lượng
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 16/04/2027 (2h)
+
+**Mã buổi:** `M4-W15-D5` · **Chủ đề:** Nội tại CSDL: Cơ chế **Write-Ahead Log (WAL)**, Crash Recovery & MVCC
+
+**Sách &amp; mục cụ thể:**
+- 1. Database Internals — Part I: Ch. 5 (Transaction Processing and Recovery: Buffer Management, Write-Ahead Log / WAL, ARIES Recovery & MVCC)
+
+**Liên kết chính thức:**
+  - [Database Internals](https://www.oreilly.com/library/view/database-internals/9781492040330/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Database Internals — Ch. 5 (WAL & MVCC)]: Thực hành truy vấn các cột hệ thống ẩn `ctid, xmin, xmax` trên PostgreSQL trước và sau khi chạy `UPDATE` trong Transaction để chứng minh MVCC giúp luồng đọc không chặn luồng ghi.
+- BT2 [Theo Database Internals — Ch. 5]: Chạy cập nhật 50.000 lần trên cùng 1 tập bản ghi, quan sát `n_dead_tup` trong `pg_stat_user_tables` rồi chạy `VACUUM ANALYZE` để ghi nhận cơ chế thu hồi không gian.
+
+**Đầu ra cần đạt:** Thực nghiệm MVCC (`xmin`/`xmax`) trên PostgreSQL
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 17/04/2027 (2h)
+
+**Mã buổi:** `M4-W15-D6` · **Chủ đề:** Ôn tập Tuần 15: HikariCP/Flyway/DB Internals + Hoàn thành 5 bài thực hành Tuần 15
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part I (Ch. 1–2: HikariCP & Migrations)
+- 2. Database Internals — Ch. 1–3, 5 (B-Trees, WAL, MVCC)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Database Internals](https://www.oreilly.com/library/view/database-internals/9781492040330/)
+  - [Flyway Official Documentation (Redgate)](https://documentation.red-gate.com/fd)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence Part I & Flyway Docs]: Đóng gói module dùng chung `core-db` tích hợp sẵn `HikariDataSource` + `Flyway` + `TransactionTemplate` + `DB Health Monitor` để tái sử dụng cho mọi dự án sau.
+- BT2 [Tổng hợp Tuần 15]: Hoàn thành 5 bài tập thực hành Tuần 15 (Sheet `Bai_Tap_Tuan_120`: W15-BT1..BT5).
+
+**Đầu ra cần đạt:** Module `core-db` chuẩn Production + 5/5 BT Tuần W15
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W15-BT1` | Database / SQL | Trung bình | Cấu hình `HikariDataSource` tối ưu cho Desktop App và chạy bài đo so sánh hiệu năng mở/đóng 500 kết nối với `DriverManager`. | HikariCP nhanh hơn tối thiểu 5-10 lần |
+| `W15-BT2` | Database / SQL | Trung bình | Bật `leakDetectionThreshold` của HikariCP, tái hiện lỗi quên đóng `Connection` và chụp lại cảnh báo stack trace trong log. | Phát hiện chính xác dòng code gây rò rỉ kết nối |
+| `W15-BT3` | Database / SQL | Trung bình | Tạo chuỗi 3 file Flyway migration (tạo bảng, thêm cột mới, thêm index) và kiểm chứng tính bất biến checksum của Flyway. | App khởi động tự động nâng cấp schema sạch sẽ |
+| `W15-BT4` | Database / SQL | Khá | Thực nghiệm so sánh tốc độ chèn 100.000 dòng và dung lượng Index B-Tree giữa khóa chính `BIGSERIAL` và `UUID v4` ngẫu nhiên. | Ghi nhận số liệu dung lượng (MB) và giải thích hiện tượng Page Split |
+| `W15-BT5` | Database / SQL | Khá | Truy vấn các cột hệ thống `ctid, xmin, xmax` trên PostgreSQL trước và sau khi `UPDATE` để quan sát trực tiếp cơ chế MVCC. | Giải thích rõ cách WAL và MVCC đảm bảo tính nhất quán |

@@ -1,0 +1,221 @@
+---
+title: Hệ thống 9 Dự án thực hành
+description: 6 Mini Project tháng, 2 Milestone Project quý và 1 Đồ án cuối khóa Desktop ERP.
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 2
+---
+
+Tổng quỹ thời gian dự án gợi ý: **120 giờ**. Cập nhật trạng thái từng dự án tại trang [Tracker](../tracker/).
+
+<div id="mp-01" class="rt-anchor"></div>
+
+## MP-01 — Ứng dụng Quản lý Danh bạ & Ghi chú cá nhân
+
+- **Cấp độ:** Mini Project Ôn tập Tháng · **Quý:** Quý 1 · **Thời điểm:** Tháng 1 (Tuần 04)
+- **Deadline dự kiến:** 30/01/2027 · **Giờ gợi ý:** 8h
+- **Tech Stack:** Java 21+, Swing (BorderLayout, GridBagLayout, JSplitPane), PostgreSQL/MySQL (ERD 3NF, SQL DDL/DML/Views)
+
+### Yêu cầu chức năng &amp; Database
+- Thiết kế ERD chuẩn 3NF (Groups, Contacts, Notes, Tags, Contact_Tags).
+- Script tạo bảng, ràng buộc khóa ngoại, CHECK và 50+ bản ghi mẫu.
+- Bộ truy vấn JOIN, GROUP BY và 2 SQL Views thống kê.
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Giao diện Swing chuẩn EDT, bố cục đa vùng chuyên nghiệp.
+- Form nhập liệu đầy đủ có Validation (bôi viền đỏ lỗi).
+- Tìm kiếm thời gian thực (`DocumentListener`) và phím tắt (`Ctrl+N`, `Ctrl+S`).
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. ERD đạt chuẩn 3NF không dư thừa.
+- 2. Giao diện không vỡ khi phóng to/thu nhỏ.
+- 3. Vượt qua 15 test cases biên về nhập liệu.
+
+<div id="mp-02" class="rt-anchor"></div>
+
+## MP-02 — Phần mềm Quản lý Thư viện & Kho sách
+
+- **Cấp độ:** Mini Project Ôn tập Tháng · **Quý:** Quý 1 · **Thời điểm:** Tháng 2 (Tuần 08)
+- **Deadline dự kiến:** 27/02/2027 · **Giờ gợi ý:** 10h
+- **Tech Stack:** Java Swing + FlatLaf, JDBC thuần, DAO/Repository Pattern, MVC, Observer Pattern, PostgreSQL/MySQL
+
+### Yêu cầu chức năng &amp; Database
+- Kết nối JDBC an toàn chống 100% SQL Injection (`PreparedStatement`).
+- Quy trình Mượn/Trả sách và cộng/trừ tồn kho bằng JDBC Transaction (`commit`/`rollback`).
+- Gọi Stored Procedure tính phí phạt quá hạn (`CallableStatement`).
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Kiến trúc 3 tầng MVC (UI -&gt; Service -&gt; DAO), không rò rỉ `java.sql` lên UI.
+- Custom `AbstractTableModel`, `CellRenderer` tô màu trạng thái, `JTree` danh mục.
+- Đồng bộ đa màn hình bằng Observer Pattern + Xuất báo cáo CSV UTF-8.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Không rò rỉ kết nối JDBC.
+- 2. Lỗi giữa chừng khi mượn sách tự động rollback tồn kho.
+- 3. Phân trang và lọc trên `JTable` mượt mà.
+
+<div id="mp-03" class="rt-anchor"></div>
+
+## MP-03 — Ứng dụng Quản lý Tài chính Cá nhân Hiện đại
+
+- **Cấp độ:** Mini Project Ôn tập Tháng · **Quý:** Quý 1 · **Thời điểm:** Tháng 3 (Tuần 12)
+- **Deadline dự kiến:** 27/03/2027 · **Giờ gợi ý:** 10h
+- **Tech Stack:** JavaFX 21+, FXML, Scene Builder, CSS (Light/Dark Mode), Data Binding, ObservableList, Charts, JDBC
+
+### Yêu cầu chức năng &amp; Database
+- Đa ví tiền, Danh mục Thu/Chi, Giao dịch chuyển tiền nội bộ bằng Transaction.
+- Lưu và đọc ảnh hóa đơn (`BYTEA`/`BLOB`).
+- Tối ưu truy vấn phân trang (Keyset Pagination) và Index thời gian.
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Giao diện hiện đại tách biệt hoàn toàn bằng FXML + CSS (hỗ trợ đổi Light/Dark).
+- Dùng JavaFX Properties, Binding 2 chiều, `FilteredList` & `SortedList`.
+- Biểu đồ `PieChart` & `BarChart` tự cập nhật tức thì khi thêm/sửa giao dịch.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Chuyển đổi Light/Dark Mode mượt mà.
+- 2. Lưu/xem lại được ảnh hóa đơn từ DB.
+- 3. Biểu đồ và KPI khớp 100% dữ liệu thật.
+
+<div id="qp-01" class="rt-anchor"></div>
+
+## QP-01 — Hệ thống Quản lý Phòng khám & Nhà thuốc Toàn diện (Clinic & Pharmacy)
+
+- **Cấp độ:** Milestone Project Ôn tập Quý · **Quý:** Quý 1 · **Thời điểm:** Cuối Quý 1 (Tuần 12)
+- **Deadline dự kiến:** 27/03/2027 · **Giờ gợi ý:** 16h
+- **Tech Stack:** JavaFX 21+ (FXML, CSS, Charts), JDBC thuần, DAO/Service/MVC, PostgreSQL/MySQL, Keyset Pagination
+
+### Yêu cầu chức năng &amp; Database
+- Lược đồ 8+ bảng chuẩn 3NF: Bệnh nhân, Bác sĩ, Lịch hẹn, Hồ sơ khám, Thuốc, Lô thuốc, Đơn thuốc, Hóa đơn.
+- Kê đơn & Xuất bán thuốc trừ kho tự động theo nguyên tắc FEFO (hết hạn trước xuất trước) trong 1 JDBC Transaction.
+- Bộ SQL báo cáo doanh thu, Top thuốc bán chạy và cảnh báo lô sắp hết hạn.
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Tổng hợp toàn bộ kỹ năng Quý 1: Giao diện đa màn hình FXML/CSS chuyên nghiệp.
+- Màn hình Master-Detail bệnh nhân - lịch sử khám.
+- Cảnh báo màu trực quan cho thuốc cận hạn/tồn thấp + Dashboard biểu đồ.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Thuật toán xuất kho FEFO chuẩn xác qua nhiều lô.
+- 2. Vượt qua tối thiểu 20 ca kiểm thử End-to-End.
+- 3. Tài liệu ERD, kiến trúc MVC và demo đầy đủ trên GitHub.
+
+<div id="mp-04" class="rt-anchor"></div>
+
+## MP-04 — Hệ thống Bán hàng POS Đa quầy Xử lý Đồng thời
+
+- **Cấp độ:** Mini Project Ôn tập Tháng · **Quý:** Quý 2 · **Thời điểm:** Tháng 4 (Tuần 16)
+- **Deadline dự kiến:** 24/04/2027 · **Giờ gợi ý:** 12h
+- **Tech Stack:** JavaFX MVVM, HikariCP, Flyway, javafx.concurrent (Task/Service), Optimistic & Pessimistic Locking
+
+### Yêu cầu chức năng &amp; Database
+- Quản lý phiên bản lược đồ DB tự động bằng Flyway.
+- Thay thế hoàn toàn `DriverManager` bằng HikariCP + giám sát sức khỏe Pool.
+- Chống âm tồn kho bằng Optimistic Locking (cột `version`) khi nhiều quầy thanh toán cùng lúc.
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Nâng cấp kiến trúc lên chuẩn MVVM (ViewModel độc lập UI Controls).
+- Mở đồng thời nhiều cửa sổ Quầy thu ngân (`Stage`) dùng chung Pool.
+- Tác vụ chốt ca/xuất dữ liệu chạy nền có `ProgressBar`, `LoadingOverlay` và nút Hủy.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Vượt qua Stress Test 20 luồng thanh toán song song không âm kho.
+- 2. Xử lý `OptimisticLockException` thân thiện trên UI.
+- 3. Giao diện không bao giờ bị đơ (Zero UI Freeze).
+
+<div id="mp-05" class="rt-anchor"></div>
+
+## MP-05 — Phần mềm Quản lý Nhân sự & Tính lương Doanh nghiệp (HR & Payroll)
+
+- **Cấp độ:** Mini Project Ôn tập Tháng · **Quý:** Quý 2 · **Thời điểm:** Tháng 5 (Tuần 20)
+- **Deadline dự kiến:** 22/05/2027 · **Giờ gợi ý:** 12h
+- **Tech Stack:** JavaFX + AtlantaFX + ControlsFX, Spring Boot (Non-Web), Spring Data JPA / Hibernate, JasperReports, Apache POI
+
+### Yêu cầu chức năng &amp; Database
+- Ánh xạ đầy đủ quan hệ 1-N, N-N, Auditing, Soft Delete và `@Version` với Hibernate 6.
+- Loại bỏ 100% `LazyInitializationException` và lỗi `N+1 Query` bằng DTO Projection & `@EntityGraph`.
+- Batch Insert chấm công hàng loạt + Chốt bảng lương trong `@Transactional`.
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Tích hợp Spring Dependency Injection vào JavaFX Controller.
+- Giao diện thương mại sắc nét với AtlantaFX, Validation & Notifications của ControlsFX.
+- Xuất Phiếu lương PDF tiếng Việt (JasperReports) & Bảng lương Excel (Apache POI) ở luồng nền.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Xác nhận qua Hibernate Statistics không có N+1 Query.
+- 2. File PDF tiếng Việt & Excel có công thức SUM mở đẹp.
+- 3. Spring Context khởi tạo và đóng sạch cùng JavaFX.
+
+<div id="mp-06" class="rt-anchor"></div>
+
+## MP-06 — Module Kiểm thử Tự động, Bảo mật RBAC & Tối ưu Hiệu năng SQL
+
+- **Cấp độ:** Mini Project Ôn tập Tháng · **Quý:** Quý 2 · **Thời điểm:** Tháng 6 (Tuần 22)
+- **Deadline dự kiến:** 05/06/2027 · **Giờ gợi ý:** 10h
+- **Tech Stack:** JUnit 5, Mockito, Testcontainers (Docker PostgreSQL), TestFX, JaCoCo, BCrypt, EXPLAIN ANALYZE
+
+### Yêu cầu chức năng &amp; Database
+- Bảng phân quyền RBAC (`users`, `roles`, `permissions`), băm mật khẩu BCrypt và bảng `AuditLog`.
+- Phân tích `EXPLAIN (ANALYZE, BUFFERS)` cho 5 truy vấn báo cáo lớn nhất và tối ưu bằng Composite/Covering Index.
+- Integration Test chạy trên container PostgreSQL thật kết hợp Flyway.
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Ẩn/khóa tự động nút bấm và menu giao diện theo quyền người dùng đang đăng nhập.
+- Bộ kiểm thử giao diện tự động bằng TestFX mô phỏng thao tác người dùng thật.
+- Báo cáo JaCoCo Coverage + CI pipeline cơ bản.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Code coverage tầng Service & Repository đạt &gt; 75%.
+- 2. TestFX chạy xanh cho các luồng đăng nhập & CRUD chính.
+- 3. Báo cáo đo tốc độ cải thiện truy vấn trước/sau Index.
+
+<div id="qp-02" class="rt-anchor"></div>
+
+## QP-02 — Hệ thống Quản lý Chuỗi Cung ứng & Kho vận Đa chi nhánh (Multi-Branch Supply Chain)
+
+- **Cấp độ:** Milestone Project Ôn tập Quý · **Quý:** Quý 2 · **Thời điểm:** Cuối Quý 2 (Tuần 23)
+- **Deadline dự kiến:** 12/06/2027 · **Giờ gợi ý:** 18h
+- **Tech Stack:** JavaFX MVVM + AtlantaFX, Spring Boot + Spring Data JPA, HikariCP, Flyway, Clean Architecture, VisualVM, jpackage
+
+### Yêu cầu chức năng &amp; Database
+- Quản lý Kho trung tâm, Nhiều chi nhánh, Phiếu nhập/xuất và Phiếu điều chuyển kho nội bộ.
+- Kiểm soát đồng thời (Optimistic Locking + Transaction) khi điều chuyển hàng giữa các chi nhánh.
+- Tối ưu truy vấn báo cáo Xuất-Nhập-Tồn đa chi nhánh + Bộ Testcontainers đầy đủ.
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Áp dụng Clean Architecture tách biệt Domain khỏi JavaFX & Hibernate.
+- Giao diện MVVM đa luồng mượt mà, biểu đồ tồn kho theo chi nhánh, xuất báo cáo PDF/Excel.
+- Profiling bằng VisualVM đảm bảo không rò rỉ bộ nhớ & đóng gói bộ cài bằng `jpackage`.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Kiến trúc Clean Architecture rõ ràng, vượt qua Testcontainers & VisualVM.
+- 2. Tổng tồn kho toàn hệ thống luôn cân đối dưới tải đồng thời.
+- 3. File cài đặt `.exe`/`.msi`/`.dmg` chạy độc lập 1 click.
+
+<div id="cap-01" class="rt-anchor"></div>
+
+## CAP-01 — HỆ THỐNG QUẢN TRỊ DOANH NGHIỆP MINI (DESKTOP ERP SYSTEM)
+
+- **Cấp độ:** Đồ án Cuối khóa (Capstone) · **Quý:** Quý 2 · **Thời điểm:** Cuối Khóa (Tuần 24)
+- **Deadline dự kiến:** 19/06/2027 · **Giờ gợi ý:** 24h
+- **Tech Stack:** Full Stack Desktop: JDK 21/25, JavaFX + AtlantaFX + ControlsFX, MVVM + Clean Architecture, Spring Boot Non-Web, Spring Data JPA/Hibernate, HikariCP, Flyway, PostgreSQL, JasperReports, Apache POI, JUnit 5 + Testcontainers + TestFX, VisualVM, jlink & jpackage
+
+### Yêu cầu chức năng &amp; Database
+- 12+ bảng chuẩn 3NF quản trị bởi Flyway qua 5 phân hệ: (1) Hệ thống/RBAC/AuditLog, (2) Sản phẩm/Khách hàng/NCC, (3) Quản lý Kho & Lô hàng, (4) Bán hàng POS & Đơn hàng, (5) Công nợ & Báo cáo Tài chính.
+- Đảm bảo ACID Transaction, Optimistic Locking (`@Version`), Batch Processing, không N+1 Query, Index tối ưu theo `EXPLAIN ANALYZE`.
+- Mật khẩu BCrypt, cấu hình DB bảo mật (ENV/SSL).
+
+### Yêu cầu giao diện GUI &amp; Kiến trúc
+- Giao diện Desktop ERP hiện đại (Light/Dark Mode, Responsive, Icon Vector, Thông báo Toast).
+- Kiến trúc Clean Architecture + MVVM chuẩn mực, Spring DI cho mọi Controller/ViewModel.
+- Toàn bộ tác vụ nặng chạy bất đồng bộ (`Task`/`Service`, Debounce, `ProgressBar`, `LoadingOverlay`).
+- Dashboard tổng hợp KPI song song (`CompletableFuture`) + Xuất Hóa đơn PDF & Báo cáo Excel.
+- Đóng gói phát hành Release v1.0.0 độc lập bằng `jlink` + `jpackage`.
+
+### Tiêu chí nghiệm thu (Rubric)
+- 1. Hoàn thiện đủ 5 phân hệ nghiệp vụ chạy mượt không lỗi.
+- 2. Tự động hóa kiểm thử (JUnit + Testcontainers + TestFX) đạt coverage &gt; 75%.
+- 3. Kiểm chứng VisualVM 15 phút vận hành liên tục không Memory Leak.
+- 4. Cài đặt thành công bộ cài `.exe`/`.dmg` trên máy sạch.
+- 5. Hồ sơ Portfolio GitHub hoàn chỉnh (Architecture, ERD, README, Release, Video Demo).
+

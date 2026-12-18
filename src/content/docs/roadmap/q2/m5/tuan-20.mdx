@@ -1,0 +1,186 @@
+---
+title: "Tuần 20 — ControlsFX/AtlantaFX, Xuất Báo cáo PDF/Excel & Mini Project Ôn tập Tháng 5"
+description: "Quý 2 • Tháng 5 (17/05/2027 – 22/05/2027)"
+sidebar:
+  label: "Tuần 20"
+  order: 20
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 5" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 17/05/2027 – 22/05/2027
+
+  **Trọng tâm Database:** Truy vấn tổng hợp bảng lương, chấm công phục vụ báo cáo doanh nghiệp
+
+  **Trọng tâm Java GUI:** AtlantaFX Theme, ControlsFX (Validation, Notifications, SearchableComboBox), JasperReports & Apache POI
+
+  **Đầu ra:** Hoàn thành Mini Project Tháng 5 (MP-05): Phần mềm Quản lý Nhân sự & Tính lương xuất PDF/Excel
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Mastering JavaFX 10 — Ch. 4 (Styling & Custom Controls)
+- 2. Learn JavaFX 17 — Ch. 1 (HostServices) & Ch. 17 (Background Tasks)
+- 3. Java Persistence with Spring Data & Hibernate (Ch. 4, 14–15), High-Performance Java Persistence (Ch. 13), Spring Start Here (Ch. 13)
+- 4. Tài liệu chính thức: AtlantaFX, ControlsFX, Apache POI, JasperReports
+
+- [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+- [Spring Start Here](https://www.manning.com/books/spring-start-here)
+- [AtlantaFX Documentation (GitHub)](https://github.com/mkpaz/atlantafx)
+- [ControlsFX Official Documentation](https://controlsfx.github.io/)
+- [Apache POI Spreadsheet Documentation](https://poi.apache.org/components/spreadsheet/)
+- [JasperReports Official Documentation](https://community.jaspersoft.com/documentation/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Mastering JavaFX 10 Ch. 4 & AtlantaFX/ControlsFX Docs]: Áp dụng theme `PrimerLight`/`PrimerDark` của AtlantaFX, tích hợp `ValidationSupport`, `Notifications` và `SearchableComboBox` của ControlsFX vào `MP-05` (HR & Payroll).
+- BT2 [Learn JavaFX 17 Ch. 17 & Apache POI / JasperReports Docs]: Xây dựng `ExcelExportService` (Apache POI có công thức `SUM`, format tiền) và `PdfReportService` (JasperReports tiếng Việt Unicode) chạy trên `javafx.concurrent.Task` xuất Bảng lương & Phiếu lương.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 17/05/2027 (2h)
+
+**Mã buổi:** `M5-W20-D1` · **Chủ đề:** Nâng tầm giao diện JavaFX với **AtlantaFX** (Primer/Nord Themes) & **ControlsFX**
+
+**Sách &amp; mục cụ thể:**
+- 1. Mastering JavaFX 10 — Ch. 4 (Styling & Custom Controls)
+- 2. AtlantaFX Documentation (GitHub: Primer/Nord Themes) & ControlsFX Official Documentation (ValidationSupport, Notifications, SearchableComboBox)
+
+**Liên kết chính thức:**
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+  - [AtlantaFX Documentation (GitHub)](https://github.com/mkpaz/atlantafx)
+  - [ControlsFX Official Documentation](https://controlsfx.github.io/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo AtlantaFX Documentation & Mastering JavaFX 10 — Ch. 4]: Áp dụng bộ giao diện `Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet())` kèm nút đổi mượt sang `PrimerDark` cho ứng dụng Nhân sự.
+- BT2 [Theo ControlsFX Official Documentation]: Tích hợp `ValidationSupport` (gắn validator bắt buộc/email/số dương), `SearchableComboBox` chọn Phòng ban và `Notifications` (Toast thông báo góc màn hình) cho Form Nhân viên.
+
+**Đầu ra cần đạt:** Giao diện hiện đại chuẩn ứng dụng thương mại
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 18/05/2027 (2h)
+
+**Mã buổi:** `M5-W20-D2` · **Chủ đề:** Xuất báo cáo Excel chuyên nghiệp (`.xlsx`) bằng **Apache POI** trên luồng nền
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 17 (Background Tasks & FileChooser)
+- 2. Apache POI Spreadsheet Documentation (XSSFWorkbook, CellStyle, Formulas & Auto-Sizing)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Apache POI Spreadsheet Documentation](https://poi.apache.org/components/spreadsheet/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Apache POI Spreadsheet Documentation]: Xây dựng `ExcelExportService` dùng `XSSFWorkbook` xuất Bảng lương tổng hợp tháng (`.xlsx`) có style tiêu đề, kẻ viền, định dạng tiền `#,##0`, công thức `SUM(...)` tự tính tổng và tự co giãn độ rộng cột.
+- BT2 [Theo Learn JavaFX 17 — Ch. 17]: Gắn `FileChooser` và chạy `ExcelExportService` trên `javafx.concurrent.Task`, hiển thị `Notifications` kèm đường dẫn mở file khi hoàn tất.
+
+**Đầu ra cần đạt:** Tính năng xuất Bảng lương Excel đẹp mắt
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 19/05/2027 (2h)
+
+**Mã buổi:** `M5-W20-D3` · **Chủ đề:** Thiết kế & Xuất Phiếu lương / Hóa đơn PDF chuyên nghiệp bằng **JasperReports** (hoặc OpenPDF)
+
+**Sách &amp; mục cụ thể:**
+- 1. JasperReports Official Documentation (JRXML Templates, JRBeanCollectionDataSource, Unicode Fonts & PDF Export)
+- 2. Learn JavaFX 17 — Ch. 1 (HostServices.showDocument) & Ch. 17 (Background Task)
+
+**Liên kết chính thức:**
+  - [JasperReports Official Documentation](https://community.jaspersoft.com/documentation/)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JasperReports Official Documentation]: Thiết kế mẫu `.jrxml` (hoặc template OpenPDF) cho Phiếu lương cá nhân có logo, bảng Thu nhập/Khấu trừ và cấu hình Font Extension tiếng Việt Unicode không lỗi dấu.
+- BT2 [Theo JasperReports Docs & Learn JavaFX 17 — Ch. 1, 17]: Viết `PdfReportService` đổ dữ liệu từ Spring Data JPA xuất file PDF trên luồng nền và mở xem ngay bằng `getHostServices().showDocument(file.toURI().toString())`.
+
+**Đầu ra cần đạt:** Xuất thành công Phiếu lương PDF tiếng Việt chuẩn
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 20/05/2027 (2h)
+
+**Mã buổi:** `M5-W20-D4` · **Chủ đề:** Mini Project Ôn tập Tháng 5 (Phần 1): Quản lý Hồ sơ Nhân sự, Phòng ban & Chấm công hàng ngày
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 4, 14–15 (Spring Data JPA & Specifications)
+- 2. High-Performance Java Persistence — Part II: Ch. 13 (Batch Insert)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence — Ch. 4, 15]: Hoàn thiện phần 1 Mini Project Tháng 5 (`MP-05`: HR & Payroll) — màn hình CRUD Phòng ban & Nhân viên (có ảnh chân dung) dùng JavaFX + Spring Data JPA + `Specification` filter.
+- BT2 [Theo High-Performance Java Persistence — Ch. 13]: Xây dựng màn hình Chấm công hàng loạt (Batch Insert với `batch_size=50`) theo ngày/tháng cho toàn bộ nhân viên đang hoạt động.
+
+**Đầu ra cần đạt:** Phân hệ Hồ sơ & Chấm công hoàn chỉnh
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 21/05/2027 (2h)
+
+**Mã buổi:** `M5-W20-D5` · **Chủ đề:** Mini Project Ôn tập Tháng 5 (Phần 2): Chốt Công, Tính Lương tự động & Xuất PDF/Excel
+
+**Sách &amp; mục cụ thể:**
+- 1. Spring Start Here — Ch. 13 (@Transactional)
+- 2. Apache POI & JasperReports Documentation
+
+**Liên kết chính thức:**
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [Apache POI Spreadsheet Documentation](https://poi.apache.org/components/spreadsheet/)
+  - [JasperReports Official Documentation](https://community.jaspersoft.com/documentation/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Spring Start Here — Ch. 13]: Viết `PayrollService.closeMonthlyPayroll(year, month)` tính lương thực nhận (Lương cơ bản theo ngày công + Phụ cấp − BHXH − Thuế TNCN) và lưu toàn bộ trong 1 `@Transactional`.
+- BT2 [Theo Apache POI & JasperReports Docs]: Gắn nút 'Xuất Phiếu lương PDF' cho từng nhân viên và 'Xuất Bảng lương Excel' cho toàn công ty chạy bất đồng bộ.
+
+**Đầu ra cần đạt:** Mini Project Tháng 5 (MP-05) chạy hoàn chỉnh
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 22/05/2027 (2h)
+
+**Mã buổi:** `M5-W20-D6` · **Chủ đề:** Tổng kết Tháng 5: Nghiệm thu MP-05 & Hoàn thành 5 bài thực hành Tuần 20
+
+**Sách &amp; mục cụ thể:**
+- 1. Tổng hợp Tháng 5: Java Persistence with Spring Data & Hibernate (Ch. 4–5, 7–15), High-Performance Java Persistence (Part II), Spring Start Here (Ch. 2–5, 13)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+
+**2 Bài tập áp dụng:**
+- BT1 [Tổng hợp Tháng 5 — Nghiệm thu MP-05]: Bật Hibernate Statistics xác nhận 0 lỗi N+1 và 0 lỗi Lazy trên toàn bộ `MP-05`, mở kiểm tra file PDF tiếng Việt + Excel công thức `SUM`, đẩy hoàn chỉnh lên GitHub.
+- BT2 [Tổng hợp Tuần 20]: Hoàn thành 5 bài tập thực hành Tuần 20 (Sheet `Bai_Tap_Tuan_120`: W20-BT1..BT5).
+
+**Đầu ra cần đạt:** Hoàn tất Tháng 5 + MP-05 + 5/5 BT Tuần W20
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W20-BT1` | Java GUI | Trung bình | Tích hợp bộ giao diện AtlantaFX (Light/Dark) và ControlsFX (`Notifications`, `SearchableComboBox`) vào app Nhân sự. | Giao diện đồng bộ, thông báo góc màn hình mượt mà |
+| `W20-BT2` | Java GUI | Trung bình | Cấu hình `ValidationSupport` của ControlsFX hiển thị icon cảnh báo và tooltip lỗi ngay cạnh các trường nhập sai. | Người dùng nhìn rõ trường nào đang sai và cách sửa |
+| `W20-BT3` | Tích hợp DB + GUI | Khá | Viết dịch vụ xuất Bảng lương tháng ra file Excel (`.xlsx`) bằng Apache POI có tiêu đề, viền bảng, định dạng số tiền và công thức `SUM`. | Mở trong Excel hiển thị đúng công thức, không lỗi font |
+| `W20-BT4` | Tích hợp DB + GUI | Khá | Thiết kế mẫu phiếu lương PDF tiếng Việt chuẩn Unicode bằng JasperReports/OpenPDF và xuất thành công từ dữ liệu JPA. | File PDF căn lề đẹp, đầy đủ dấu tiếng Việt |
+| `W20-BT5` | Tích hợp DB + GUI | Trung bình | Chạy toàn bộ tác vụ xuất PDF/Excel trên luồng nền (`Task`) để người dùng vẫn thao tác bình thường trong lúc chờ xuất file. | Có thông báo tiến độ và tự mở thư mục chứa file sau khi xuất xong |

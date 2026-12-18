@@ -1,0 +1,174 @@
+---
+title: "Tuần 08 — Design Patterns (MVC, Observer, Factory) & Mini Project Ôn tập Tháng 2"
+description: "Quý 1 • Tháng 2 (22/02/2027 – 27/02/2027)"
+sidebar:
+  label: "Tuần 08"
+  order: 8
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 2" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 22/02/2027 – 27/02/2027
+
+  **Trọng tâm Database:** Hoàn thiện CSDL Thư viện/Kho hàng với Transaction & Báo cáo tổng hợp
+
+  **Trọng tâm Java GUI:** Tổ chức mã nguồn theo chuẩn MVC & Observer Pattern cho Swing
+
+  **Đầu ra:** Hoàn thành Mini Project Tháng 2 (MP-02): Phần mềm Quản lý Thư viện / Kho hàng
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Head First Design Patterns, 2nd Ed. — Ch. 2 (The Observer Pattern) & Ch. 12 (Compound Patterns — MVC)
+- 2. Core Java, Vol. II, 13th Ed. — Ch. 2 (2.4: UTF-8 Text Output), Ch. 5 (5.5, 5.9), Ch. 11 (11.1: Swing & MVC), Ch. 12 (JTable/JTree)
+- 3. Java Swing, 2nd Ed. — Ch. 1 (1.4: MVC), Ch. 15, 17
+
+- [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Head First Design Patterns Ch. 2, 12 & Core Java Vol. II Ch. 11.1]: Refactor ứng dụng Quản lý Thư viện (`MP-02`) theo chuẩn MVC tách rõ `view`/`controller`/`service`/`dao` và dùng Observer Pattern (`PropertyChangeSupport`) đồng bộ nhiều màn hình.
+- BT2 [Core Java Vol. II — Ch. 2.4, 5.5, 5.9]: Hoàn thiện quy trình Mượn/Trả sách bằng JDBC Transaction + Stored Procedure, tab thống kê từ SQL View và xuất CSV (UTF-8 BOM) đúng các dòng đang lọc trên `JTable`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 22/02/2027 (2h)
+
+**Mã buổi:** `M2-W08-D1` · **Chủ đề:** Áp dụng Observer Pattern (`PropertyChangeSupport`) để đồng bộ nhiều màn hình Swing
+
+**Sách &amp; mục cụ thể:**
+- 1. Head First Design Patterns, 2nd Ed. — Ch. 2 (Keeping Your Objects in the Know: The Observer Pattern — Loose Coupling & Event Listeners)
+
+**Liên kết chính thức:**
+  - [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Head First Design Patterns — Ch. 2 (The Observer Pattern)]: Xây dựng `LibraryEventBus` (hoặc dùng `PropertyChangeSupport`) đóng vai trò Subject phát sự kiện `BOOK_CHANGED` và `LOAN_CREATED` khi dữ liệu DB thay đổi.
+- BT2 [Theo Head First Design Patterns — Ch. 2 (Loose Coupling)]: Cho 2 màn hình độc lập (`BookListPanel` và `DashboardStatsPanel`) đăng ký làm Observer để tự động làm mới số liệu mà không tham chiếu trực tiếp lẫn nhau.
+
+**Đầu ra cần đạt:** Cơ chế đồng bộ đa màn hình không coupled
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 23/02/2027 (2h)
+
+**Mã buổi:** `M2-W08-D2` · **Chủ đề:** Kiến trúc MVC hoàn chỉnh trong Swing (Tách Model, View, Controller rõ ràng)
+
+**Sách &amp; mục cụ thể:**
+- 1. Head First Design Patterns, 2nd Ed. — Ch. 12 (Patterns of Patterns: Compound Patterns — Model-View-Controller / MVC)
+- 2. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 11 (11.1: Swing and the Model-View-Controller Design Pattern)
+- 3. Java Swing, 2nd Ed. — Ch. 1 (1.4: The Model-View-Controller Architecture)
+
+**Liên kết chính thức:**
+  - [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Head First Design Patterns — Ch. 12 (MVC) & Core Java Vol. II — Ch. 11 (11.1)]: Tổ chức lại mã nguồn dự án Thư viện thành các package tách biệt rõ trách nhiệm: `model`, `dao`, `service`, `controller`, `view`.
+- BT2 [Theo Head First Design Patterns — Ch. 12]: Refactor toàn bộ sự kiện nút bấm trên `BookView` chuyển logic điều phối sang `BookController` và `LoanController`, để View chỉ làm nhiệm vụ hiển thị và phát tín hiệu.
+
+**Đầu ra cần đạt:** Kiến trúc MVC chuẩn mực dễ mở rộng
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 24/02/2027 (2h)
+
+**Mã buổi:** `M2-W08-D3` · **Chủ đề:** Mini Project Ôn tập Tháng 2 (Phần 1): Quản lý Kho sách, Độc giả & Tìm kiếm/Lọc JTable
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.4–5.5: JDBC CRUD) & Ch. 12 (12.1–12.4: JTable & JTree)
+- 2. Java Swing, 2nd Ed. — Ch. 15, 17 (Tables & Trees)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 & Ch. 12]: Hoàn thiện phần 1 Mini Project Tháng 2 (`MP-02`): màn hình CRUD Sách & Độc giả trên `JTable` tích hợp phân trang, lọc cây danh mục `JTree` và tìm kiếm đa tiêu chí.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.4)]: Tạo bảng `audit_logs` và tự động chèn bản ghi nhật ký mỗi khi thêm/sửa/xóa sách hoặc độc giả.
+
+**Đầu ra cần đạt:** Phân hệ Danh mục & Độc giả hoàn chỉnh
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 25/02/2027 (2h)
+
+**Mã buổi:** `M2-W08-D4` · **Chủ đề:** Mini Project Ôn tập Tháng 2 (Phần 2): Quy trình Mượn/Trả sách bằng JDBC Transaction
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.5: CallableStatement, 5.9: JDBC Transactions)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.9: Transactions)]: Hoàn thiện màn hình Lập phiếu mượn sách (giỏ nhiều đầu sách) thực thi tạo phiếu, tạo chi tiết mượn và trừ tồn kho trong cùng 1 JDBC Transaction an toàn rollback.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.5 & 5.9)]: Hoàn thiện màn hình Trả sách gọi Stored Procedure (`CallableStatement`) tính tiền phạt quá hạn và cộng trả lại số lượng tồn kho trong 1 Transaction.
+
+**Đầu ra cần đạt:** Phân hệ Mượn/Trả an toàn ACID
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 26/02/2027 (2h)
+
+**Mã buổi:** `M2-W08-D5` · **Chủ đề:** Mini Project Ôn tập Tháng 2 (Phần 3): Màn hình Thống kê, Xuất CSV & Kiểm thử toàn diện
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 2 (2.1, 2.4: Writing Text Files with UTF-8) & Ch. 5 (5.5: Querying SQL Views)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.5)]: Dựng tab Thống kê truy vấn từ SQL Views hiển thị Top 10 sách mượn nhiều nhất và danh sách độc giả quá hạn lên `JTable` có `CellRenderer` cảnh báo đỏ.
+- BT2 [Theo Core Java Vol. II — Ch. 2 (2.1, 2.4)]: Cài đặt nút 'Xuất CSV' dùng `BufferedWriter` với UTF-8 BOM (`\uFEFF`) xuất đúng các dòng đang lọc trên `JTable` mở chuẩn tiếng Việt trong Excel.
+
+**Đầu ra cần đạt:** Mini Project Tháng 2 (MP-02) chạy ổn định
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 27/02/2027 (2h)
+
+**Mã buổi:** `M2-W08-D6` · **Chủ đề:** Tổng kết Tháng 2: Nghiệm thu MP-02 & Hoàn thành 5 bài thực hành Tuần 8
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II, 13th Ed. (Ch. 5, 11–12), Java Swing, 2nd Ed. (Ch. 15–17), Head First Design Patterns, 2nd Ed. (Ch. 2, 4, 5, 12)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+  - [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Tổng hợp Sách #5, #6, #7]: Nghiệm thu Mini Project Tháng 2 (`MP-02`: Quản lý Thư viện & Kho sách), vẽ sơ đồ lớp MVC + ERD trong `README.md` và đẩy lên GitHub.
+- BT2 [Tổng hợp Tuần 8]: Hoàn thành 5 bài tập thực hành Tuần 8 (Sheet `Bai_Tap_Tuan_120`: W08-BT1..BT5).
+
+**Đầu ra cần đạt:** Hoàn tất Tháng 2 + MP-02 + 5/5 BT Tuần W08
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W08-BT1` | Kiến trúc & Tối ưu | Trung bình | Cài đặt Observer Pattern (`PropertyChangeSupport`) để khi thay đổi tồn kho ở màn hình A, màn hình Thống kê B tự động cập nhật. | 2 màn hình không tham chiếu trực tiếp tới nhau |
+| `W08-BT2` | Kiến trúc & Tối ưu | Trung bình | Tái cấu trúc 1 màn hình Swing đang trộn lẫn SQL và UI về đúng chuẩn mô hình MVC (Model - View - Controller). | View không chứa logic truy vấn hay tính toán nghiệp vụ |
+| `W08-BT3` | Tích hợp DB + GUI | Trung bình | Xây dựng chức năng lọc dữ liệu bảng kết hợp 3 tiêu chí (Từ khóa + Danh mục + Trạng thái) có nút 'Đặt lại bộ lọc'. | Kết quả lọc khớp 100% với dữ liệu trong DB |
+| `W08-BT4` | Tích hợp DB + GUI | Trung bình | Viết tiện ích xuất toàn bộ dữ liệu hiện tại của `JTable` ra file CSV hỗ trợ tiếng Việt mở chuẩn trong Microsoft Excel. | File CSV có UTF-8 BOM, không bị lỗi font tiếng Việt |
+| `W08-BT5` | Kiến trúc & Tối ưu | Khá | Tự kiểm tra chất lượng Mini Project Tháng 2: Kiểm tra rò rỉ kết nối DB, xử lý lỗi nhập sai và bổ sung đầy đủ README. | Chạy liên tục 30 thao tác CRUD không lỗi, không treo |

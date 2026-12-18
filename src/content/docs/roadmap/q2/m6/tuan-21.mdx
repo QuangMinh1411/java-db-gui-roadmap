@@ -1,0 +1,166 @@
+---
+title: "Tuần 21 — Kiểm thử Tự động Tầng Logic & Database (JUnit 5, Mockito, Testcontainers)"
+description: "Quý 2 • Tháng 6 (24/05/2027 – 29/05/2027)"
+sidebar:
+  label: "Tuần 21"
+  order: 21
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 6" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 24/05/2027 – 29/05/2027
+
+  **Trọng tâm Database:** Integration Testing với PostgreSQL/MySQL thật trên Docker bằng Testcontainers
+
+  **Trọng tâm Java GUI:** Viết Unit Test độc lập cho JavaFX ViewModel (không cần mở màn hình)
+
+  **Đầu ra:** Xây dựng bộ test tự động bao phủ &gt;75% tầng Service, Repository và ViewModel
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. JUnit in Action, 3rd Ed. — Ch. 2 (2.1–2.9: JUnit 5 Core, @Nested, @ParameterizedTest), Ch. 8 (Mockito), Ch. 10–11 (Maven/Gradle, JaCoCo Coverage & CI), Ch. 14–15 (Testing Databases & Spring with Testcontainers)
+- 2. High-Performance Java Persistence — Part II: Ch. 16 (Testing Optimistic Locking)
+
+- [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [JUnit in Action — Ch. 2, 8, 11]: Viết tối thiểu 10 `@ParameterizedTest` + `@Nested` kiểm thử nghiệp vụ tính lương/thuế/chiết khấu và dùng Mockito (`@Mock`, `@InjectMocks`, `verify`) kiểm thử cô lập `PayrollService` & `PosViewModel` đạt &gt; 75% JaCoCo coverage.
+- BT2 [JUnit in Action Ch. 14–15 & High-Performance Java Persistence Ch. 16]: Cấu hình `@Testcontainers` (`PostgreSQLContainer` + Flyway + `@DataJpaTest`) chạy 6 Integration Test trên DB thật và test đa luồng (`CountDownLatch`) xác minh `OptimisticLockingFailureException`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 24/05/2027 (2h)
+
+**Mã buổi:** `M6-W21-D1` · **Chủ đề:** Kiểm thử đơn vị với **JUnit 5**: Lifecycle, Assertions, `@ParameterizedTest` & Nested Tests
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. — Ch. 2 (2.1–2.9: Core JUnit 5 — Lifecycle Annotations, @DisplayName, @Nested, Assertions, Assumptions, @ParameterizedTest) & Ch. 3 (JUnit Architecture)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action, 3rd Ed. — Ch. 2 (2.9: Parameterized Tests)]: Viết tối thiểu 10 test case dùng `@ParameterizedTest` (`@CsvSource` / `@MethodSource`) kiểm thử công thức tính thuế TNCN lũy tiến, tiền phạt quá hạn và chiết khấu POS.
+- BT2 [Theo JUnit in Action, 3rd Ed. — Ch. 2 (2.3–2.5: @Nested, @DisplayName, assertThrows)]: Tổ chức nhóm kiểm thử các trường hợp biên (số âm, bằng 0, ngày nghỉ lễ, vượt hạn mức) bằng `@Nested`, `@DisplayName` và `assertThrows`.
+
+**Đầu ra cần đạt:** Bộ Unit Test logic nghiệp vụ chuẩn JUnit 5
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 25/05/2027 (2h)
+
+**Mã buổi:** `M6-W21-D2` · **Chủ đề:** Cô lập phụ thuộc với **Mockito** (`@Mock`, `@InjectMocks`, `when/thenReturn`, `verify`)
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. — Ch. 8 (Testing in Isolation with Mock Objects: Mockito @ExtendWith(MockitoExtension.class), @Mock, @InjectMocks, when/thenReturn, verify)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action, 3rd Ed. — Ch. 8 (Mocking with Mockito)]: Viết Unit Test cô lập cho `PayrollService` và `PosService`, dùng `@Mock` cho Repository và `verify()` kiểm chứng gọi lưu/rollback đúng số lần mà không cần DB thật.
+- BT2 [Theo JUnit in Action, 3rd Ed. — Ch. 8]: Viết Unit Test trực tiếp cho `PosViewModel` (kiểm chứng `totalAmountProperty` và `checkoutDisabledProperty` cập nhật đúng khi thêm/xóa giỏ hàng mà không cần khởi chạy JavaFX Toolkit).
+
+**Đầu ra cần đạt:** Test độc lập hoàn toàn cho Service & MVVM ViewModel
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 26/05/2027 (2h)
+
+**Mã buổi:** `M6-W21-D3` · **Chủ đề:** Integration Testing tầng Database với **Testcontainers** (PostgreSQL/MySQL Docker thật)
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. — Ch. 14 (Testing Databases) & Ch. 15 (Testing Spring Applications: @DataJpaTest, Testcontainers Integration)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action, 3rd Ed. — Ch. 14–15]: Cấu hình `@Testcontainers` với `PostgreSQLContainer` kết hợp `@DataJpaTest` và `@AutoConfigureTestDatabase(replace = NONE)` để chạy bộ Flyway migration thật trên Docker.
+- BT2 [Theo JUnit in Action, 3rd Ed. — Ch. 14–15]: Viết 6 Integration Test xác minh các câu `@Query` DTO Projection, `JOIN FETCH`, `Specification` đa tiêu chí và ràng buộc khóa ngoại trên DB PostgreSQL thật.
+
+**Đầu ra cần đạt:** Integration Test chạy trên Docker PostgreSQL thật
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 27/05/2027 (2h)
+
+**Mã buổi:** `M6-W21-D4` · **Chủ đề:** Kiểm thử Giao dịch, Concurrency & Optimistic Locking bằng Test tự động
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. — Ch. 15 (Testing Transactional Behavior)
+- 2. High-Performance Java Persistence — Part II: Ch. 16 (Testing Optimistic Locking & Concurrent Transactions)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action — Ch. 15]: Viết Integration Test chứng minh `@Transactional` rollback sạch mọi bảng đã ghi khi một bước nghiệp vụ cuối ném ngoại lệ.
+- BT2 [Theo High-Performance Java Persistence — Ch. 16]: Viết test đa luồng (`CountDownLatch` + `ExecutorService`) trên Testcontainers xác nhận `OptimisticLockingFailureException` được ném chính xác khi 2 luồng cùng trừ tồn kho 1 sản phẩm.
+
+**Đầu ra cần đạt:** Test tự động chứng minh an toàn Transaction & Locking
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 28/05/2027 (2h)
+
+**Mã buổi:** `M6-W21-D5` · **Chủ đề:** Đo độ phủ mã nguồn (**JaCoCo**) & Tích hợp chạy test tự động khi build Maven/Gradle
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. — Ch. 10 (Running JUnit Tests from Maven/Gradle) & Ch. 11 (Continuous Integration & Code Coverage / JaCoCo)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action, 3rd Ed. — Ch. 10–11]: Tích hợp plugin `jacoco-maven-plugin` tạo báo cáo HTML độ phủ mã nguồn (Line & Branch Coverage) cho dự án Nhân sự.
+- BT2 [Theo JUnit in Action, 3rd Ed. — Ch. 11]: Phân tích các nhánh `if/else` chưa được phủ trong báo cáo JaCoCo và bổ sung test để đạt &gt; 75% coverage cho tầng Service và Repository.
+
+**Đầu ra cần đạt:** Báo cáo JaCoCo Coverage &gt; 75%
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 29/05/2027 (2h)
+
+**Mã buổi:** `M6-W21-D6` · **Chủ đề:** Ôn tập Tuần 21: Testing & Testcontainers + Hoàn thành 5 bài thực hành Tuần 21
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. — Ch. 2, 8, 10–11, 14–15 (Testing & CI Review)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action, 3rd Ed. — Ch. 11 (Continuous Integration)]: Tạo tệp `.github/workflows/ci.yml` chạy tự động `mvn verify` (gồm JUnit + Testcontainers + JaCoCo) trên GitHub Actions mỗi khi push code.
+- BT2 [Tổng hợp Tuần 21]: Hoàn thành 5 bài tập thực hành Tuần 21 (Sheet `Bai_Tap_Tuan_120`: W21-BT1..BT5).
+
+**Đầu ra cần đạt:** CI tự động chạy test + 5/5 BT Tuần W21
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W21-BT1` | Testing & DevOps | Cơ bản | Viết 8 bài Unit Test dùng JUnit 5 `@ParameterizedTest` kiểm tra các công thức tính lương, thuế và chiết khấu biên. | 100% test xanh, bao phủ cả đầu vào biên và bất hợp lệ |
+| `W21-BT2` | Testing & DevOps | Trung bình | Viết Unit Test dùng Mockito cho `PayrollService` xác nhận thứ tự gọi Repository và hành vi khi ném ngoại lệ. | Không cần khởi chạy DB, tốc độ chạy test &lt; 1 giây |
+| `W21-BT3` | Testing & DevOps | Trung bình | Viết Unit Test cho `PosViewModel` (MVVM) kiểm tra tính tổng tiền, giảm giá và trạng thái nút Thanh toán. | Chứng minh khả năng test logic giao diện mà không cần mở màn hình |
+| `W21-BT4` | Testing & DevOps | Khá | Viết 5 Integration Test bằng `@Testcontainers` (PostgreSQL Docker) kiểm chứng Flyway + Repository + Criteria Filter. | Chạy trên DB thật sạch sẽ, tự hủy container sau khi test xong |
+| `W21-BT5` | Testing & DevOps | Khá | Cấu hình plugin JaCoCo đo code coverage và đẩy tỷ lệ bao phủ tầng Service/Repository lên trên 75%. | Xuất được báo cáo HTML coverage chi tiết |

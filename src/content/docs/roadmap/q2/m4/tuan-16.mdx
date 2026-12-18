@@ -1,0 +1,181 @@
+---
+title: "Tuần 16 — Locking Đồng thời, Kiến trúc MVVM & Mini Project Ôn tập Tháng 4"
+description: "Quý 2 • Tháng 4 (19/04/2027 – 24/04/2027)"
+sidebar:
+  label: "Tuần 16"
+  order: 16
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 4" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 19/04/2027 – 24/04/2027
+
+  **Trọng tâm Database:** Optimistic Locking (cột version) vs Pessimistic Locking (`SELECT ... FOR UPDATE`)
+
+  **Trọng tâm Java GUI:** Kiến trúc MVVM (Model-View-ViewModel) cho JavaFX + Đa cửa sổ POS đồng thời
+
+  **Đầu ra:** Hoàn thành Mini Project Tháng 4 (MP-04): Hệ thống Bán hàng POS Đa quầy chống xung đột tồn kho
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. High-Performance Java Persistence — Part I: Ch. 6 (ACID) & Part II: Ch. 16 (Optimistic vs Pessimistic Locking)
+- 2. Database Internals — Ch. 5 (5.3: Optimistic vs Pessimistic Concurrency Control)
+- 3. Learn JavaFX 17 — Ch. 3–4, 6, 16–17 (MVVM, Multi-Stage & Task)
+- 4. Java Concurrency in Practice — Ch. 6, 9, 12
+
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+- [Database Internals](https://www.oreilly.com/library/view/database-internals/9781492040330/)
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [High-Performance Java Persistence Ch. 16 & Database Internals Ch. 5]: Cài đặt Optimistic Locking (`WHERE id=? AND version=?`, ném `OptimisticLockException`) và Pessimistic Locking (`SELECT ... FOR UPDATE`), stress test 20 luồng bắn 200 đơn hàng không âm tồn kho.
+- BT2 [Learn JavaFX 17 — Ch. 3–4, 16–17]: Hoàn thiện `MP-04` (POS Đa quầy) theo kiến trúc MVVM (`PosViewModel` tách hoàn toàn `javafx.scene.control.*`), mở đồng thời nhiều cửa sổ `Stage` thanh toán mượt trên `Task` nền.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 19/04/2027 (2h)
+
+**Mã buổi:** `M4-W16-D1` · **Chủ đề:** Giải quyết bài toán tranh chấp tồn kho: **Optimistic Locking** (cột `version`) vs **Pessimistic Locking** (`FOR UPDATE`)
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part I: Ch. 6 (Transactions and Concurrency Control) & Part II: Ch. 16 (Concurrency Control: Optimistic Locking vs Pessimistic Locking)
+- 2. Database Internals — Ch. 5 (5.3: Concurrency Control — Optimistic vs Pessimistic Locking)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Database Internals](https://www.oreilly.com/library/view/database-internals/9781492040330/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 16 (Optimistic Locking)]: Cài đặt cập nhật tồn kho an toàn bằng câu lệnh `UPDATE products SET stock = stock - ?, version = version + 1 WHERE id = ? AND version = ?`, kiểm tra `rowsAffected == 0` để ném `OptimisticLockException`.
+- BT2 [Theo High-Performance Java Persistence — Ch. 16 & Database Internals — Ch. 5]: Cài đặt phiên bản Pessimistic Locking dùng `SELECT stock FROM products WHERE id = ? FOR UPDATE` trong Transaction và lập bảng so sánh thông lượng/nguy cơ Deadlock giữa 2 cơ chế.
+
+**Đầu ra cần đạt:** 2 cơ chế Locking hoạt động chính xác trên DB
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 20/04/2027 (2h)
+
+**Mã buổi:** `M4-W16-D2` · **Chủ đề:** Nâng cấp từ MVC lên **MVVM (Model - View - ViewModel)** trong JavaFX
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 3–4 (Properties & Bidirectional Bindings) & Ch. 16 (FXML Separation of Concerns — MVVM Pattern in JavaFX)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 3–4, 16]: Thiết kế lớp `PosViewModel` chỉ chứa JavaFX Properties (`totalAmountProperty`, `statusMessageProperty`), `ObservableList<CartItem>` và các lệnh nghiệp vụ (tuyệt đối KHÔNG import `javafx.scene.control.*`).
+- BT2 [Theo Learn JavaFX 17 — Ch. 3–4, 16]: Viết `PosViewController` siêu mỏng chỉ bind các control FXML (`TableView`, `Label`, `TextField`, `Button`) vào `PosViewModel`.
+
+**Đầu ra cần đạt:** Mẫu kiến trúc MVVM tách biệt hoàn toàn UI Control
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 21/04/2027 (2h)
+
+**Mã buổi:** `M4-W16-D3` · **Chủ đề:** Mini Project Ôn tập Tháng 4 (Phần 1): Khởi tạo POS Đa quầy (Flyway + HikariCP + MVVM)
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part I (Ch. 2: HikariCP) & Flyway Official Docs
+- 2. Learn JavaFX 17 — Ch. 6 (Multiple Stages) & Ch. 16 (FXML/MVVM)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Flyway Official Documentation (Redgate)](https://documentation.red-gate.com/fd)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 2 & Flyway Docs]: Khởi tạo Mini Project Tháng 4 (`MP-04`: POS Đa quầy) với Flyway migrations (`products` có cột `version`, `orders`, `order_items`, `cashier_registers`) và `HikariCP`.
+- BT2 [Theo Learn JavaFX 17 — Ch. 6, 16]: Dựng màn hình bán hàng POS cho phép mở đồng thời 2–3 cửa sổ `Stage` Quầy thu ngân độc lập (Quầy 1, Quầy 2, Quầy 3) chia sẻ chung 1 `HikariDataSource`.
+
+**Đầu ra cần đạt:** Khung POS mở được nhiều quầy bán hàng song song
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 22/04/2027 (2h)
+
+**Mã buổi:** `M4-W16-D4` · **Chủ đề:** Mini Project Ôn tập Tháng 4 (Phần 2): Thanh toán đồng thời & Xử lý xung đột Locking thân thiện
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part II: Ch. 16 (Handling Optimistic Lock Conflicts)
+- 2. Java Concurrency in Practice — Ch. 9 (GUI Applications) & Learn JavaFX 17 — Ch. 17 (Task)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 16]: Mở 2 cửa sổ Quầy 1 & Quầy 2 cùng chọn sản phẩm còn đúng 1 tồn kho và bấm Thanh toán đồng thời; bắt `OptimisticLockException` ở quầy đến sau, hiện cảnh báo tiếng Việt và tự động làm mới tồn kho.
+- BT2 [Theo Learn JavaFX 17 — Ch. 17]: Đưa toàn bộ thao tác tìm mã vạch và thanh toán đơn hàng vào `javafx.concurrent.Task` để 1 quầy xử lý chậm không làm đơ các quầy còn lại.
+
+**Đầu ra cần đạt:** Thanh toán đa quầy tuyệt đối không âm tồn kho
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 23/04/2027 (2h)
+
+**Mã buổi:** `M4-W16-D5` · **Chủ đề:** Mini Project Ôn tập Tháng 4 (Phần 3): Xuất dữ liệu chốt ca nền có `ProgressBar` & Stress Test
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 17 (Task Progress & Cancellation)
+- 2. Java Concurrency in Practice — Ch. 6 (ExecutorService) & Ch. 12 (Testing Concurrent Programs)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 17]: Xây dựng chức năng Chốt ca xuất toàn bộ hóa đơn trong ngày ra file CSV trên `Task` nền có `ProgressBar` và nút Hủy.
+- BT2 [Theo Java Concurrency in Practice — Ch. 6, 12]: Viết chương trình Stress Test dùng `ExecutorService` (20 luồng) + `CountDownLatch` bắn đồng thời 200 đơn mua cùng 1 sản phẩm để xác minh tồn kho cuối kỳ chính xác 100%, không bao giờ âm.
+
+**Đầu ra cần đạt:** Mini Project Tháng 4 (MP-04) vượt qua Stress Test
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 24/04/2027 (2h)
+
+**Mã buổi:** `M4-W16-D6` · **Chủ đề:** Tổng kết Tháng 4: Nghiệm thu MP-04 & Hoàn thành 5 bài thực hành Tuần 16
+
+**Sách &amp; mục cụ thể:**
+- 1. Tổng hợp Tháng 4: Java Concurrency in Practice (Ch. 2, 6, 7, 9), Filthy Rich Clients (Ch. 3, 12–14), Database Internals (Ch. 2–3, 5), High-Performance Java Persistence (Part I & Ch. 16)
+
+**Liên kết chính thức:**
+  - [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+  - [Filthy Rich Clients](https://books.google.com/books?id=FRbVIYAimp0C)
+  - [Database Internals](https://www.oreilly.com/library/view/database-internals/9781492040330/)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Tổng hợp Tháng 4 — Nghiệm thu MP-04]: Hoàn thiện báo cáo so sánh MVC vs MVVM và Optimistic vs Pessimistic Locking trong `README.md` kèm kết quả Stress Test 20 luồng của `MP-04` lên GitHub.
+- BT2 [Tổng hợp Tuần 16]: Hoàn thành 5 bài tập thực hành Tuần 16 (Sheet `Bai_Tap_Tuan_120`: W16-BT1..BT5).
+
+**Đầu ra cần đạt:** Hoàn tất Tháng 4 + MP-04 + 5/5 BT Tuần W16
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W16-BT1` | Database / SQL | Khá | Cài đặt Optimistic Locking bằng cột `version` trong JDBC thuần và viết test mô phỏng 2 luồng cùng sửa 1 bản ghi. | Luồng thứ 2 nhận đúng `OptimisticLockException` |
+| `W16-BT2` | Database / SQL | Khá | Cài đặt Pessimistic Locking (`SELECT ... FOR UPDATE NOWAIT`) và so sánh kịch bản nên dùng Optimistic vs Pessimistic. | Nắm rõ đánh đổi giữa thông lượng (throughput) và tỷ lệ xung đột |
+| `W16-BT3` | Kiến trúc & Tối ưu | Trung bình | Refactor 1 màn hình JavaFX sang chuẩn kiến trúc MVVM: ViewModel hoàn toàn không import gói `javafx.scene.control.*`. | Có thể khởi tạo và test ViewModel bằng Java thuần |
+| `W16-BT4` | Tích hợp DB + GUI | Nâng cao | Xây dựng cơ chế mở nhiều cửa sổ POS (`Stage`) song song chia sẻ chung 1 `HikariDataSource` và xử lý xung đột thanh toán đẹp mắt. | 2 quầy bấm thanh toán cùng lúc không gây âm tồn kho |
+| `W16-BT5` | Testing & DevOps | Nâng cao | Viết công cụ Stress Test 20 luồng thanh toán ngẫu nhiên vào DB kiểm chứng số dư tồn kho cuối cùng khớp 100% tổng hóa đơn. | Tồn đầu - Tổng bán == Tồn cuối tuyệt đối chính xác |

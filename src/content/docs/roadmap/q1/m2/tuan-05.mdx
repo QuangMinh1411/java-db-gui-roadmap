@@ -1,0 +1,166 @@
+---
+title: "Tuần 05 — JDBC Thuần Cốt lõi, PreparedStatement & Bảo mật SQL Injection"
+description: "Quý 1 • Tháng 2 (01/02/2027 – 06/02/2027)"
+sidebar:
+  label: "Tuần 05"
+  order: 5
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 2" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 01/02/2027 – 06/02/2027
+
+  **Trọng tâm Database:** JDBC Driver, Connection, PreparedStatement, ResultSet, Auto-generated Keys
+
+  **Trọng tâm Java GUI:** Kết nối Form Swing trực tiếp với PostgreSQL/MySQL thật
+
+  **Đầu ra:** Kết nối thành công ứng dụng Java Swing với PostgreSQL/MySQL bằng JDBC
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Core Java, Vol. II, 13th Ed. — Ch. 5 (5.1: Design of JDBC, 5.3: Configuration, 5.4: Statements & SQLException/SQLState, 5.5: PreparedStatement & ResultSet, 5.8: DatabaseMetaData, 5.9: Batch Updates)
+- 2. SQL Pocket Guide, 4th Ed. — Ch. 4 (WHERE & Pattern Matching LIKE/ILIKE)
+
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Core Java Vol. II — Ch. 5.3–5.5, 5.8]: Viết `DatabaseConnection` đọc `database.properties`, mô phỏng & vá triệt để SQL Injection bằng `PreparedStatement`, lấy khóa chính tự sinh (`RETURN_GENERATED_KEYS`) và dịch mã `SQLException.getSQLState()`.
+- BT2 [Core Java Vol. II — Ch. 5.5, 5.9 & SQL Pocket Guide Ch. 4]: Viết truy vấn tìm kiếm sách đa tiêu chí an toàn tham số và dùng `addBatch()`/`executeBatch()` import 500 bản ghi từ CSV vào PostgreSQL/MySQL.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 01/02/2027 (2h)
+
+**Mã buổi:** `M2-W05-D1` · **Chủ đề:** Kiến trúc JDBC, Thêm Driver PostgreSQL/MySQL vào Maven/Gradle & Tạo `ConnectionFactory`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.1: The Design of JDBC, 5.3: JDBC Configuration, 5.8: Metadata / DatabaseMetaData)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.1, 5.3)]: Thêm dependency JDBC Driver (`postgresql` hoặc `mysql-connector-j`) vào Maven/Gradle; viết lớp `DatabaseConnection` đọc `jdbc.url`, `jdbc.username`, `jdbc.password` từ file `database.properties` theo mẫu mục 5.3.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.8: Metadata)]: Tạo nút 'Kiểm tra kết nối' trên Swing dùng `Connection.getMetaData()` (`DatabaseMetaData`) hiển thị tên DBMS, phiên bản Driver và danh sách bảng hiện có.
+
+**Đầu ra cần đạt:** Lớp `DatabaseConnection` kết nối DB thành công
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 02/02/2027 (2h)
+
+**Mã buổi:** `M2-W05-D2` · **Chủ đề:** Thực thi truy vấn với `Statement` vs `PreparedStatement` & Phòng chống SQL Injection
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.4: Working with JDBC Statements, 5.5: Query Execution — Prepared Statements & Auto-Generated Keys)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.4–5.5: Prepared Statements)]: Viết demo tái hiện tấn công SQL Injection qua `Statement` nối chuỗi (nhập `' OR '1'='1`), sau đó chuyển sang `PreparedStatement` gán tham số `setString()` để vô hiệu hóa hoàn toàn lỗ hổng.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.4: Auto-Generated Keys)]: Cài đặt phương thức `insertBook(Book)` dùng `prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)` và gọi `getGeneratedKeys()` gán lại ID tự tăng cho đối tượng Java.
+
+**Đầu ra cần đạt:** Demo vá SQL Injection + Insert lấy ID tự động
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 03/02/2027 (2h)
+
+**Mã buổi:** `M2-W05-D3` · **Chủ đề:** Xử lý `ResultSet`, Ánh xạ dữ liệu (Row Mapping) & Quản lý kiểu `NULL` / `LocalDate`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.4–5.5: Analyzing Query Results / ResultSet, 5.6: Scrollable and Updatable Result Sets) & Ch. 6 (6.7: Interoperating with Legacy Code)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.4–5.5) & Ch. 6 (6.7)]: Viết phương thức `mapRow(ResultSet rs)` ánh xạ bản ghi bảng `books` sang `Book`, kiểm tra đúng `rs.wasNull()` cho cột số có thể NULL và chuyển `rs.getDate()` sang `LocalDate`.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.5–5.6)]: Truy vấn toàn bộ danh sách sách từ PostgreSQL/MySQL bằng `try-with-resources` đóng đủ `Connection`/`PreparedStatement`/`ResultSet` và hiển thị lên `JList` Swing.
+
+**Đầu ra cần đạt:** RowMapper chuẩn xác không lỗi NullPointerException
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 04/02/2027 (2h)
+
+**Mã buổi:** `M2-W05-D4` · **Chủ đề:** Hoàn thiện CRUD bằng JDBC (`SELECT`, `INSERT`, `UPDATE`, `DELETE`) & Bắt mã lỗi `SQLException`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.4: Working with JDBC Statements — Handling SQLExceptions, Chained Exceptions & SQLState)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.4)]: Hoàn thiện trọn bộ 4 thao tác CRUD JDBC (`findAll`, `findById`, `insert`, `update`, `delete`) cho bảng `books` của hệ thống Quản lý Thư viện.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.4: SQLException & SQLState)]: Viết lớp `SqlExceptionTranslator` duyệt chuỗi `SQLException` (`for (Throwable t : ex)`), đọc `getSQLState()` (`23505` trùng khóa, `23503` vi phạm FK, `08001` mất kết nối) để bật `JOptionPane` tiếng Việt rõ ràng.
+
+**Đầu ra cần đạt:** Module CRUD JDBC có xử lý mã lỗi SQL chi tiết
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 05/02/2027 (2h)
+
+**Mã buổi:** `M2-W05-D5` · **Chủ đề:** Tìm kiếm động với `PreparedStatement` (`ILIKE`/`LIKE`, lọc nhiều tiêu chí) & Batch Execution cơ bản
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.5: Query Execution & 5.9: Batch Updates)
+- 2. SQL Pocket Guide, 4th Ed. — Ch. 4 (WHERE Clause & Pattern Matching LIKE/ILIKE)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.5) & SQL Pocket Guide — Ch. 4]: Xây dựng câu truy vấn tìm kiếm sách đa tiêu chí (Tiêu đề, Tác giả, Thể loại, Khoảng năm) sinh mệnh đề `WHERE` động an toàn 100% bằng `PreparedStatement`.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.9: Batch Updates)]: Dùng `ps.addBatch()` và `ps.executeBatch()` (kết hợp `setAutoCommit(false)`) để nạp 500 bản ghi sách từ file CSV vào DB, đo và so sánh tốc độ với insert từng dòng.
+
+**Đầu ra cần đạt:** Tính năng tìm kiếm đa tiêu chí + Import CSV bằng Batch
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 06/02/2027 (2h)
+
+**Mã buổi:** `M2-W05-D6` · **Chủ đề:** Ôn tập Tuần 5: JDBC CRUD & Hoàn thành 5 bài thực hành Tuần 5
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.1–5.5, 5.8–5.9: JDBC Core Review)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.1–5.5)]: Nâng cấp Mini Project Tháng 1 (Ứng dụng Danh bạ & Ghi chú) thay thế hoàn toàn `InMemoryRepository` bằng lưu trữ JDBC thật trên PostgreSQL/MySQL.
+- BT2 [Theo Core Java Vol. II — Ch. 5]: Hoàn thành 5 bài tập thực hành Tuần 5 (Sheet `Bai_Tap_Tuan_120`: W05-BT1..BT5).
+
+**Đầu ra cần đạt:** App Danh bạ chạy trên DB thật + 5/5 BT Tuần W05
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W05-BT1` | Database / SQL | Cơ bản | Viết lớp `ConnectionManager` đọc cấu hình từ file `application.properties` và kiểm tra kết nối thành công tới PostgreSQL/MySQL. | Không hardcode username/password trong mã nguồn Java |
+| `W05-BT2` | Database / SQL | Trung bình | Viết 2 hàm tìm kiếm: 1 hàm dính lỗi SQL Injection (Statement) và 1 hàm an toàn (PreparedStatement) kèm test chứng minh. | Chuỗi tấn công bị vô hiệu hóa hoàn toàn ở hàm an toàn |
+| `W05-BT3` | Database / SQL | Cơ bản | Cài đặt đầy đủ CRUD JDBC cho bảng `Category` có lấy về khóa chính tự sinh (`RETURN_GENERATED_KEYS`). | Gán lại đúng ID tự tăng vào đối tượng Java sau khi insert |
+| `W05-BT4` | Tích hợp DB + GUI | Trung bình | Xây dựng hàm dịch mã `SQLException` (`SQLState`) sang thông báo tiếng Việt thân thiện hiển thị lên `JOptionPane`. | Xử lý tối thiểu 4 lỗi phổ biến: trùng khóa, vi phạm FK, mất kết nối, sai dữ liệu |
+| `W05-BT5` | Database / SQL | Khá | Viết công cụ Import 1.000 dòng từ file CSV vào DB sử dụng `PreparedStatement.executeBatch()` và đo thời gian thực thi. | Thời gian chạy nhanh gấp nhiều lần so với insert từng dòng |

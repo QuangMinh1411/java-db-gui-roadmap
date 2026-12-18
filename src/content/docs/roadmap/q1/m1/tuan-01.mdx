@@ -1,0 +1,178 @@
+---
+title: "Tuần 01 — Java OOP hiện đại, Collections & Thiết kế CSDL Quan hệ (ERD)"
+description: "Quý 1 • Tháng 1 (04/01/2027 – 09/01/2027)"
+sidebar:
+  label: "Tuần 01"
+  order: 1
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 1" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 04/01/2027 – 09/01/2027
+
+  **Trọng tâm Database:** Phân tích thực thể, Thuộc tính, Quan hệ 1-1, 1-N, N-N & Vẽ ERD
+
+  **Trọng tâm Java GUI:** Cài đặt môi trường JDK/IDE & Chuẩn bị tư duy hướng đối tượng cho UI Model
+
+  **Đầu ra:** Thiết kế xong mô hình Domain & ERD chuẩn cho ứng dụng Quản lý Danh bạ
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Core Java, Vol. I, 13th Ed. — Ch. 2 (2.1–2.3), Ch. 4 (4.3, 4.6–4.7: Classes, Records), Ch. 5 (5.1–5.2, 5.6), Ch. 6 (6.1–6.2: Interfaces & Lambdas), Ch. 8 (8.2–8.4: Generics), Ch. 9 (9.1–9.6: Collections)
+- 2. Java: A Beginner's Guide, 9th Ed. — Ch. 6–8, 13–14
+- 3. Beginning Database Design Solutions, 2nd Ed. — Ch. 1–4, 8
+- 4. SQL Pocket Guide, 4th Ed. — Ch. 6 (Data Types)
+
+- [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+- [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+- [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+- [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Core Java Vol. I — Ch. 4.7, 6.2, 8.2, 9.4]: Xây dựng `InMemoryRepository<T extends BaseEntity, ID>` dùng Generics + `HashMap`, kết hợp Java `record ContactDTO` (compact constructor) và lọc/sắp xếp bằng `Predicate`/`Comparator` Lambda.
+- BT2 [Beginning DB Design Solutions — Ch. 1–4, 8 & SQL Pocket Guide — Ch. 6]: Vẽ ERD chuẩn Crow's Foot cho hệ thống Danh bạ & Ghi chú (1-N, N-N), tách bảng liên kết `contact_tags` có Composite PK và lập Data Dictionary chọn kiểu dữ liệu chuẩn.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 04/01/2027 (2h)
+
+**Mã buổi:** `M1-W01-D1` · **Chủ đề:** Thiết lập môi trường (JDK 21/25, IntelliJ, PostgreSQL/MySQL) & Ôn tập OOP (Encapsulation, Inheritance, Polymorphism)
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume I: Fundamentals, 13th Ed. — Ch. 2 (2.1–2.3: JDK & IDE), Ch. 4 (4.3, 4.6: Defining Classes, Object Construction), Ch. 5 (5.1: Classes, Superclasses, and Subclasses)
+- 2. Java: A Beginner's Guide, 9th Ed. — Ch. 6 (Access Control, Method Overloading) & Ch. 7 (Inheritance Basics, Dynamic Method Dispatch)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. I — Ch. 2 (2.1–2.3) & Ch. 4 (4.3, 4.6)]: Cài đặt JDK 21+, khởi tạo dự án Maven/Gradle trên IntelliJ IDEA; viết lớp `BaseEntity` có constructor nạp chồng (overloaded constructors), trường `private` và phương thức truy cập chuẩn đóng gói.
+- BT2 [Theo Core Java Vol. I — Ch. 5 (5.1) & Java Beginner's Guide — Ch. 7]: Xây dựng phân cấp kế thừa `BaseEntity -> Contact`, `Note`; ghi đè (`@Override`) phương thức `getDisplaySummary()` để minh họa đa hình (Dynamic Method Dispatch) khi duyệt mảng `BaseEntity[]`.
+
+**Đầu ra cần đạt:** Môi trường chạy ổn định + Bộ Domain classes chuẩn OOP
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 05/01/2027 (2h)
+
+**Mã buổi:** `M1-W01-D2` · **Chủ đề:** Java Interfaces, Abstract Classes, Record & Lambda Expressions cơ bản
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume I: Fundamentals, 13th Ed. — Ch. 4 (4.7: Records), Ch. 5 (5.6: Abstract Classes), Ch. 6 (6.1: Interfaces, 6.2: Lambda Expressions)
+- 2. Java: A Beginner's Guide, 9th Ed. — Ch. 8 (Interfaces) & Ch. 14 (Lambda Expressions & Functional Interfaces)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. I — Ch. 4 (4.7: Records) & Ch. 5 (5.6)]: Thiết kế Java `record ContactDTO(Long id, String fullName, String email)` có compact constructor kiểm tra không rỗng, kết hợp lớp trừu tượng `AbstractExporter` định nghĩa khung xuất dữ liệu.
+- BT2 [Theo Core Java Vol. I — Ch. 6 (6.1–6.2) & Java Beginner's Guide — Ch. 14]: Cài đặt interface `Searchable<T>` và dùng biểu thức Lambda với `Predicate<ContactDTO>` và `Comparator.comparing(...)` để lọc liên hệ theo tên miền email và sắp xếp tăng/giảm dần.
+
+**Đầu ra cần đạt:** Package `model` & `dto` dùng Record/Lambda sạch sẽ
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 06/01/2027 (2h)
+
+**Mã buổi:** `M1-W01-D3` · **Chủ đề:** Java Collections Framework (List, Set, Map) & Generics thực chiến
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume I: Fundamentals, 13th Ed. — Ch. 5 (5.2: Object: equals & hashCode), Ch. 8 (8.2–8.4: Generic Classes, Methods & Bounds), Ch. 9 (9.1–9.4: Collections Framework, Lists, Sets, Maps)
+- 2. Java: A Beginner's Guide, 9th Ed. — Ch. 13 (Generics: Generic Classes & Bounded Types)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. I — Ch. 8 (8.2–8.4) & Ch. 9 (9.4: Maps)]: Xây dựng lớp tổng quát `InMemoryRepository<T extends BaseEntity, ID>` lưu trữ bằng `HashMap<ID, T>`, hỗ trợ đầy đủ `save()`, `findById()`, `findAll()`, `deleteById()`.
+- BT2 [Theo Core Java Vol. I — Ch. 5 (5.2) & Ch. 9 (9.3: HashSet)]: Ghi đè đúng chuẩn hợp đồng `equals()` và `hashCode()` (dùng `Objects.equals`/`Objects.hash`) cho lớp `Tag` và kiểm chứng loại trùng khi đưa vào `HashSet<Tag>`.
+
+**Đầu ra cần đạt:** Generic Repository hoạt động trơn tru trên bộ nhớ
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 07/01/2027 (2h)
+
+**Mã buổi:** `M1-W01-D4` · **Chủ đề:** Nhập môn Thiết kế CSDL: Thực thể (Entity), Thuộc tính & Khóa (PK, FK)
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Part 1: Ch. 1 (Database Design Goals), Ch. 2 (Relational Overview: Entities, Attributes, Keys), Part 2: Ch. 3 (Data Modeling Basics & ERD Concepts)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Beginning DB Design Solutions — Ch. 1–2]: Phân tích nghiệp vụ ứng dụng Quản lý Danh bạ & Ghi chú theo quy trình Database Design Goals, lập danh sách Thực thể (`Group`, `Contact`, `Note`, `Tag`), Thuộc tính và so sánh Khóa tự nhiên vs Khóa thay thế (Surrogate Key).
+- BT2 [Theo Beginning DB Design Solutions — Ch. 2–3]: Vẽ sơ đồ ERD (ký hiệu Crow's Foot) thể hiện đầy đủ quan hệ 1-N (`Group` – `Contact`, `Contact` – `Note`) và N-N (`Contact` – `Tag`) kèm lực lượng (Cardinality) tối thiểu/tối đa.
+
+**Đầu ra cần đạt:** Bản thiết kế ERD hoàn chỉnh có PK/FK rõ ràng
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 08/01/2027 (2h)
+
+**Mã buổi:** `M1-W01-D5` · **Chủ đề:** Chuyển đổi ERD sang Lược đồ Quan hệ (Logical Model) & Chọn kiểu dữ liệu chuẩn
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Part 2: Ch. 4 (Logical Modeling & Converting ERD to Relational Tables) & Ch. 8 (Implementing Physical Tables & Column Data Types)
+- 2. SQL Pocket Guide, 4th Ed. — Ch. 6 (Data Types: How to Choose a Data Type, Numeric, String, Datetime, Boolean)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Beginning DB Design Solutions — Ch. 4]: Chuyển đổi ERD sang Lược đồ Quan hệ (Logical Model), tách quan hệ N-N thành bảng liên kết `contact_tags(contact_id, tag_id)` có khóa chính tổ hợp (Composite PK) và 2 khóa ngoại.
+- BT2 [Theo Beginning DB Design Solutions — Ch. 8 & SQL Pocket Guide — Ch. 6]: Lập tài liệu Data Dictionary chuẩn chọn kiểu dữ liệu chính xác cho PostgreSQL/MySQL (`BIGINT`, `VARCHAR(n)`, `NUMERIC`, `TIMESTAMP`, `BOOLEAN`) và chỉ rõ ràng buộc `NOT NULL`, `UNIQUE`.
+
+**Đầu ra cần đạt:** Lược đồ quan hệ chi tiết & Data Dictionary
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 09/01/2027 (2h)
+
+**Mã buổi:** `M1-W01-D6` · **Chủ đề:** Ôn tập Tuần 1: Tổng hợp OOP/Collections + ERD & Thực hiện 5 bài ôn luyện Tuần 1
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume I: Fundamentals, 13th Ed. — Ch. 9 (9.5–9.6: Copies, Views & Collection Algorithms)
+- 2. Beginning Database Design Solutions, 2nd Ed. — Ch. 1–4 (Review: Conceptual to Logical Design)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. I — Ch. 9 (9.5–9.6) & Beginning DB Design Solutions — Ch. 4]: Đối chiếu và refactor bộ lớp Java Model (`Group`, `Contact`, `Note`, `Tag`) khớp 100% lược đồ bảng đã thiết kế; dùng `Collections.unmodifiableList()` bảo vệ danh sách trả về từ Repository.
+- BT2 [Theo Core Java Vol. I — Ch. 4–9 & Beginning DB Design Solutions — Ch. 1–4]: Hoàn thành 5 bài luyện tập Tuần 1 (Sheet `Bai_Tap_Tuan_120`: W01-BT1..BT5) áp dụng đúng OOP/Records/Stream/ERD và push lên nhánh Git Tuần 1.
+
+**Đầu ra cần đạt:** Repo Git Tuần 1 + Hoàn thành 5/5 BT Tuần W01
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W01-BT1` | Java Core | Cơ bản | Thiết kế bộ lớp Domain cho hệ thống Quản lý Phòng tập Gym áp dụng đầy đủ Encapsulation, Inheritance và Polymorphism. | Tối thiểu 4 lớp kế thừa hợp lý, dùng access modifier chuẩn |
+| `W01-BT2` | Java Core | Cơ bản | Chuyển đổi 3 lớp DTO truyền thống sang Java `record` kèm Compact Constructor kiểm tra dữ liệu đầu vào hợp lệ. | Record bất biến, ném IllegalArgumentException khi sai dữ liệu |
+| `W01-BT3` | Java Core | Trung bình | Viết bộ lọc đa điều kiện trên `List<Contact>` bằng Stream API và Lambda (lọc theo thành phố, sắp xếp theo tên, gom nhóm theo Tag). | Không dùng vòng lặp for thủ công, kết quả chính xác |
+| `W01-BT4` | Database / SQL | Trung bình | Phân tích và vẽ sơ đồ ERD cho bài toán Quản lý Đơn hàng Thương mại điện tử (Khách hàng, Sản phẩm, Đơn hàng, Chi tiết, Thanh toán). | Xác định đúng PK, FK và lực lượng quan hệ 1-N, N-N |
+| `W01-BT5` | Tích hợp DB + GUI | Cơ bản | Lập bảng ánh xạ (Mapping Table) giữa các kiểu dữ liệu PostgreSQL/MySQL và kiểu dữ liệu tương ứng trong Java (`BIGINT`-&gt;`Long`, `NUMERIC`-&gt;`BigDecimal`...). | Đầy đủ ít nhất 10 kiểu dữ liệu thông dụng, tránh dùng float/double cho tiền |

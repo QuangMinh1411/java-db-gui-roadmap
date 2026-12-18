@@ -1,0 +1,181 @@
+---
+title: "Tuần 22 — Kiểm thử GUI (TestFX), Bảo mật Desktop (RBAC), SQL Tuning & Mini Project Tháng 6"
+description: "Quý 2 • Tháng 6 (31/05/2027 – 05/06/2027)"
+sidebar:
+  label: "Tuần 22"
+  order: 22
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 6" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 31/05/2027 – 05/06/2027
+
+  **Trọng tâm Database:** Đọc hiểu EXPLAIN ANALYZE, Composite Index, Covering Index & Bảo mật tài khoản DB
+
+  **Trọng tâm Java GUI:** Automated UI Testing với TestFX, Đăng nhập BCrypt & Phân quyền ẩn/hiện chức năng (RBAC)
+
+  **Đầu ra:** Hoàn thành Mini Project Tháng 6 (MP-06): Kiểm thử Toàn diện, Bảo mật RBAC & Tối ưu SQL
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. JUnit in Action, 3rd Ed. — Ch. 16 (Automated GUI Testing)
+- 2. SQL Performance Explained — Ch. 2–4 (Composite Index, Where, Joins) & Ch. 7 (EXPLAIN ANALYZE & Covering Index)
+- 3. High-Performance Java Persistence — Part I: Ch. 2 (SSL/TLS DB Security)
+- 4. Tài liệu chính thức: TestFX (GitHub) & OWASP Password Storage Cheat Sheet
+
+- [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+- [SQL Performance Explained](https://sql-performance-explained.com/)
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+- [TestFX Official Repository (GitHub)](https://github.com/TestFX/TestFX)
+- [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+- [Use The Index, Luke! (Online Companion)](https://use-the-index-luke.com/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [JUnit in Action Ch. 16 & TestFX / OWASP Docs]: Cài đặt xác thực `BCrypt`, phân quyền RBAC ẩn/khóa nút JavaFX, ghi `AuditLog` tự động và viết 4 kịch bản TestFX (`FxRobot`) kiểm thử tự động luồng đăng nhập & CRUD (`MP-06`).
+- BT2 [SQL Performance Explained — Ch. 2–4, 7]: Chạy `EXPLAIN (ANALYZE, BUFFERS)` trên 5 câu truy vấn báo cáo lớn nhất, thiết kế Composite Index & Covering Index (`INCLUDE`) chuyển sang `Index Only Scan` và ghi lại tỷ lệ tăng tốc.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 31/05/2027 (2h)
+
+**Mã buổi:** `M6-W22-D1` · **Chủ đề:** Kiểm thử giao diện JavaFX tự động với **TestFX** (`FxRobot`, `clickOn`, `write`, `verifyThat`)
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. — Ch. 16 (Testing Applications / Automated GUI Testing Principles)
+- 2. TestFX Official Repository (GitHub: FxRobot, @ExtendWith(ApplicationExtension.class), Headless Monocle)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+  - [TestFX Official Repository (GitHub)](https://github.com/TestFX/TestFX)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo JUnit in Action — Ch. 16 & TestFX Docs]: Cấu hình `testfx-junit5` (hỗ trợ cả chế độ mở cửa sổ thật và Headless Monocle cho CI) và viết test tự động hóa Form Đăng nhập (sai mật khẩu hiện cảnh báo, đúng mật khẩu mở MainStage).
+- BT2 [Theo TestFX Docs (FxRobot)]: Viết 4 kịch bản `FxRobot` (`clickOn`, `write`, `verifyThat`) tự động thêm sản phẩm mới, gõ tìm kiếm lọc `TableView` và kiểm chứng số dòng + nội dung hiển thị.
+
+**Đầu ra cần đạt:** Bộ UI Test tự động chạy chuột/phím thật với TestFX
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 01/06/2027 (2h)
+
+**Mã buổi:** `M6-W22-D2` · **Chủ đề:** Bảo mật Ứng dụng Desktop: Băm mật khẩu (**BCrypt/Argon2**), Session Context & Phân quyền **RBAC**
+
+**Sách &amp; mục cụ thể:**
+- 1. Spring Start Here — Ch. 12–13 (Application Layer Security Concepts)
+- 2. OWASP Password Storage Cheat Sheet (BCrypt/Argon2 Work Factors & Salting)
+
+**Liên kết chính thức:**
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo OWASP Password Storage Cheat Sheet]: Thiết kế 3 bảng phân quyền RBAC (`users`, `roles`, `role_permissions`) và cài đặt băm mật khẩu bằng `BCryptPasswordEncoder` (cost factor &gt;= 10, tuyệt đối không lưu plain text hay MD5/SHA-1).
+- BT2 [Theo OWASP Guidelines & Spring Start Here]: Xây dựng `DesktopSecurityContext` giữ phiên người dùng đăng nhập và viết helper tự động ẩn/khóa các nút bấm/menu JavaFX (`Xóa`, `Chốt lương`, `Cài đặt`) theo quyền RBAC.
+
+**Đầu ra cần đạt:** Hệ thống Đăng nhập BCrypt & Phân quyền RBAC
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 02/06/2027 (2h)
+
+**Mã buổi:** `M6-W22-D3` · **Chủ đề:** Bảo mật Cấu hình Kết nối DB & Ghi nhật ký Kiểm toán (Audit Trail) cho ứng dụng nội bộ
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part I: Ch. 2 (Secure Connection Configuration & SSL/TLS)
+- 2. OWASP Security Best Practices (Secrets Management & Audit Logging)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+  - [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 2 & OWASP]: Tách hoàn toàn thông tin đăng nhập DB ra khỏi mã nguồn sang biến môi trường / file cấu hình ngoài (`.env` / `config.properties` không commit Git) và bật tham số kết nối `sslmode=require` cho PostgreSQL.
+- BT2 [Theo OWASP Audit Logging]: Xây dựng cơ chế ghi `AuditLog` tự động (Người thực hiện, Hành động, Thời điểm, Dữ liệu trước/sau dạng JSON) cho mọi thao tác nhạy cảm (Xóa, Sửa lương, Đổi quyền).
+
+**Đầu ra cần đạt:** Cấu hình DB bảo mật + Nhật ký Audit Trail
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 03/06/2027 (2h)
+
+**Mã buổi:** `M6-W22-D4` · **Chủ đề:** Phân tích truy vấn chậm với `EXPLAIN (ANALYZE, BUFFERS)` & Thiết kế Composite/Partial Index
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Performance Explained — Ch. 2 (The Where Clause: Concatenated/Composite Indexes & Column Order), Ch. 3 (Performance and Scalability), Ch. 4 (The Join Operation) & Ch. 7 (Execution Plans / EXPLAIN ANALYZE & Index-Only Scans)
+
+**Liên kết chính thức:**
+  - [SQL Performance Explained](https://sql-performance-explained.com/)
+  - [Use The Index, Luke! (Online Companion)](https://use-the-index-luke.com/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Performance Explained — Ch. 7 (Execution Plans)]: Chạy `EXPLAIN (ANALYZE, BUFFERS)` trên 5 câu truy vấn báo cáo nặng nhất (doanh thu, xuất-nhập-tồn, công nợ) để phát hiện các nút tốn kém như `Seq Scan`, `External Merge Sort` và `Filter` loại bỏ nhiều dòng.
+- BT2 [Theo SQL Performance Explained — Ch. 2, 4, 7 (Composite & Covering Index)]: Thiết kế Composite Index (đặt cột điều kiện `=` trước cột khoảng `BETWEEN`/`ORDER BY`) và Covering Index (`INCLUDE (...)`) chuyển sang `Index Only Scan`, ghi nhận tỷ lệ giảm thời gian thực thi (ms).
+
+**Đầu ra cần đạt:** Báo cáo tối ưu 5 truy vấn chậm bằng EXPLAIN ANALYZE
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 04/06/2027 (2h)
+
+**Mã buổi:** `M6-W22-D5` · **Chủ đề:** Mini Project Ôn tập Tháng 6 (MP-06): Tích hợp RBAC + AuditLog + Testcontainers + TestFX
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. (Ch. 14–16), SQL Performance Explained (Ch. 2–4, 7), TestFX & OWASP Docs
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+  - [SQL Performance Explained](https://sql-performance-explained.com/)
+  - [TestFX Official Repository (GitHub)](https://github.com/TestFX/TestFX)
+  - [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html)
+
+**2 Bài tập áp dụng:**
+- BT1 [Tổng hợp MP-06]: Tích hợp trọn bộ bảo mật RBAC (BCrypt + ẩn/khóa UI) + `AuditLog` + Testcontainers + TestFX vào ứng dụng Nhân sự/Kho hàng.
+- BT2 [Theo JUnit in Action Ch. 11 & SQL Performance Explained Ch. 7]: Xuất báo cáo HTML JaCoCo Coverage (&gt; 75%) và lập bảng so sánh thời gian/kế hoạch thực thi `EXPLAIN ANALYZE` trước và sau khi đánh Index.
+
+**Đầu ra cần đạt:** Mini Project Tháng 6 (MP-06) đạt chuẩn chất lượng
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 05/06/2027 (2h)
+
+**Mã buổi:** `M6-W22-D6` · **Chủ đề:** Ôn tập Tuần 22: Nghiệm thu MP-06 & Hoàn thành 5 bài thực hành Tuần 22
+
+**Sách &amp; mục cụ thể:**
+- 1. JUnit in Action, 3rd Ed. (Ch. 14–16) & SQL Performance Explained (Ch. 2–4, 7)
+
+**Liên kết chính thức:**
+  - [JUnit in Action, 3rd Ed.](https://www.manning.com/books/junit-in-action-third-edition)
+  - [SQL Performance Explained](https://sql-performance-explained.com/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Nghiệm thu MP-06]: Rà soát lại toàn bộ truy vấn chậm còn sót lại bằng `EXPLAIN ANALYZE` và kiểm tra ma trận phân quyền RBAC trên tất cả màn hình FXML.
+- BT2 [Tổng hợp Tuần 22]: Hoàn thành 5 bài tập thực hành Tuần 22 (Sheet `Bai_Tap_Tuan_120`: W22-BT1..BT5).
+
+**Đầu ra cần đạt:** Hoàn tất MP-06 + 5/5 BT Tuần W22
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W22-BT1` | Testing & DevOps | Khá | Viết 3 kịch bản kiểm thử UI tự động bằng TestFX (Đăng nhập sai/đúng, Thêm mới bản ghi, Tìm kiếm trên bảng). | TestFX tự động nhập liệu, bấm nút và verify kết quả trên GUI |
+| `W22-BT2` | Kiến trúc & Tối ưu | Trung bình | Triển khai mã hóa mật khẩu bằng BCrypt và hệ thống phân quyền RBAC ẩn/khóa tự động các nút chức năng theo vai trò. | Tài khoản Nhân viên không thấy/không gọi được chức năng của Admin |
+| `W22-BT3` | Database / SQL | Trung bình | Cấu hình đọc thông số DB từ biến môi trường/file ngoài kèm kết nối SSL và ghi `AuditLog` cho mọi thao tác Xóa/Cập nhật quan trọng. | Không lưu mật khẩu DB dạng văn bản thuần trong mã nguồn |
+| `W22-BT4` | Database / SQL | Nâng cao | Chạy `EXPLAIN (ANALYZE, BUFFERS)` trên 3 truy vấn báo cáo nặng, đánh Composite Index để chuyển `Seq Scan` sang `Index Scan`. | Thời gian thực thi và số Buffers đọc giảm rõ rệt |
+| `W22-BT5` | Testing & DevOps | Khá | Hoàn thiện bộ kiểm thử tổng thể cho Mini Project Tháng 6 đảm bảo chạy 1 lệnh `mvn verify` vượt qua cả Unit, DB và UI Test. | Build xanh hoàn toàn từ đầu đến cuối |

@@ -1,0 +1,177 @@
+---
+title: "Tuần 23 — Clean Architecture, Profiling JVM (VisualVM), `jpackage` & MILESTONE PROJECT QUÝ 2"
+description: "Quý 2 • Tháng 6 (07/06/2027 – 12/06/2027)"
+sidebar:
+  label: "Tuần 23"
+  order: 23
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 6" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 07/06/2027 – 12/06/2027
+
+  **Trọng tâm Database:** Tối ưu Pool & Query dưới tải thật của hệ thống Chuỗi cung ứng Đa chi nhánh
+
+  **Trọng tâm Java GUI:** VisualVM Profiling (Memory Leak/Thread Dump), Clean Architecture & Đóng gói `.exe`/`.msi`/`.dmg`
+
+  **Đầu ra:** Đóng gói file cài đặt độc lập & Hoàn thành Milestone Project Quý 2 (QP-02: Chuỗi cung ứng Đa chi nhánh)
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Clean Architecture — Part III (Ch. 7–11: SOLID) & Part V (Ch. 22: Clean Architecture, Dependency Rule, Ports & Adapters)
+- 2. Troubleshooting Java — Ch. 6 (VisualVM/JFR Profiling), Ch. 7 (Heap Dump & Memory Leaks) & Ch. 8 (Thread Dump & Deadlocks)
+- 3. Learn JavaFX 17 — Ch. 18 (Packaging JavaFX Apps)
+- 4. Oracle JDK 21 Packaging Tool (jpackage) Guide
+
+- [Clean Architecture](https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326)
+- [Troubleshooting Java](https://www.manning.com/books/troubleshooting-java)
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [Oracle JDK 21 Packaging Tool (jpackage) Guide](https://docs.oracle.com/en/java/javase/21/jpackage/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Clean Architecture — Part III & Ch. 22]: Tái cấu trúc Milestone Quý 2 (`QP-02`: Chuỗi Cung ứng Đa chi nhánh) theo Clean Architecture tách 4 tầng `domain`, `application`, `infrastructure`, `presentation` với Port & Adapter + Optimistic Locking.
+- BT2 [Troubleshooting Java Ch. 6–8 & Oracle JDK 21 jpackage Guide]: Dùng VisualVM/JFR truy tìm & sửa Memory Leak (quên gỡ Listener) qua Heap Dump, phân tích Thread Dump và đóng gói bộ cài `.exe`/`.msi`/`.dmg` độc lập bằng `jlink` + `jpackage`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 07/06/2027 (2h)
+
+**Mã buổi:** `M6-W23-D1` · **Chủ đề:** Áp dụng **Clean Architecture** (Tách Domain/UseCase độc lập khỏi JavaFX & Hibernate)
+
+**Sách &amp; mục cụ thể:**
+- 1. Clean Architecture — Part III (Design Principles: Ch. 7–11 SOLID) & Part V (Architecture: Ch. 22 The Clean Architecture — The Dependency Rule, Entities, Use Cases, Interface Adapters, Frameworks & Drivers)
+
+**Liên kết chính thức:**
+  - [Clean Architecture](https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Clean Architecture — Ch. 22 (The Dependency Rule)]: Vẽ sơ đồ phụ thuộc và chia cấu trúc dự án lớn thành 4 tầng rõ ràng: `domain` (Entities thuần Java), `application` (UseCases/Ports), `infrastructure` (Spring Data JPA, Report, Flyway), `presentation` (JavaFX MVVM).
+- BT2 [Theo Clean Architecture — Ch. 11 (DIP) & Ch. 22 (Boundaries)]: Thiết kế Port Interface (`InventoryRepositoryPort`, `ReportExporterPort`) trong tầng `application` và viết Adapter cài đặt ở tầng `infrastructure` để UseCase độc lập 100% với Hibernate/JavaFX.
+
+**Đầu ra cần đạt:** Bản thiết kế Clean Architecture chuẩn cho Dự án lớn
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 08/06/2027 (2h)
+
+**Mã buổi:** `M6-W23-D2` · **Chủ đề:** Profiling & Gỡ lỗi JVM với **VisualVM / JDK Flight Recorder (JFR)**: CPU, Heap Dump & Thread Dump
+
+**Sách &amp; mục cụ thể:**
+- 1. Troubleshooting Java — Part 2: Ch. 6 (Identifying Resource Consumption Problems Using Profiling Techniques: VisualVM / JFR), Ch. 7 (Finding Hidden Issues Using Profiling Techniques: Heap Dump & Memory Leaks) & Ch. 8 (Using Advanced Visualization Tools for Profiled Data: Thread Dump & Deadlocks)
+
+**Liên kết chính thức:**
+  - [Troubleshooting Java](https://www.manning.com/books/troubleshooting-java)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Troubleshooting Java — Ch. 6–7 (Profiling & Heap Dump)]: Gắn VisualVM / JFR theo dõi ứng dụng JavaFX; cố tình tạo Memory Leak (đăng ký `ChangeListener` trên danh sách dùng chung nhưng không gỡ khi đóng Dialog mở lặp 20 lần), chụp Heap Dump truy tìm đường giữ tham chiếu (GC Root) và vá bằng `WeakChangeListener`/hủy đăng ký.
+- BT2 [Theo Troubleshooting Java — Ch. 8 (Thread Dump Analysis)]: Tạo tình huống mô phỏng Deadlock hoặc cạn kiệt HikariCP Pool, lấy Thread Dump trên VisualVM để xác định luồng bị `BLOCKED`/`WAITING` và cách khắc phục.
+
+**Đầu ra cần đạt:** Kỹ năng bắt Memory Leak & đọc Thread Dump thực chiến
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 09/06/2027 (2h)
+
+**Mã buổi:** `M6-W23-D3` · **Chủ đề:** Đóng gói ứng dụng Desktop độc lập với **`jlink`** và **`jpackage`** (Tích hợp JRE tối giản)
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 18 (Packaging JavaFX Applications / Runtime Images)
+- 2. Oracle JDK 21 Packaging Tool (jpackage) Guide — Creating Self-Contained Application Packages (.exe/.msi/.dmg)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Oracle JDK 21 Packaging Tool (jpackage) Guide](https://docs.oracle.com/en/java/javase/21/jpackage/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 18 & Oracle JDK 21 jpackage Guide]: Dùng `jdeps` phân tích phụ thuộc module và cấu hình `jlink` sinh Runtime Image tối giản (chỉ gồm các module JDK cần thiết thay vì toàn bộ JDK).
+- BT2 [Theo Oracle JDK 21 jpackage Guide]: Chạy `jpackage` đóng gói ứng dụng JavaFX + Spring Boot thành bộ cài đặt gốc (`.exe`/`.msi` trên Windows hoặc `.dmg` trên macOS) có icon riêng, shortcut Desktop và chạy độc lập không cần máy đích cài sẵn Java.
+
+**Đầu ra cần đạt:** File bộ cài đặt `.exe`/`.dmg` chạy độc lập 1 click
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 10/06/2027 (2h)
+
+**Mã buổi:** `M6-W23-D4` · **Chủ đề:** MILESTONE PROJECT QUÝ 2 (Chuỗi Cung ứng & Kho vận Đa chi nhánh - Phần 1): Cốt lõi Đa chi nhánh & Locking
+
+**Sách &amp; mục cụ thể:**
+- 1. Clean Architecture — Ch. 22 (Clean Architecture Implementation)
+- 2. Java Persistence with Spring Data & Hibernate (Ch. 14) & High-Performance Java Persistence (Ch. 16: Locking)
+
+**Liên kết chính thức:**
+  - [Clean Architecture](https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326)
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Clean Architecture Ch. 22 & Java Persistence Ch. 14]: Triển khai phần 1 Milestone Project Quý 2 (`QP-02`: Hệ thống Chuỗi Cung ứng & Kho vận Đa chi nhánh) với Flyway + Spring Data JPA + HikariCP cho Kho trung tâm, Chi nhánh và Phiếu điều chuyển kho.
+- BT2 [Theo High-Performance Java Persistence — Ch. 16]: Áp dụng Optimistic Locking (`@Version`) + `@Transactional` khi nhiều chi nhánh đồng thời xuất/nhập và điều chuyển cùng mã hàng, đảm bảo tổng tồn kho toàn chuỗi luôn cân đối.
+
+**Đầu ra cần đạt:** Lõi nghiệp vụ Kho vận Đa chi nhánh chạy ổn định
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 11/06/2027 (2h)
+
+**Mã buổi:** `M6-W23-D5` · **Chủ đề:** MILESTONE PROJECT QUÝ 2 (Phần 2): Giao diện MVVM Đa luồng, Báo cáo Xuất-Nhập-Tồn & Đóng gói
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 (Ch. 16–17), Spring Start Here (Ch. 3–5), Troubleshooting Java (Ch. 6–8) & Oracle jpackage Guide
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [Troubleshooting Java](https://www.manning.com/books/troubleshooting-java)
+  - [Oracle JDK 21 Packaging Tool (jpackage) Guide](https://docs.oracle.com/en/java/javase/21/jpackage/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 & Spring Start Here]: Hoàn thiện giao diện JavaFX (`AtlantaFX` + MVVM + `Task` nền + Biểu đồ tồn kho đa chi nhánh) và xuất báo cáo Xuất-Nhập-Tồn ra PDF/Excel cho `QP-02`.
+- BT2 [Theo Troubleshooting Java Ch. 6–8 & Oracle jpackage Guide]: Chạy bộ Testcontainers, theo dõi 10 phút trên VisualVM xác nhận Heap ổn định không rò rỉ bộ nhớ, và xuất bộ cài đặt hoàn chỉnh bằng `jpackage`.
+
+**Đầu ra cần đạt:** MILESTONE PROJECT QUÝ 2 (QP-02) hoàn thiện & đóng gói xong
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 12/06/2027 (2h)
+
+**Mã buổi:** `M6-W23-D6` · **Chủ đề:** Tổng kết Tuần 23: Nghiệm thu Milestone Project Quý 2 (QP-02) & Hoàn thành 5 bài thực hành Tuần 23
+
+**Sách &amp; mục cụ thể:**
+- 1. Clean Architecture (Part III & V) & Troubleshooting Java (Ch. 6–8)
+
+**Liên kết chính thức:**
+  - [Clean Architecture](https://www.pearson.com/en-us/subject-catalog/p/clean-architecture-a-craftsman-s-guide-to-software-structure-and-design/P200000009528/9780134494326)
+  - [Troubleshooting Java](https://www.manning.com/books/troubleshooting-java)
+
+**2 Bài tập áp dụng:**
+- BT1 [Nghiệm thu Milestone Project Quý 2 — QP-02]: Hoàn thiện tài liệu kiến trúc Clean Architecture (sơ đồ Dependency Rule, ERD, kết quả VisualVM/Testcontainers) và phát hành bộ cài đặt `QP-02` lên GitHub Releases.
+- BT2 [Tổng hợp Tuần 23]: Hoàn thành 5 bài tập thực hành Tuần 23 (Sheet `Bai_Tap_Tuan_120`: W23-BT1..BT5).
+
+**Đầu ra cần đạt:** Hoàn tất QP-02 + 5/5 BT Tuần W23
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W23-BT1` | Kiến trúc & Tối ưu | Nâng cao | Tái cấu trúc 1 module cốt lõi theo chuẩn Clean Architecture (Domain thuần không phụ thuộc JPA hay JavaFX). | Tầng Domain không chứa bất kỳ import `jakarta.*` hay `javafx.*` nào |
+| `W23-BT2` | Testing & DevOps | Nâng cao | Cố tình tạo Memory Leak trên JavaFX (listener không hủy), dùng VisualVM chụp Heap Dump và xác định chính xác GC Root giữ đối tượng. | Chứng minh dung lượng Heap giảm về bình thường sau khi vá leak |
+| `W23-BT3` | Testing & DevOps | Khá | Dùng VisualVM/jstack lấy Thread Dump trong tình huống giả lập Deadlock DB/Thread và đọc ra 2 luồng đang khóa chéo nhau. | Đọc đúng trạng thái BLOCKED/WAITING trong Thread Dump |
+| `W23-BT4` | Testing & DevOps | Khá | Dùng `jlink` tạo Custom JRE tối giản và `jpackage` đóng gói ứng dụng thành bộ cài đặt gốc (`.exe`/`.msi`/`.dmg`). | Dung lượng gọn, chạy độc lập trên máy chưa cài JDK |
+| `W23-BT5` | Tích hợp DB + GUI | Nâng cao | Nghiệm thu tổng thể Milestone Project Quý 2 (Chuỗi cung ứng Đa chi nhánh): Kiểm tra khóa đồng thời chuyển kho, báo cáo PDF/Excel và file cài đặt. | Đạt 100% tiêu chí nghiệm thu của QP-02 |

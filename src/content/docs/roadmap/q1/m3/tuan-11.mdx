@@ -1,0 +1,176 @@
+---
+title: "Tuần 11 — JavaFX Properties, Data Binding, TableView & Tối ưu SQL Phân trang/BLOB"
+description: "Quý 1 • Tháng 3 (15/03/2027 – 20/03/2027)"
+sidebar:
+  label: "Tuần 11"
+  order: 11
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 3" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 15/03/2027 – 20/03/2027
+
+  **Trọng tâm Database:** Phân trang (LIMIT/OFFSET vs Keyset Pagination), Indexing cơ bản, Lưu trữ ảnh/file (BLOB/BYTEA)
+
+  **Trọng tâm Java GUI:** StringProperty/ObjectProperty, Bidirectional Binding, ObservableList, FilteredList, SortedList, TableView
+
+  **Đầu ra:** Làm chủ Data Binding 2 chiều và tối ưu truy vấn hiển thị dữ liệu lớn lên TableView
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Learn JavaFX 17 — Ch. 3–4 (Properties & Bidirectional/Fluent Bindings), Ch. 5 (ObservableList/FilteredList/SortedList), Ch. 12 (ImageView), Ch. 13 (TableView)
+- 2. SQL Performance Explained — Ch. 1–2 (B-Tree Index, Where Clause) & Ch. 6 (Partial Results: Keyset vs OFFSET Pagination)
+- 3. Core Java, Vol. II, 13th Ed. — Ch. 5 (5.5: BLOB/Binary Streams)
+- 4. SQL Pocket Guide, 4th Ed. — Ch. 4 (LIMIT)
+
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [SQL Performance Explained](https://sql-performance-explained.com/)
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+- [Use The Index, Luke! (Online Companion)](https://use-the-index-luke.com/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Learn JavaFX 17 — Ch. 3–5, 13]: Xây dựng `TransactionFXModel` dùng JavaFX Properties, kết nối `bindBidirectional` + `BooleanBinding` tự khóa nút Lưu, và dựng `TableView` lọc/sắp xếp tức thì với `FilteredList` + `SortedList`.
+- BT2 [SQL Performance Explained Ch. 1–2, 6 & Core Java Vol. II Ch. 5.5]: Benchmark phân trang 100.000 dòng so sánh `OFFSET` vs Keyset Pagination (có Composite Index), kết hợp lưu/đọc ảnh hóa đơn (`BYTEA`/`BLOB`) lên `ImageView`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 15/03/2027 (2h)
+
+**Mã buổi:** `M3-W11-D1` · **Chủ đề:** JavaFX Properties (`StringProperty`, `DoubleProperty`, `ObjectProperty`) & ChangeListener
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 3 (Understanding Properties and Bindings: StringProperty, DoubleProperty, ObjectProperty, InvalidationListener vs ChangeListener)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 3 (JavaFX Properties)]: Xây dựng lớp `TransactionFXModel` sử dụng `LongProperty`, `StringProperty`, `ObjectProperty<BigDecimal>`, `ObjectProperty<LocalDate>` theo đúng chuẩn getter/setter/property-accessor.
+- BT2 [Theo Learn JavaFX 17 — Ch. 3 (InvalidationListener vs ChangeListener)]: Gắn `ChangeListener` lên `quantityProperty` và `unitPriceProperty` để tự động tính và cập nhật `totalAmountProperty` ngay khi người dùng thay đổi giá trị.
+
+**Đầu ra cần đạt:** Model hỗ trợ JavaFX Properties chuẩn
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 16/03/2027 (2h)
+
+**Mã buổi:** `M3-W11-D2` · **Chủ đề:** Data Binding 1 chiều, 2 chiều (`bindBidirectional`) & Fluent Binding API (`Bindings.createStringBinding`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 3–4 (Unidirectional & Bidirectional Bindings, High-Level Fluent Binding API, Low-Level Custom Bindings)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 3–4 (Bidirectional Binding)]: Dùng `bindBidirectional()` kết nối trực tiếp các `TextField`/`ComboBox`/`DatePicker` trên Form với `TransactionFXModel`, loại bỏ thao tác đọc `getText()` thủ công.
+- BT2 [Theo Learn JavaFX 17 — Ch. 4 (Fluent & Custom Bindings)]: Tạo `BooleanBinding` kết hợp nhiều điều kiện hợp lệ (mô tả không rỗng, số tiền &gt; 0, đã chọn ví) và bind vào `saveButton.disableProperty()`.
+
+**Đầu ra cần đạt:** Form tự động đồng bộ & kiểm soát nút Lưu bằng Binding
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 17/03/2027 (2h)
+
+**Mã buổi:** `M3-W11-D3` · **Chủ đề:** Observable Collections (`ObservableList`, `FilteredList`, `SortedList`) & `TableView` Nâng cao
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 5 (Understanding Observable Collections: ObservableList, FilteredList, SortedList) & Ch. 13 (Understanding TableView: CellValueFactory & CellFactory)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 5 & Ch. 13 (TableView + FilteredList + SortedList)]: Nạp dữ liệu giao dịch vào `ObservableList` bọc qua `FilteredList` và `SortedList` (bind `comparatorProperty` với `TableView`) để lọc tức thì theo từ khóa + loại Thu/Chi + khoảng ngày.
+- BT2 [Theo Learn JavaFX 17 — Ch. 13 (Custom TableCell)]: Tạo Custom `TableCell` hiển thị số tiền định dạng màu xanh/đỏ và tạo cột Action chứa 2 nút Sửa/Xóa ngay trên từng dòng bảng.
+
+**Đầu ra cần đạt:** TableView lọc thời gian thực + Action buttons
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 18/03/2027 (2h)
+
+**Mã buổi:** `M3-W11-D4` · **Chủ đề:** Tối ưu SQL cho GUI: Indexing cơ bản & Phân trang (`OFFSET` vs Keyset/Seek Pagination)
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Performance Explained — Ch. 1 (Anatomy of an SQL Index: B-Tree Structure), Ch. 2 (The Where Clause) & Ch. 6 (Partial Results: Paging with OFFSET vs Seek/Keyset Pagination)
+- 2. SQL Pocket Guide, 4th Ed. — Ch. 4 (The LIMIT Clause)
+
+**Liên kết chính thức:**
+  - [SQL Performance Explained](https://sql-performance-explained.com/)
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+  - [Use The Index, Luke! (Online Companion)](https://use-the-index-luke.com/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Performance Explained — Ch. 6 (Partial Results: Seek Method vs OFFSET)]: Sinh 100.000 bản ghi giao dịch mẫu, đo thời gian phân trang ở trang cuối bằng `LIMIT 50 OFFSET 99950` so với Keyset Pagination (`WHERE (tx_date, id) < (?, ?) ORDER BY tx_date DESC, id DESC LIMIT 50`).
+- BT2 [Theo SQL Performance Explained — Ch. 1–2 (B-Tree Index & Where Clause)]: Tạo Composite Index trên `(wallet_id, tx_date DESC, id DESC)` theo đúng thứ tự cột được khuyến nghị trong Ch. 2 và ghi lại mức cải thiện thời gian truy vấn.
+
+**Đầu ra cần đạt:** Báo cáo đo tốc độ Index & Keyset Pagination
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 19/03/2027 (2h)
+
+**Mã buổi:** `M3-W11-D5` · **Chủ đề:** Lưu trữ & Hiển thị Tệp/Hình ảnh hóa đơn (`BYTEA`/`BLOB` vs lưu đường dẫn file) trên JavaFX `ImageView`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.5: Reading & Writing LOBs — BLOB/CLOB via Binary Streams)
+- 2. Learn JavaFX 17 — Ch. 12 (Image & ImageView, FileChooser)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.5: BLOBs) & Learn JavaFX 17 — Ch. 12]: Dùng JavaFX `FileChooser` chọn ảnh hóa đơn (`.png`/`.jpg`), kiểm tra dung lượng giới hạn và lưu vào cột `BYTEA`/`BLOB` bằng `PreparedStatement.setBinaryStream()`.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.5) & Learn JavaFX 17 — Ch. 12 (ImageView)]: Đọc mảng byte/InputStream từ `ResultSet.getBinaryStream()` tạo đối tượng `new Image(inputStream)` và hiển thị xem trước sắc nét trong hộp thoại chi tiết giao dịch.
+
+**Đầu ra cần đạt:** Tính năng lưu và xem ảnh hóa đơn từ DB
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 20/03/2027 (2h)
+
+**Mã buổi:** `M3-W11-D6` · **Chủ đề:** Ôn tập Tuần 11: Binding/TableView + SQL Pagination & Hoàn thành 5 bài thực hành Tuần 11
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 3–5, 13 (Properties, Binding, ObservableList, TableView)
+- 2. SQL Performance Explained — Ch. 1–2, 6 (Indexing & Keyset Pagination)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [SQL Performance Explained](https://sql-performance-explained.com/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 12–13 & SQL Performance Explained — Ch. 6]: Kết nối hoàn chỉnh control `Pagination` của JavaFX với truy vấn Keyset/Indexed Pagination từ DB cho bảng 100.000 dòng giao dịch.
+- BT2 [Tổng hợp Tuần 11]: Hoàn thành 5 bài tập thực hành Tuần 11 (Sheet `Bai_Tap_Tuan_120`: W11-BT1..BT5).
+
+**Đầu ra cần đạt:** TableView phân trang tối ưu + 5/5 BT Tuần W11
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W11-BT1` | Java GUI | Cơ bản | Dùng `bindBidirectional` đồng bộ dữ liệu 2 chiều giữa 4 trường nhập trên Form với 1 đối tượng `Model` dùng JavaFX Properties. | Sửa trên Form tự đổi Model và ngược lại |
+| `W11-BT2` | Java GUI | Trung bình | Viết biểu thức `BooleanBinding` phức hợp: Nút Lưu chỉ sáng khi Tên khác rỗng, Số tiền &gt; 0 và đã chọn Danh mục. | Trạng thái nút cập nhật tức thời theo từng phím gõ |
+| `W11-BT3` | Java GUI | Trung bình | Dựng `TableView` kết hợp `FilteredList` và `SortedList` cho phép lọc đồng thời theo Từ khóa, Loại giao dịch và Khoảng ngày. | Vừa lọc vừa bấm sắp xếp tiêu đề cột hoạt động chính xác |
+| `W11-BT4` | Database / SQL | Khá | So sánh tốc độ phân trang bằng `LIMIT/OFFSET` so với Keyset Pagination trên bảng 100.000 bản ghi và giải thích nguyên nhân. | Có số liệu thời gian thực thi (ms) và tạo Index phù hợp |
+| `W11-BT5` | Tích hợp DB + GUI | Khá | Cài đặt tính năng upload ảnh hóa đơn vào cột `BYTEA`/`BLOB` của DB và hiển thị lại ảnh phóng to khi bấm vào dòng bảng. | Giới hạn dung lượng ảnh &lt; 2MB, không lỗi khi bản ghi không có ảnh |

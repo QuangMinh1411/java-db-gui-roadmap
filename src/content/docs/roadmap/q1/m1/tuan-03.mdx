@@ -1,0 +1,176 @@
+---
+title: "Tuần 03 — Truy vấn SQL Nâng cao & Nhập môn Java Swing (EDT, Components)"
+description: "Quý 1 • Tháng 1 (18/01/2027 – 23/01/2027)"
+sidebar:
+  label: "Tuần 03"
+  order: 3
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 1" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 18/01/2027 – 23/01/2027
+
+  **Trọng tâm Database:** INNER/LEFT JOIN, GROUP BY/HAVING, Subquery, CTE và Views
+
+  **Trọng tâm Java GUI:** Kiến trúc Swing, Event Dispatch Thread (EDT), JFrame, JPanel, Controls cơ bản
+
+  **Đầu ra:** Viết thành thạo báo cáo SQL và dựng được khung cửa sổ Swing đầu tiên
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. SQL Pocket Guide, 4th Ed. — Ch. 4 (Querying Basics), Ch. 5 (Views), Ch. 7 (Aggregate Functions), Ch. 8 (CASE, GROUP BY), Ch. 9 (JOINs, CTEs)
+- 2. Core Java, Vol. II, 13th Ed. — Ch. 10 (10.1–10.3: Swing Frames & EDT), Ch. 11 (11.3–11.5, 11.8: Controls, Menus, Dialogs)
+- 3. Java Swing, 2nd Ed. — Ch. 1–2 (MVC & EDT), Ch. 5, 7, 10
+- 4. Java: A Beginner's Guide, 9th Ed. — Ch. 16 (Introducing Swing)
+
+- [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+- [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [SQL Pocket Guide — Ch. 4, 8, 9]: Viết bộ truy vấn SQL gồm `INNER/LEFT/SELF JOIN`, báo cáo `GROUP BY/HAVING` kết hợp `CASE WHEN`, tái cấu trúc truy vấn lồng bằng CTE (`WITH`) và đóng gói thành 2 `VIEW` cho giao diện.
+- BT2 [Core Java Vol. II Ch. 10.2, 11.3–11.8 & Java Swing Ch. 1–2]: Dựng khung ứng dụng Swing chuẩn EDT (`EventQueue.invokeLater`) gồm `LoginDialog` (modal), `MainFrame` có `JMenuBar`/`JToolBar` và Form nhập liệu xác nhận bằng `JOptionPane`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 18/01/2027 (2h)
+
+**Mã buổi:** `M1-W03-D1` · **Chủ đề:** SQL Queries: `SELECT`, `WHERE`, `ORDER BY`, `INNER JOIN`, `LEFT JOIN` nhiều bảng
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Pocket Guide, 4th Ed. — Ch. 4 (Querying Basics: SELECT, FROM, WHERE, ORDER BY, DISTINCT) & Ch. 9 (Working with Multiple Tables: INNER JOIN, LEFT/RIGHT/FULL OUTER JOIN, Self Join)
+
+**Liên kết chính thức:**
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Pocket Guide — Ch. 4 & Ch. 9 (Join Basics & INNER JOIN)]: Viết 6 câu truy vấn `INNER JOIN` nhiều bảng lấy danh sách `contacts` kèm tên `groups`, số lượng ghi chú và danh sách `tags` sắp xếp theo `ORDER BY`.
+- BT2 [Theo SQL Pocket Guide — Ch. 9 (LEFT JOIN & Self Join)]: Viết truy vấn `LEFT JOIN ... WHERE ... IS NULL` tìm liên hệ chưa có ghi chú/chưa gắn nhóm, và 1 câu `SELF JOIN` tìm các liên hệ trùng số điện thoại hoặc cùng thành phố.
+
+**Đầu ra cần đạt:** File `queries_join.sql` chạy đúng kết quả
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 19/01/2027 (2h)
+
+**Mã buổi:** `M1-W03-D2` · **Chủ đề:** SQL Tổng hợp: `GROUP BY`, `HAVING`, Hàm tổng hợp (`COUNT`, `SUM`, `AVG`) & `CASE WHEN`
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Pocket Guide, 4th Ed. — Ch. 4 (The GROUP BY Clause, The HAVING Clause), Ch. 7 (Aggregate Functions) & Ch. 8 (Advanced Querying Concepts: Case Statements, Grouping and Summarizing)
+
+**Liên kết chính thức:**
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Pocket Guide — Ch. 4 & Ch. 7–8 (GROUP BY, HAVING, Aggregate Functions)]: Viết truy vấn thống kê tổng số liên hệ, ngày cập nhật gần nhất theo từng nhóm và dùng `HAVING COUNT(*) >= 5` lọc nhóm lớn (phân biệt `WHERE` và `HAVING`).
+- BT2 [Theo SQL Pocket Guide — Ch. 8 (Case Statements)]: Dùng `CASE WHEN` phân loại mức độ ưu tiên ghi chú (`Khẩn cấp`, `Bình thường`, `Lưu trữ`) và tổng hợp số lượng theo từng mức trên cùng một bảng kết quả.
+
+**Đầu ra cần đạt:** File `queries_agg.sql` với các báo cáo thống kê
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 20/01/2027 (2h)
+
+**Mã buổi:** `M1-W03-D3` · **Chủ đề:** SQL Subqueries, CTE (`WITH`) & Tạo `VIEW` đơn giản hóa truy vấn cho GUI
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Pocket Guide, 4th Ed. — Ch. 4 (Selecting/Filtering on Subqueries), Ch. 5 (Views) & Ch. 9 (Common Table Expressions: CTEs Versus Subqueries)
+
+**Liên kết chính thức:**
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Pocket Guide — Ch. 9 (CTEs Versus Subqueries)]: Viết lại 2 truy vấn lồng nhau phức tạp (tìm nhóm có nhiều liên hệ nhất và Top 3 liên hệ có nhiều ghi chú nhất) bằng CTE (`WITH ... AS`) để tối ưu tính dễ đọc.
+- BT2 [Theo SQL Pocket Guide — Ch. 4–5 (Views)]: Tạo 2 `VIEW` cố định trong CSDL (`v_contact_overview` và `v_recent_notes`) tổng hợp sẵn thông tin đa bảng để tầng Java GUI truy vấn gọn nhẹ.
+
+**Đầu ra cần đạt:** 2 SQL Views đã tạo sẵn trong Database
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 21/01/2027 (2h)
+
+**Mã buổi:** `M1-W03-D4` · **Chủ đề:** Nhập môn Java Swing: Kiến trúc thành phần, `JFrame`, `JPanel` & Event Dispatch Thread (EDT)
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 10 (10.1–10.3: Swing Architecture, Displaying Frames, Displaying Information in a Component)
+- 2. Java Swing, 2nd Ed. — Ch. 1 (1.1–1.4: Introducing Swing & MVC Connection) & Ch. 2 (Jump-Starting a Swing Application & EDT)
+- 3. Java: A Beginner's Guide, 9th Ed. — Ch. 16 (Introducing Swing: Lightweight Components, Event Dispatch Thread)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+  - [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 10 (10.2) & Java Swing — Ch. 1–2]: Tạo ứng dụng Swing đầu tiên khởi chạy đúng chuẩn trên Event Dispatch Thread qua `EventQueue.invokeLater()` / `SwingUtilities.invokeLater()`, cấu hình `JFrame` (kích thước theo màn hình, icon, `DISPOSE_ON_CLOSE`) và kiểm chứng `SwingUtilities.isEventDispatchThread() == true`.
+- BT2 [Theo Core Java Vol. II — Ch. 11 (11.5: Menus) & Java Swing — Ch. 2]: Dựng khung cửa sổ chính (`MainFrame`) có `JMenuBar` (File/Edit/Help), `JToolBar` và thanh trạng thái `StatusBar` đặt ở cạnh dưới.
+
+**Đầu ra cần đạt:** Cửa sổ khung chính Swing chuẩn EDT
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 22/01/2027 (2h)
+
+**Mã buổi:** `M1-W03-D5` · **Chủ đề:** Swing Basic Controls: `JLabel`, `JTextField`, `JTextArea`, `JButton`, `JCheckBox`, `JRadioButton`, `JOptionPane`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 11 (11.3: Text Input, 11.4: Choice Components, 11.8: Dialog Boxes / JOptionPane)
+- 2. Java Swing, 2nd Ed. — Ch. 5 (Buttons), Ch. 7 (Lists and Combo Boxes) & Ch. 10 (Dialogs: JOptionPane)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Java Swing, 2nd Ed.](https://www.oreilly.com/library/view/java-swing-2nd/0596004087/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 11 (11.3–11.4) & Java Swing — Ch. 5, 7]: Thiết kế `ContactFormPanel` gồm `JLabel`, `JTextField`, `JTextArea` (trong `JScrollPane`), `JComboBox` chọn nhóm, `JCheckBox` yêu thích và `ButtonGroup` + `JRadioButton` chọn loại liên hệ.
+- BT2 [Theo Core Java Vol. II — Ch. 11 (11.8) & Java Swing — Ch. 10]: Gắn xử lý nút Lưu và Xóa trắng; hiển thị hộp thoại xác nhận (`showConfirmDialog`) và cảnh báo lỗi (`showMessageDialog`) bằng `JOptionPane`.
+
+**Đầu ra cần đạt:** Form nhập liệu Swing tương tác cơ bản
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 23/01/2027 (2h)
+
+**Mã buổi:** `M1-W03-D6` · **Chủ đề:** Ôn tập Tuần 3: SQL Join/View + Swing Controls & Hoàn thành 5 bài thực hành Tuần 3
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Pocket Guide, 4th Ed. — Ch. 8–9 (Aggregation, Joins, CTEs)
+- 2. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 10–11 (Frames, Events, Swing Controls & Dialogs)
+
+**Liên kết chính thức:**
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 11 (11.3, 11.8)]: Tạo hộp thoại Đăng nhập `LoginDialog extends JDialog` (modal) dùng `JTextField` + `JPasswordField`, kiểm tra tài khoản mẫu và chỉ mở `MainFrame` khi xác thực thành công.
+- BT2 [Theo SQL Pocket Guide Ch. 8–9 & Core Java Vol. II Ch. 10–11]: Hoàn thành 5 bài thực hành Tuần 3 (Sheet `Bai_Tap_Tuan_120`: W03-BT1..BT5) gồm báo cáo SQL và màn hình Swing.
+
+**Đầu ra cần đạt:** Login Dialog + Main Form + 5/5 BT Tuần W03
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W03-BT1` | Database / SQL | Trung bình | Viết 3 truy vấn sử dụng `INNER JOIN`, `LEFT JOIN` và `SELF JOIN` (nhân viên - người quản lý trực tiếp). | Trả về đúng tập bản ghi kể cả trường hợp NULL |
+| `W03-BT2` | Database / SQL | Trung bình | Viết báo cáo SQL dùng `GROUP BY`, `HAVING` và `CASE WHEN` thống kê doanh thu theo từng quý và xếp hạng khách hàng VIP. | Đúng tổng số liệu, phân biệt rõ WHERE và HAVING |
+| `W03-BT3` | Database / SQL | Khá | Tạo 2 `VIEW` và 1 truy vấn dùng CTE (`WITH`) tìm Top 3 sản phẩm bán chạy nhất của mỗi danh mục. | Truy vấn gọn, chạy đúng trên dữ liệu mẫu |
+| `W03-BT4` | Java GUI | Cơ bản | Tạo ứng dụng Swing có thanh Menu (`File`, `Edit`, `Help`), hộp thoại Giới thiệu và kiểm tra toàn bộ code UI chạy trên EDT. | `SwingUtilities.isEventDispatchThread()` trả về true |
+| `W03-BT5` | Java GUI | Cơ bản | Thiết kế Form Đăng ký tài khoản Swing gồm đầy đủ trường nhập mật khẩu (`JPasswordField`), chọn giới tính, sở thích và hiện kết quả qua `JOptionPane`. | Nhập/đọc giá trị chuẩn xác, có xóa trắng form |

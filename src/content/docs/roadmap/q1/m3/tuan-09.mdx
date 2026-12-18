@@ -1,0 +1,178 @@
+---
+title: "Tuần 09 — Nhập môn JavaFX Hiện đại: Stage, Scene, Scene Graph & Layouts"
+description: "Quý 1 • Tháng 3 (01/03/2027 – 06/03/2027)"
+sidebar:
+  label: "Tuần 09"
+  order: 9
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 3" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 01/03/2027 – 06/03/2027
+
+  **Trọng tâm Database:** Tái sử dụng tầng DAO/JDBC đã viết sang ứng dụng JavaFX
+
+  **Trọng tâm Java GUI:** Vòng đời JavaFX, Scene Graph, VBox/HBox/BorderPane/GridPane, Event Filters & Handlers
+
+  **Đầu ra:** Chuyển đổi mượt mà từ Swing sang JavaFX 21+ trên Maven/Gradle
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Learn JavaFX 17 — Ch. 1 (Life-Cycle: init/start/stop), Ch. 6 (Stage, Scene, Modality), Ch. 7 (Event Filters vs Handlers), Ch. 8 (Layout Panes), Ch. 12 (Controls & Custom Cells)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 1–4
+- 3. Mastering JavaFX 10 — Ch. 2 (Scene Graph)
+
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+- [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Learn JavaFX 17 Ch. 1, 6, 8 & Mastering JavaFX 10 Ch. 2]: Khởi tạo dự án OpenJFX 21+ kiểm chứng luồng `init()`/`start()`/`stop()`, dựng Dashboard Tài chính bằng `BorderPane` + `VBox`/`HBox`/`GridPane` (`ColumnConstraints`) và cửa sổ con `APPLICATION_MODAL`.
+- BT2 [Learn JavaFX 17 Ch. 7, 12 & JavaFX 9 by Example Ch. 3–4]: Viết `EventFilter` chặn ký tự chữ trên ô nhập tiền (`event.consume()`), tùy biến `DatePicker` (`DayCellFactory`) và Custom `ListCell<Transaction>` nạp dữ liệu thật từ JDBC DAO.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 01/03/2027 (2h)
+
+**Mã buổi:** `M3-W09-D1` · **Chủ đề:** Cấu hình dự án JavaFX (OpenJFX 21+) với Maven/Gradle & Vòng đời ứng dụng (`init`, `start`, `stop`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 1 (Getting Started: JavaFX Architecture, Application Class, Life-Cycle: init, start, stop, Launching)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 1 (Getting Started: Setting Up JavaFX & First Application)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 1 & JavaFX 9 by Example — Ch. 1]: Khởi tạo dự án JavaFX 21+ bằng Maven (`javafx-maven-plugin`) chạy ổn định trên IntelliJ IDEA, tích hợp sẵn driver JDBC PostgreSQL/MySQL.
+- BT2 [Theo Learn JavaFX 17 — Ch. 1 (Life-Cycle Methods)]: Viết ứng dụng ghi log tên luồng (`Thread.currentThread().getName()`) trong `main()`, `init()`, `start()`, `stop()` để kiểm chứng `init()` chạy trên JavaFX-Launcher còn `start()`/`stop()` chạy trên JavaFX Application Thread.
+
+**Đầu ra cần đạt:** Template dự án JavaFX + JDBC chạy chuẩn
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 02/03/2027 (2h)
+
+**Mã buổi:** `M3-W09-D2` · **Chủ đề:** Kiến trúc `Stage`, `Scene`, `Scene Graph` (Nodes, Branches, Leaves) & Đa cửa sổ
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 2 (Properties & Basics) & Ch. 6 (Understanding Stage & Scene: Modality, StageStyle, Scene Graph)
+- 2. Mastering JavaFX 10 — Ch. 2 (Building Blocks: Stage, Scene & Scene Graph Hierarchy)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 6 & Mastering JavaFX 10 — Ch. 2]: Xây dựng ứng dụng đa `Scene` chuyển đổi mượt giữa Màn hình Đăng nhập và Màn hình Chính trên cùng 1 `PrimaryStage`.
+- BT2 [Theo Learn JavaFX 17 — Ch. 6 (Stage Modality & Owner)]: Tạo cửa sổ con `Stage` thiết lập `initOwner(primaryStage)` và `initModality(Modality.APPLICATION_MODAL)` làm hộp thoại thêm mới giao dịch tài chính.
+
+**Đầu ra cần đạt:** Cơ chế chuyển Scene và quản lý Modal Stage
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 03/03/2027 (2h)
+
+**Mã buổi:** `M3-W09-D3` · **Chủ đề:** JavaFX Layout Panes: `BorderPane`, `VBox`, `HBox`, `GridPane`, `StackPane`, `FlowPane`
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 8 (Understanding Layout Panes: HBox, VBox, FlowPane, BorderPane, StackPane, GridPane)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 2 (JavaFX Fundamentals & Layout Panes)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 8 & JavaFX 9 by Example — Ch. 2]: Dựng khung Dashboard Quản lý Tài chính bằng `BorderPane` (Left: Sidebar `VBox`, Top: Header `HBox` có `Region` đẩy nút sang phải, Center: `StackPane` chứa vùng nội dung).
+- BT2 [Theo Learn JavaFX 17 — Ch. 8 (GridPane & ColumnConstraints)]: Thiết kế form nhập khoản Thu/Chi bằng `GridPane` thiết lập `ColumnConstraints` (`Priority.ALWAYS`) để các trường nhập tự co giãn cân đối.
+
+**Đầu ra cần đạt:** Bố cục Dashboard JavaFX hiện đại
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 04/03/2027 (2h)
+
+**Mã buổi:** `M3-W09-D4` · **Chủ đề:** Hệ thống Sự kiện JavaFX: Event Capturing (Filter) vs Bubbling (Handler) & Lambda Events
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 7 (Understanding Event Handling: Event Delivery Process, Event Capturing/Filters vs Event Bubbling/Handlers)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 3 (Event Handling & Lambdas)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 7 (Event Filters & Consuming Events)]: Viết `EventFilter` (`addEventFilter(KeyEvent.KEY_TYPED, ...)`) trên `TextField` số tiền, gọi `event.consume()` để chặn mọi ký tự không phải chữ số hoặc dấu thập phân.
+- BT2 [Theo Learn JavaFX 17 — Ch. 7 & JavaFX 9 by Example — Ch. 3]: Đăng ký phím tắt toàn cục trên `Scene` bằng `KeyCodeCombination` (`Ctrl+N`, `Ctrl+S`) và xử lý sự kiện Double-Click (`event.getClickCount() == 2`) trên danh sách.
+
+**Đầu ra cần đạt:** Input số chuẩn xác bằng EventFilter
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 05/03/2027 (2h)
+
+**Mã buổi:** `M3-W09-D5` · **Chủ đề:** Các Controls cốt lõi trong JavaFX: `DatePicker`, `ComboBox`, `ListView`, `Pagination`, `Alert`
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 12 (Understanding Controls: DatePicker, ComboBox, ListView, Cell Factories, Pagination, Alert Dialogs)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 4 (Controls & Custom Cells)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 12 (DatePicker & StringConverter / DayCellFactory)]: Tùy biến `DatePicker` định dạng `dd/MM/yyyy` qua `StringConverter<LocalDate>` và dùng `setDayCellFactory` vô hiệu hóa các ngày trong tương lai.
+- BT2 [Theo Learn JavaFX 17 — Ch. 12 (ListView & Custom ListCell)]: Tạo Custom `ListCell<Transaction>` hiển thị thẻ giao dịch 2 dòng (Tên danh mục + ngày bên trái, Số tiền tô xanh Thu / đỏ Chi bên phải).
+
+**Đầu ra cần đạt:** Custom ListCell & DatePicker chuẩn nghiệp vụ
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 06/03/2027 (2h)
+
+**Mã buổi:** `M3-W09-D6` · **Chủ đề:** Ôn tập Tuần 9: Nền tảng JavaFX + Hoàn thành 5 bài thực hành Tuần 9
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 1, 6, 7, 8, 12 (Core JavaFX Review)
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 1–4
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 8, 12 & Core Java Vol. II — Ch. 5]: Tái sử dụng tầng JDBC DAO đã học ở Tháng 2 kết nối vào giao diện JavaFX vừa dựng để tải danh mục Thu/Chi thật từ PostgreSQL/MySQL.
+- BT2 [Tổng hợp Tuần 9]: Hoàn thành 5 bài tập thực hành Tuần 9 (Sheet `Bai_Tap_Tuan_120`: W09-BT1..BT5).
+
+**Đầu ra cần đạt:** JavaFX kết nối DB thật + 5/5 BT Tuần W09
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W09-BT1` | Java GUI | Cơ bản | Tạo ứng dụng JavaFX có 3 `Scene` (Login, Main, Settings) chuyển đổi mượt mà và truyền tên người dùng giữa các màn hình. | Giữ đúng kích thước cửa sổ, không rò rỉ Stage cũ |
+| `W09-BT2` | Java GUI | Cơ bản | Dựng bố cục form phức tạp bằng `GridPane` kết hợp `HBox`/`VBox` và `Priority.ALWAYS` để ô nhập tự co giãn đẹp mắt. | Giao diện cân đối ở cả màn hình 13 inch và 27 inch |
+| `W09-BT3` | Java GUI | Trung bình | Viết `EventFilter` cho `TextField` chỉ cho nhập số tiền nguyên dương và tự động chèn dấu phẩy phân cách hàng nghìn. | Không thể paste hay gõ chữ cái vào ô số tiền |
+| `W09-BT4` | Java GUI | Trung bình | Tùy biến `ListView` bằng `CellFactory` hiển thị danh sách giao dịch dạng thẻ (Card) có biểu tượng, tiêu đề, ngày và số tiền. | Không bị lỗi hiển thị dữ liệu cũ khi cuộn (xử lý tốt `empty` trong `updateItem`) |
+| `W09-BT5` | Tích hợp DB + GUI | Trung bình | Kết nối tầng DAO JDBC đã viết ở Tháng 2 vào màn hình JavaFX để hiển thị danh sách và thêm bản ghi mới vào PostgreSQL. | Tái sử dụng 100% tầng DAO không phải viết lại SQL |

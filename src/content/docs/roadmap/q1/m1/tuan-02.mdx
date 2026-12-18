@@ -1,0 +1,176 @@
+---
+title: "Tuần 02 — Exception Handling, Java Time API, Chuẩn hóa 1NF–3NF & SQL DDL/DML"
+description: "Quý 1 • Tháng 1 (11/01/2027 – 16/01/2027)"
+sidebar:
+  label: "Tuần 02"
+  order: 2
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 1" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 11/01/2027 – 16/01/2027
+
+  **Trọng tâm Database:** Chuẩn hóa dữ liệu (1NF, 2NF, 3NF), Ràng buộc toàn vẹn, SQL DDL & DML
+
+  **Trọng tâm Java GUI:** Xử lý ngoại lệ thân thiện người dùng & Định dạng ngày giờ hiển thị
+
+  **Đầu ra:** Khởi tạo được Database chuẩn 3NF với đầy đủ dữ liệu mẫu và ràng buộc
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Core Java, Vol. I, 13th Ed. — Ch. 7 (7.1–7.3: Exceptions, try-with-resources)
+- 2. Java: A Beginner's Guide, 9th Ed. — Ch. 9 (Exception Handling)
+- 3. Core Java, Vol. II, 13th Ed. — Ch. 6 (6.1–6.7: Date and Time API)
+- 4. Beginning Database Design Solutions, 2nd Ed. — Ch. 5–7 (1NF–3NF), Ch. 8–9
+- 5. SQL Pocket Guide, 4th Ed. — Ch. 5 (DDL/DML, Upsert) & Ch. 10
+
+- [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+- [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+- [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Core Java Vol. I Ch. 7.2 & Vol. II Ch. 6.2–6.7]: Xây dựng cây Custom Exception (`DatabaseException`, `ValidationException`) + `ConfigLoader` dùng `try-with-resources` và `DateTimeUtil` chuyển đổi `LocalDateTime`/`ZonedDateTime` ↔ `java.sql.Timestamp`.
+- BT2 [Beginning DB Design Solutions Ch. 5–7 & SQL Pocket Guide Ch. 5]: Chuẩn hóa bảng thô lặp cột từ 1NF → 2NF → 3NF, viết script `schema.sql` đủ ràng buộc (`FK CASCADE/RESTRICT`, `CHECK`, `UNIQUE`) và `seed_data.sql` kèm `UPSERT`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 11/01/2027 (2h)
+
+**Mã buổi:** `M1-W02-D1` · **Chủ đề:** Exception Handling nâng cao & Try-with-resources trong Java
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume I: Fundamentals, 13th Ed. — Ch. 7 (7.1: Dealing with Errors, 7.2: Catching Exceptions & try-with-resources, 7.3: Tips for Using Exceptions)
+- 2. Java: A Beginner's Guide, 9th Ed. — Ch. 9 (Exception Handling: Creating Exception Subclasses & Chained Exceptions)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. I, 13th Ed.](https://www.informit.com/store/core-java-volume-i-fundamentals-9780135328446)
+  - [Java: A Beginner's Guide, 9th Ed.](https://www.oreilly.com/library/view/java-a-beginners/9781260463569/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. I — Ch. 7 (7.1–7.3) & Java Beginner's Guide — Ch. 9]: Thiết kế cây ngoại lệ riêng (`AppException`, `DatabaseException`, `ValidationException`, `EntityNotFoundException`) hỗ trợ Chained Exception (`Throwable cause`), phân tách rõ Checked vs Unchecked.
+- BT2 [Theo Core Java Vol. I — Ch. 7 (7.2: try-with-resources)]: Viết lớp `ConfigLoader` đọc file `db.properties` bằng `try-with-resources` (`AutoCloseable`), kiểm chứng tài nguyên tự động đóng và bắt ngoại lệ bị triệt tiêu (`getSuppressed()`).
+
+**Đầu ra cần đạt:** Bộ Custom Exception & Utility đọc file cấu hình
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 12/01/2027 (2h)
+
+**Mã buổi:** `M1-W02-D2` · **Chủ đề:** Java Date/Time API (`LocalDate`, `LocalDateTime`, `ZonedDateTime`, `DateTimeFormatter`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 6 (6.1: The Time Line, 6.2: Local Dates, 6.4: Local Time, 6.5: Zoned Time, 6.6: Formatting and Parsing, 6.7: Interoperating with Legacy Code)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 6 (6.2, 6.6, 6.7)]: Xây dựng lớp tiện ích `DateTimeUtil` dùng `DateTimeFormatter` định dạng/phân tích ngày giờ chuẩn Việt Nam (`dd/MM/yyyy HH:mm`) và chuyển đổi 2 chiều giữa `LocalDateTime`/`Instant` với `java.sql.Timestamp` (Mục 6.7).
+- BT2 [Theo Core Java Vol. II — Ch. 6 (6.2–6.5)]: Viết hàm dùng `Period.between()`, `ChronoUnit.DAYS` và `ZonedDateTime` (múi giờ `Asia/Ho_Chi_Minh` và `UTC`) tính số ngày còn lại tới sinh nhật/lịch hẹn của từng liên hệ.
+
+**Đầu ra cần đạt:** Lớp `DateTimeUtil` có kiểm thử chạy đúng
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 13/01/2027 (2h)
+
+**Mã buổi:** `M1-W02-D3` · **Chủ đề:** Chuẩn hóa CSDL (Normalization: 1NF, 2NF, 3NF) & Khắc phục dị thường dữ liệu
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Part 2: Ch. 5 (Understanding Normalization: 1NF), Ch. 6 (2NF & Partial Dependencies), Ch. 7 (3NF & Transitive Dependencies, Eliminating Anomalies)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Beginning DB Design Solutions — Ch. 5–7]: Lấy bảng phẳng chưa chuẩn hóa chứa danh bạ + đơn hàng (lặp nhóm cột `Phone1, Phone2`, phụ thuộc bộ phận và phụ thuộc bắc cầu `ZipCode -> City`), thực hiện tách từng bước 1NF -&gt; 2NF -&gt; 3NF và chỉ rõ dị thường thêm/sửa/xóa đã loại bỏ.
+- BT2 [Theo Beginning DB Design Solutions — Ch. 7]: Rà soát toàn bộ bảng thiết kế của Mini-Project Tháng 1 bằng bảng kiểm 3NF, chứng minh mọi cột không khóa chỉ phụ thuộc vào toàn bộ khóa chính.
+
+**Đầu ra cần đạt:** Tài liệu phân tích chuẩn hóa 1NF -&gt; 3NF
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 14/01/2027 (2h)
+
+**Mã buổi:** `M1-W02-D4` · **Chủ đề:** SQL DDL Thực chiến: `CREATE TABLE`, Constraints (`CHECK`, `UNIQUE`, `ON DELETE CASCADE`), `ALTER`
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Pocket Guide, 4th Ed. — Ch. 5 (Creating, Updating, and Deleting: Creating Tables, Constraints, Primary & Foreign Keys, Altering Tables)
+- 2. Beginning Database Design Solutions, 2nd Ed. — Ch. 8–9 (Physical Database Implementation & Integrity Constraints)
+
+**Liên kết chính thức:**
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Pocket Guide — Ch. 5 & Beginning DB Design Solutions — Ch. 8–9]: Viết script `schema.sql` tạo đủ 5 bảng (`groups`, `contacts`, `notes`, `tags`, `contact_tags`) trên PostgreSQL/MySQL kèm `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `DEFAULT` và `CHECK`.
+- BT2 [Theo SQL Pocket Guide — Ch. 5]: Thử nghiệm thực tế hành vi `ON DELETE CASCADE` vs `ON DELETE RESTRICT` khi xóa 1 nhóm có liên hệ, và dùng `ALTER TABLE` bổ sung ràng buộc `CHECK` kiểm tra định dạng email hợp lệ.
+
+**Đầu ra cần đạt:** File `schema.sql` chạy thành công không lỗi
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 15/01/2027 (2h)
+
+**Mã buổi:** `M1-W02-D5` · **Chủ đề:** SQL DML Thực chiến: `INSERT`, `UPDATE`, `DELETE`, `UPSERT` (`ON CONFLICT`/`ON DUPLICATE KEY`)
+
+**Sách &amp; mục cụ thể:**
+- 1. SQL Pocket Guide, 4th Ed. — Ch. 5 (Creating, Updating, and Deleting: Inserting, Updating, Deleting Rows & Upsert) & Ch. 10 (How Do I...?: Update a Table Where the ID Matches Another Table)
+
+**Liên kết chính thức:**
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Pocket Guide — Ch. 5 (Inserting Rows)]: Viết script `seed_data.sql` dùng Multi-row `INSERT` chèn tối thiểu 50 bản ghi thực tế vào 5 bảng theo đúng thứ tự khóa ngoại cha trước – con sau.
+- BT2 [Theo SQL Pocket Guide — Ch. 5 & Ch. 10]: Viết 5 câu `UPDATE`/`DELETE` có mệnh đề `WHERE` an toàn (gồm cập nhật đối chiếu bảng khác) và 2 câu `UPSERT` (`INSERT ... ON CONFLICT DO UPDATE` / `ON DUPLICATE KEY UPDATE`) đồng bộ thẻ `tags`.
+
+**Đầu ra cần đạt:** File `seed_data.sql` + Dữ liệu mẫu trong DB
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 16/01/2027 (2h)
+
+**Mã buổi:** `M1-W02-D6` · **Chủ đề:** Ôn tập Tuần 2: Exception/Time + 3NF/DDL/DML & Hoàn thành 5 bài thực hành Tuần 2
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Ch. 5–7 (Normalization Review)
+- 2. SQL Pocket Guide, 4th Ed. — Ch. 5 (DDL & DML Reference)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo SQL Pocket Guide — Ch. 5 & Beginning DB Design Solutions — Ch. 5–7]: Xây dựng script `reset_db.sql` xóa và tái tạo toàn bộ lược đồ chuẩn 3NF + nạp dữ liệu mẫu tự động chạy lặp lại (idempotent) không lỗi.
+- BT2 [Theo Core Java Vol. I Ch. 7, Vol. II Ch. 6 & SQL Pocket Guide Ch. 5]: Hoàn thành 5 bài tập thực hành Tuần 2 (Sheet `Bai_Tap_Tuan_120`: W02-BT1..BT5) và kiểm chứng bằng test case.
+
+**Đầu ra cần đạt:** Bộ SQL scripts chuẩn hóa + 5/5 BT Tuần W02
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W02-BT1` | Java Core | Cơ bản | Xây dựng phân cấp Checked vs Unchecked Exception cho tầng truy xuất dữ liệu và viết test minh họa `try-with-resources`. | Tài nguyên tự động đóng ngay cả khi ném ngoại lệ |
+| `W02-BT2` | Java Core | Trung bình | Viết tiện ích tính khoảng thời gian làm việc (`Duration`/`Period`) giữa 2 mốc `ZonedDateTime` khác múi giờ. | Xử lý đúng múi giờ Asia/Ho_Chi_Minh và UTC |
+| `W02-BT3` | Database / SQL | Trung bình | Cho bảng hóa đơn thô chứa cột lặp (SP1, SP2, SP3) và tên khách hàng lặp lại; thực hiện chuẩn hóa từng bước 1NF -&gt; 2NF -&gt; 3NF. | Loại bỏ hoàn toàn dị thường thêm/sửa/xóa |
+| `W02-BT4` | Database / SQL | Cơ bản | Viết script DDL tạo 5 bảng có đầy đủ ràng buộc `PRIMARY KEY`, `FOREIGN KEY`, `UNIQUE`, `CHECK` và `DEFAULT`. | Chạy thành công trên PostgreSQL/MySQL không báo lỗi |
+| `W02-BT5` | Database / SQL | Trung bình | Thực hành viết 5 câu DML gồm Bulk `INSERT`, `UPDATE` có điều kiện phụ và `UPSERT` cập nhật số lượng tồn kho. | Dữ liệu cập nhật chính xác, không làm hỏng bản ghi khác |

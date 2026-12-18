@@ -1,0 +1,175 @@
+---
+title: "Tuần 19 — Tích hợp Spring Boot Context vào JavaFX, Spring Data JPA & Hiệu năng ORM"
+description: "Quý 2 • Tháng 5 (10/05/2027 – 15/05/2027)"
+sidebar:
+  label: "Tuần 19"
+  order: 19
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 5" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 10/05/2027 – 15/05/2027
+
+  **Trọng tâm Database:** Spring Data JPA, @Transactional, Hibernate Batching & Second-Level Cache
+
+  **Trọng tâm Java GUI:** Dependency Injection cho JavaFX Controllers/ViewModels thông qua Spring ApplicationContext
+
+  **Đầu ra:** Kết hợp mượt mà sức mạnh của Spring Boot (DI + Data JPA) với giao diện JavaFX Desktop
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Spring Start Here — Ch. 2–5 (Spring Context, @Bean, DI, Stereotypes, Singleton/Prototype Scopes) & Ch. 12–13 (DataSources & @Transactional)
+- 2. Java Persistence with Spring Data and Hibernate — Ch. 4, 14 (Spring Data JPA: JpaRepository, Pageable, Specifications)
+- 3. High-Performance Java Persistence — Part II: Ch. 13 (Batching) & Ch. 15 (Caching)
+- 4. Learn JavaFX 17 — Ch. 16 (ControllerFactory)
+
+- [Spring Start Here](https://www.manning.com/books/spring-start-here)
+- [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Spring Start Here Ch. 2–5, 13 & Learn JavaFX 17 Ch. 16]: Tích hợp Spring Boot Non-Web (`WebApplicationType.NONE`) vào JavaFX `init()`/`stop()`, tiêm Beans vào FXML Controller qua `springContext::getBean` (`@Scope("prototype")` cho dialog), và áp dụng `@Transactional(readOnly = true)` / `rollbackFor`.
+- BT2 [Java Persistence Ch. 4, 14 & High-Performance Java Persistence Ch. 13, 15]: Nối `JpaRepository` + `Pageable` trực tiếp vào control `Pagination`, bật `hibernate.jdbc.batch_size=50` chèn 2.000 dòng chấm công và cấu hình Second-Level Cache cho danh mục.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 10/05/2027 (2h)
+
+**Mã buổi:** `M5-W19-D1` · **Chủ đề:** Nền tảng Spring Context, IoC / Dependency Injection (`@Component`, `@Service`, `@Repository`) & Cấu hình Non-Web Spring Boot
+
+**Sách &amp; mục cụ thể:**
+- 1. Spring Start Here — Ch. 2 (The Spring Context: Defining Beans — @Bean, Stereotype Annotations), Ch. 3 (Wiring Beans: Constructor Injection), Ch. 4 (Using Abstractions: @Service, @Repository) & Ch. 5 (Bean Scopes: Singleton vs Prototype)
+
+**Liên kết chính thức:**
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Spring Start Here — Ch. 2–4]: Khởi tạo ứng dụng Spring Boot 3+ chạy chế độ Desktop Non-Web (`new SpringApplicationBuilder(App.class).web(WebApplicationType.NONE).run()`) để quản lý IoC Container cho tầng Backend.
+- BT2 [Theo Spring Start Here — Ch. 2, 5]: Khởi động `ConfigurableApplicationContext` trong `Application.init()` của JavaFX và đóng sạch bằng `springContext.close()` trong `Application.stop()`.
+
+**Đầu ra cần đạt:** Khởi chạy thành công JavaFX bên trong Spring Context
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 11/05/2027 (2h)
+
+**Mã buổi:** `M5-W19-D2` · **Chủ đề:** Inject Spring Beans vào JavaFX Controller (`FXMLLoader.setControllerFactory(springContext::getBean)`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Spring Start Here — Ch. 3–5 (Constructor Dependency Injection & Prototype Scope)
+- 2. Learn JavaFX 17 — Ch. 16 (FXMLLoader.setControllerFactory)
+
+**Liên kết chính thức:**
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Spring Start Here — Ch. 3, 5 & Learn JavaFX 17 — Ch. 16]: Cấu hình `fxmlLoader.setControllerFactory(springContext::getBean)`, đánh dấu các Controller là `@Component` (dùng `@Scope("prototype")` cho các cửa sổ Dialog mở nhiều lần) và tiêm `@Service`/`ViewModel` qua Constructor.
+- BT2 [Theo Spring Start Here — Ch. 2–4]: Tạo sự kiện `StageReadyEvent` phát qua `ApplicationEventPublisher` trong JavaFX `start()` để `PrimaryStageInitializer` (Spring Bean) nạp màn hình chính chuẩn kiến trúc.
+
+**Đầu ra cần đạt:** Kiến trúc JavaFX + Spring DI không còn code `new Service()`
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 12/05/2027 (2h)
+
+**Mã buổi:** `M5-W19-D3` · **Chủ đề:** Làm chủ **Spring Data JPA**: `JpaRepository`, Derived Query Methods, `@Query` & `Pageable`
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 4 (Working with Spring Data JPA: JpaRepository, Defining Query Methods, Limiting/Sorting/Paging with Pageable, @Query, Specifications)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 4 (Spring Data JPA)]: Xây dựng `EmployeeRepository`, `DepartmentRepository`, `PayrollRepository` kế thừa `JpaRepository` và `JpaSpecificationExecutor`, khai báo Derived Query Methods và `@Query` DTO Projection.
+- BT2 [Theo Java Persistence with Spring Data & Hibernate — Ch. 4 (Paging & Sorting)]: Kết nối trực tiếp `PageRequest.of(pageIndex, pageSize, Sort.by(...))` với control `Pagination` của JavaFX để nạp `Page<EmployeeRowDTO>`.
+
+**Đầu ra cần đạt:** Tầng Repository gọn nhẹ với Spring Data JPA
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 13/05/2027 (2h)
+
+**Mã buổi:** `M5-W19-D4` · **Chủ đề:** Quản lý giao dịch khai báo với `@Transactional` (Propagation, Rollback Rules, `readOnly = true`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Spring Start Here — Ch. 13 (Using Transactions in Spring Apps: @Transactional, Rollback Behavior, Propagation)
+- 2. Java Persistence with Spring Data and Hibernate — Ch. 11 (Transactions & Read-Only Optimization)
+
+**Liên kết chính thức:**
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Spring Start Here — Ch. 13 & Java Persistence — Ch. 11]: Áp dụng `@Transactional(readOnly = true)` cho các hàm truy vấn đọc trên Service để Hibernate tắt Dirty Checking và tối ưu kết nối.
+- BT2 [Theo Spring Start Here — Ch. 13 (@Transactional & Rollback)]: Cài đặt quy trình Chốt bảng lương tháng trong `@Transactional(rollbackFor = Exception.class)` và viết test chứng minh tự động rollback toàn bộ khi gặp lỗi ở nhân viên cuối.
+
+**Đầu ra cần đạt:** Tầng Service quản trị Transaction chuẩn Spring
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 14/05/2027 (2h)
+
+**Mã buổi:** `M5-W19-D5` · **Chủ đề:** Tối ưu Hiệu năng Hibernate: JDBC Batch Insert/Update (`batch_size`) & Caching cơ bản
+
+**Sách &amp; mục cụ thể:**
+- 1. High-Performance Java Persistence — Part II: Ch. 13 (Batching: hibernate.jdbc.batch_size, order_inserts, order_updates) & Ch. 15 (Caching: First-Level vs Second-Level Cache)
+
+**Liên kết chính thức:**
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo High-Performance Java Persistence — Ch. 13 (Batching)]: Cấu hình `hibernate.jdbc.batch_size=50`, `hibernate.order_inserts=true`, `hibernate.order_updates=true` và đo thời gian chèn 2.000 bản ghi chấm công cùng lúc so với trước khi bật batching.
+- BT2 [Theo High-Performance Java Persistence — Ch. 15 (Caching)]: Phân biệt First-Level Cache (Session) với Second-Level Cache; cấu hình cache đọc-chủ-yếu cho dữ liệu danh mục ít thay đổi (`SalaryGrade`, `Department`).
+
+**Đầu ra cần đạt:** Cấu hình Batching & Cache tăng tốc ghi/đọc rõ rệt
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 15/05/2027 (2h)
+
+**Mã buổi:** `M5-W19-D6` · **Chủ đề:** Ôn tập Tuần 19: JavaFX + Spring Boot + Data JPA + Hoàn thành 5 bài thực hành Tuần 19
+
+**Sách &amp; mục cụ thể:**
+- 1. Spring Start Here — Ch. 2–5, 13 (Spring Context & Transactions)
+- 2. Java Persistence with Spring Data and Hibernate — Ch. 4, 14 (Spring Data JPA)
+
+**Liên kết chính thức:**
+  - [Spring Start Here](https://www.manning.com/books/spring-start-here)
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [Flyway Official Documentation (Redgate)](https://documentation.red-gate.com/fd)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Spring Start Here — Ch. 12–13 & Flyway Docs]: Tích hợp Spring Boot Auto-Configuration cho Flyway (`spring.flyway.enabled=true`) và HikariCP trong `application.yml` của dự án Nhân sự.
+- BT2 [Tổng hợp Tuần 19]: Hoàn thành 5 bài tập thực hành Tuần 19 (Sheet `Bai_Tap_Tuan_120`: W19-BT1..BT5).
+
+**Đầu ra cần đạt:** Boilerplate JavaFX + Spring Boot + JPA + Flyway + 5/5 BT Tuần W19
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W19-BT1` | Kiến trúc & Tối ưu | Trung bình | Khởi tạo ứng dụng kết hợp JavaFX + Spring Boot (`WebApplicationType.NONE`) nạp toàn bộ Controller qua `SpringContext::getBean`. | Ứng dụng khởi động mượt, tắt cửa sổ là Spring Context đóng sạch |
+| `W19-BT2` | Database / SQL | Trung bình | Viết 4 `JpaRepository` kết hợp Derived Queries, `@Query` JPQL và `Pageable` đổ trực tiếp vào `Pagination` của JavaFX. | Phân trang và sắp xếp hoạt động chuẩn ở tầng DB |
+| `W19-BT3` | Database / SQL | Trung bình | Áp dụng `@Transactional(readOnly = true)` cho truy vấn đọc và `@Transactional` cho nghiệp vụ tính lương đa bảng. | Kiểm chứng rollback sạch khi gặp ngoại lệ giữa chừng |
+| `W19-BT4` | Kiến trúc & Tối ưu | Khá | Cấu hình Hibernate JDBC Batching (`batch_size=50`) và đo tốc độ chèn 2.000 bản ghi chấm công trước và sau khi bật Batching. | Xác nhận trong log các lệnh INSERT đã được gộp theo lô |
+| `W19-BT5` | Kiến trúc & Tối ưu | Khá | Cấu hình Spring Cache (Caffeine) đệm dữ liệu danh mục ít thay đổi (Phòng ban, Chức vụ) kèm `@CacheEvict` khi cập nhật. | Gọi lần 2 không phát sinh câu lệnh SQL xuống DB |

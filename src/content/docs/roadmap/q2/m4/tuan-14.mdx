@@ -1,0 +1,176 @@
+---
+title: "Tuần 14 — JavaFX Concurrent API (Task, Service) & Tối ưu Trải nghiệm Mượt mà"
+description: "Quý 2 • Tháng 4 (05/04/2027 – 10/04/2027)"
+sidebar:
+  label: "Tuần 14"
+  order: 14
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 4" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 05/04/2027 – 10/04/2027
+
+  **Trọng tâm Database:** Import/Export dữ liệu hàng chục nghìn dòng có báo cáo tiến độ thực
+
+  **Trọng tâm Java GUI:** javafx.concurrent.Task, Service, ScheduledService, ProgressBar, Debouncing tìm kiếm
+
+  **Đầu ra:** Xây dựng các tác vụ nền có thanh tiến độ, hủy được và giao diện phản hồi tức thì
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Learn JavaFX 17 — Ch. 17 (Concurrency in JavaFX: Task, Service, ScheduledService, Progress, Cancellation, onFailed) & Ch. 19 (PauseTransition)
+- 2. Filthy Rich Clients — Ch. 2 (Rendering Pipeline) & Ch. 12–14 (UI Performance & Caching)
+- 3. Java Concurrency in Practice — Ch. 7 (7.3: UncaughtExceptionHandler)
+- 4. Mastering JavaFX 10 — Ch. 7 (Rendering Performance)
+
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [Filthy Rich Clients](https://books.google.com/books?id=FRbVIYAimp0C)
+- [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+- [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Learn JavaFX 17 — Ch. 17]: Xây dựng `ImportProductsTask extends Task<Integer>` nhập 10.000 dòng CSV cập nhật `ProgressBar`/`Label` theo tiến độ thực (có nút Hủy + rollback) và `ProductSearchService extends Service` hỗ trợ `.restart()`.
+- BT2 [Filthy Rich Clients Ch. 12–14 & Learn JavaFX 17 Ch. 17, 19]: Cài đặt Debouncing 300ms (`PauseTransition`), `LoadingOverlay` bind `runningProperty()`, tối ưu tái sử dụng Node trong `TableCell.updateItem()` và đăng ký `UncaughtExceptionHandler` tập trung.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 05/04/2027 (2h)
+
+**Mã buổi:** `M4-W14-D1` · **Chủ đề:** Làm chủ `javafx.concurrent.Task`: `updateProgress()`, `updateMessage()`, `updateValue()`
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 17 (Understanding Concurrency in JavaFX: Worker Interface, Task Class, updateProgress, updateMessage, updateValue & Canceling a Task)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 17 (Task Class)]: Xây dựng `ImportProductsTask extends Task<Integer>` đọc file CSV 10.000 dòng và Batch Insert vào DB, gọi `updateProgress(i, total)` và `updateMessage(...)` bind trực tiếp vào `ProgressBar` và `Label`.
+- BT2 [Theo Learn JavaFX 17 — Ch. 17 (Canceling a Task)]: Gắn nút Hủy gọi `task.cancel()`, kiểm tra `isCancelled()` trong vòng lặp đọc file để dừng an toàn, rollback giao dịch dở dang và cập nhật trạng thái `onCancelled`.
+
+**Đầu ra cần đạt:** Hộp thoại Import 10.000 dòng có ProgressBar + Hủy
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 06/04/2027 (2h)
+
+**Mã buổi:** `M4-W14-D2` · **Chủ đề:** Tái sử dụng tác vụ nền với `javafx.concurrent.Service` & `ScheduledService`
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 17 (Understanding Concurrency in JavaFX: The Service Class, Restarting a Service & The ScheduledService Class)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 17 (The Service Class)]: Viết `ProductSearchService extends Service<List<Product>>` có thể gọi `.restart()` mỗi khi người dùng thay đổi bộ lọc tìm kiếm (tự hủy lượt chạy cũ chưa xong).
+- BT2 [Theo Learn JavaFX 17 — Ch. 17 (The ScheduledService Class)]: Viết `InventorySyncService extends ScheduledService<Integer>` tự động kiểm tra biến động tồn kho mỗi 15 giây (`setPeriod`), cấu hình `setRestartOnFailure(true)` và `setBackoffStrategy` khi rớt mạng.
+
+**Đầu ra cần đạt:** Service tái sử dụng & Tự động đồng bộ nền
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 07/04/2027 (2h)
+
+**Mã buổi:** `M4-W14-D3` · **Chủ đề:** Kỹ thuật Debouncing (Chống spam DB khi gõ phím) & Loading Overlay (Spinner che màn hình)
+
+**Sách &amp; mục cụ thể:**
+- 1. Filthy Rich Clients — Ch. 2 (Swing/UI Rendering Pipeline) & Ch. 12 (Timing Framework & Animations)
+- 2. Learn JavaFX 17 — Ch. 17 (Concurrency in JavaFX) & Ch. 19 (Animations: PauseTransition)
+
+**Liên kết chính thức:**
+  - [Filthy Rich Clients](https://books.google.com/books?id=FRbVIYAimp0C)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 17, 19]: Cài đặt kỹ thuật Debouncing bằng `PauseTransition(Duration.millis(300))` trì hoãn gọi `ProductSearchService.restart()` cho đến khi người dùng ngừng gõ 300ms để tránh spam DB.
+- BT2 [Theo Learn JavaFX 17 — Ch. 17 & Filthy Rich Clients — Ch. 12]: Tạo component `LoadingOverlay` (`StackPane` nền bán trong suốt + `ProgressIndicator`) bind `visibleProperty()` trực tiếp với `service.runningProperty()`.
+
+**Đầu ra cần đạt:** Tìm kiếm có Debounce + Overlay Loading mượt mà
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 08/04/2027 (2h)
+
+**Mã buổi:** `M4-W14-D4` · **Chủ đề:** Tối ưu Hiệu năng Vẽ Giao diện (UI Rendering) & Tránh VirtualFlow Lag trên TableView lớn
+
+**Sách &amp; mục cụ thể:**
+- 1. Filthy Rich Clients — Ch. 12–14 (Performance Tuning, Image Caching & Smooth Rendering)
+- 2. Mastering JavaFX 10 — Ch. 7 (Animations, Effects & Rendering Performance)
+
+**Liên kết chính thức:**
+  - [Filthy Rich Clients](https://books.google.com/books?id=FRbVIYAimp0C)
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Filthy Rich Clients — Ch. 12–14 & Mastering JavaFX 10 — Ch. 7]: Benchmark tốc độ cuộn `TableView` với 5.000 dòng có Custom Cell; tối ưu bằng cách khởi tạo Node một lần trong Constructor của `TableCell` và chỉ cập nhật thuộc tính trong `updateItem()`.
+- BT2 [Theo Filthy Rich Clients — Ch. 13–14 (Caching)]: Xây dựng bộ đệm ảnh thu nhỏ (`LinkedHashMap` LRU hoặc `SoftReference`) để không giải mã lại `BLOB` nhiều lần khi cuộn bảng sản phẩm.
+
+**Đầu ra cần đạt:** TableView cuộn 60fps không giật lag
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 09/04/2027 (2h)
+
+**Mã buổi:** `M4-W14-D5` · **Chủ đề:** Xử lý Ngoại lệ Tập trung trên Background Thread & Global UncaughtExceptionHandler
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Concurrency in Practice — Ch. 7 (7.3: Handling Abnormal Thread Termination / UncaughtExceptionHandler)
+- 2. Learn JavaFX 17 — Ch. 17 (Handling Task Exceptions: onFailed & getException())
+
+**Liên kết chính thức:**
+  - [Java Concurrency in Practice](https://www.informit.com/store/java-concurrency-in-practice-9780132799898)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 17 (onFailed)]: Xây dựng lớp tiện ích `AsyncTaskRunner` chuẩn hóa chạy `Task` (tự bật `LoadingOverlay`, bắt `onFailed` ghi log SLF4J/Logback và hiển thị `Alert` chi tiết lỗi).
+- BT2 [Theo Java Concurrency in Practice — Ch. 7 (7.3: UncaughtExceptionHandler)]: Đăng ký `Thread.setDefaultUncaughtExceptionHandler(...)` toàn cục cho cả Background Thread lẫn JavaFX Application Thread để không bị nuốt ngoại lệ ngầm.
+
+**Đầu ra cần đạt:** Utility `AsyncTaskRunner` dùng chung toàn dự án
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 10/04/2027 (2h)
+
+**Mã buổi:** `M4-W14-D6` · **Chủ đề:** Ôn tập Tuần 14: JavaFX Concurrency + Hoàn thành 5 bài thực hành Tuần 14
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 17 (Concurrency in JavaFX Review)
+- 2. Filthy Rich Clients — Ch. 12–14 (UI Responsiveness)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Filthy Rich Clients](https://books.google.com/books?id=FRbVIYAimp0C)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 17]: Tích hợp `AsyncTaskRunner` và `LoadingOverlay` vào chức năng Export 20.000 bản ghi ra file CSV có `ProgressBar` và nút Hủy mà vẫn cuộn/tương tác màn hình mượt mà.
+- BT2 [Tổng hợp Tuần 14]: Hoàn thành 5 bài tập thực hành Tuần 14 (Sheet `Bai_Tap_Tuan_120`: W14-BT1..BT5).
+
+**Đầu ra cần đạt:** Module Export/Import bất đồng bộ + 5/5 BT Tuần W14
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W14-BT1` | Java GUI | Trung bình | Viết `Task<Integer>` đọc file CSV 10.000 dòng, cập nhật `ProgressBar` phần trăm thật và dòng trạng thái (`Đang nhập dòng 4500/10000`). | Thanh tiến độ chạy mượt, giao diện không bị đơ |
+| `W14-BT2` | Java GUI | Khá | Tạo lớp `SearchService extends Service<List<Product>>` hỗ trợ hủy kết quả tìm kiếm cũ nếu người dùng gõ từ khóa mới ngay lập tức. | Không bị lỗi kết quả cũ ghi đè kết quả mới (Out-of-order response) |
+| `W14-BT3` | Java GUI | Trung bình | Cài đặt kỹ thuật Debouncing 300ms bằng `PauseTransition` cho ô tìm kiếm giúp giảm 80% số truy vấn thừa gửi xuống DB. | Gõ liên tục 10 ký tự chỉ bắn đúng 1 câu SQL sau khi dừng tay |
+| `W14-BT4` | Java GUI | Trung bình | Thiết kế Overlay Spinner (`LoadingPane`) tự động hiện khi tác vụ nền đang chạy và tự ẩn khi hoàn tất hoặc lỗi. | Bind trực tiếp vào `visibleProperty()` của Task/Service |
+| `W14-BT5` | Kiến trúc & Tối ưu | Khá | Tối ưu Custom `TableCell` hiển thị ảnh thu nhỏ bằng cách cache `Image` trong `LinkedHashMap` (LRU Cache) tránh lag khi cuộn. | Cuộn mượt qua 2.000 dòng có ảnh mà RAM không tăng vọt |

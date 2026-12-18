@@ -1,0 +1,174 @@
+---
+title: "Tuần 06 — JDBC Transaction, Stored Procedure & Thiết kế tầng DAO/Repository"
+description: "Quý 1 • Tháng 2 (08/02/2027 – 13/02/2027)"
+sidebar:
+  label: "Tuần 06"
+  order: 6
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 2" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 08/02/2027 – 13/02/2027
+
+  **Trọng tâm Database:** ACID Transaction (commit/rollback/Savepoint), Isolation Level, CallableStatement
+
+  **Trọng tâm Java GUI:** Tách biệt hoàn toàn mã SQL khỏi tầng Swing UI thông qua Service & DAO
+
+  **Đầu ra:** Hoàn thiện kiến trúc phân tầng UI -&gt; Service -&gt; DAO -&gt; DB có Transaction an toàn
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Core Java, Vol. II, 13th Ed. — Ch. 5 (5.5: CallableStatement / Stored Procedures, 5.9: Transactions, Savepoints & Isolation Levels)
+- 2. Head First Design Patterns, 2nd Ed. — Ch. 4 (Factory Pattern) & Ch. 5 (Singleton Pattern)
+- 3. SQL Pocket Guide, 4th Ed. — Ch. 7 (Functions)
+
+- [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+- [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+- [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Core Java Vol. II — Ch. 5.5, 5.9]: Cài đặt nghiệp vụ Mượn/Trả sách an toàn ACID (`setAutoCommit(false)`, `commit`, `rollback`, `Savepoint`, Isolation Levels) kết hợp gọi Stored Procedure tính tiền phạt qua `CallableStatement`.
+- BT2 [Head First Design Patterns Ch. 4–5 & Core Java Vol. II Ch. 5.9]: Thiết kế `GenericDao<T, ID>`, `DaoFactory` và `TransactionManager` truyền chung 1 `Connection` qua nhiều DAO trong `LibraryService`, đảm bảo tầng UI không import `java.sql.*`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 08/02/2027 (2h)
+
+**Mã buổi:** `M2-W06-D1` · **Chủ đề:** Giao dịch (Transaction) trong JDBC: `setAutoCommit(false)`, `commit()`, `rollback()`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.9: Transactions — Programming Transactions with JDBC: setAutoCommit, commit, rollback)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.9: Transactions)]: Cài đặt nghiệp vụ Mượn sách gồm 2 lệnh (`INSERT INTO loans` và `UPDATE books SET available_qty = available_qty - 1`) trong cùng 1 JDBC Transaction (`conn.setAutoCommit(false)` -&gt; `commit()`).
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.9)]: Giả lập ngoại lệ ở bước thứ 2 (hết tồn kho/lỗi ràng buộc) và kiểm chứng khối `catch` gọi `conn.rollback()` khôi phục nguyên vẹn cả 2 bảng, trả lại `autoCommit(true)` trong `finally`.
+
+**Đầu ra cần đạt:** Nghiệp vụ Mượn/Trả sách an toàn Transaction
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 09/02/2027 (2h)
+
+**Mã buổi:** `M2-W06-D2` · **Chủ đề:** Savepoints & Transaction Isolation Levels (`READ COMMITTED`, `REPEATABLE READ`, `SERIALIZABLE`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.9: Transactions — Savepoints, Isolation Levels: READ_COMMITTED, REPEATABLE_READ, SERIALIZABLE)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.9: Savepoints)]: Xây dựng chức năng nhập lô 5 phiếu sách sử dụng `Savepoint sp = conn.setSavepoint()`; khi dòng thứ 3 vi phạm dữ liệu thì `conn.rollback(sp)` chỉ hủy dòng 3, vẫn `commit()` 4 dòng hợp lệ.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.9: Isolation Levels)]: Mở 2 `Connection` song song thử nghiệm các mức `setTransactionIsolation(...)` (`READ_COMMITTED` vs `REPEATABLE_READ`) để quan sát hiện tượng Non-Repeatable Read trên bảng `books`.
+
+**Đầu ra cần đạt:** Demo Savepoint & So sánh Isolation Levels
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 10/02/2027 (2h)
+
+**Mã buổi:** `M2-W06-D3` · **Chủ đề:** Gọi Stored Procedure & Function từ Java bằng `CallableStatement`
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.5: Query Execution — Calling Stored Procedures / CallableStatement)
+- 2. SQL Pocket Guide, 4th Ed. — Ch. 7 (Operators and Functions)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 (5.5) & SQL Pocket Guide — Ch. 7]: Viết 1 Stored Procedure/Function trong PostgreSQL/MySQL (`calc_overdue_fine`) nhận `loan_id` và ngày trả thực tế, trả về số tiền phạt quá hạn.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.5: CallableStatement)]: Gọi thủ tục trên từ Java bằng `CallableStatement` (`prepareCall`, `registerOutParameter`, `setLong`, `execute`) và hiển thị số tiền phạt lên hộp thoại Swing.
+
+**Đầu ra cần đạt:** Tích hợp thành công Stored Procedure vào Java
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 11/02/2027 (2h)
+
+**Mã buổi:** `M2-W06-D4` · **Chủ đề:** Áp dụng DAO (Data Access Object) Pattern & Generic DAO Interface
+
+**Sách &amp; mục cụ thể:**
+- 1. Head First Design Patterns, 2nd Ed. — Ch. 4 (Baking with OO Goodness: The Factory Pattern — Simple Factory & Factory Method)
+- 2. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.4–5.5: Structuring JDBC Code)
+
+**Liên kết chính thức:**
+  - [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Head First Design Patterns — Ch. 4 & Core Java Vol. II — Ch. 5]: Thiết kế interface `GenericDao<T, ID>` cùng các lớp cài đặt `BookDaoJdbc`, `MemberDaoJdbc`, `LoanDaoJdbc` đóng gói toàn bộ mã SQL.
+- BT2 [Theo Head First Design Patterns — Ch. 4 (Factory Pattern)]: Tạo lớp `DaoFactory` khởi tạo và cấp phát DAO theo cấu hình, đảm bảo toàn bộ tầng Swing UI tuyệt đối không import `java.sql.*`.
+
+**Đầu ra cần đạt:** Tầng DAO sạch, tái sử dụng cao
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 12/02/2027 (2h)
+
+**Mã buổi:** `M2-W06-D5` · **Chủ đề:** Thiết kế Tầng Service & Quản lý Transaction xuyên suốt nhiều DAO (Unit of Work cơ bản)
+
+**Sách &amp; mục cụ thể:**
+- 1. Head First Design Patterns, 2nd Ed. — Ch. 5 (One-of-a-Kind Objects: The Singleton Pattern — Thread-Safe Singleton)
+- 2. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.9: Transactions across Multiple Operations)
+
+**Liên kết chính thức:**
+  - [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Head First Design Patterns — Ch. 5 & Core Java Vol. II — Ch. 5 (5.9)]: Xây dựng `TransactionManager` (áp dụng Singleton an toàn luồng) quản lý vòng đời 1 `Connection` dùng chung truyền xuống nhiều DAO qua lambda callback `executeInTransaction(...)`.
+- BT2 [Theo Core Java Vol. II — Ch. 5 (5.9)]: Cài đặt `LibraryService.borrowBooks(memberId, bookIds)` phối hợp `BookDao`, `MemberDao` và `LoanDao` trong 1 giao dịch duy nhất.
+
+**Đầu ra cần đạt:** Kiến trúc 3 tầng: Swing UI -&gt; Service -&gt; DAO
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 13/02/2027 (2h)
+
+**Mã buổi:** `M2-W06-D6` · **Chủ đề:** Ôn tập Tuần 6: Transaction & DAO/Service + Hoàn thành 5 bài thực hành Tuần 6
+
+**Sách &amp; mục cụ thể:**
+- 1. Core Java, Volume II: Advanced Features, 13th Ed. — Ch. 5 (5.9: Transactions & Resource Cleanup)
+- 2. Head First Design Patterns, 2nd Ed. — Ch. 4–5 (Factory & Singleton Review)
+
+**Liên kết chính thức:**
+  - [Core Java, Vol. II, 13th Ed.](https://www.informit.com/store/core-java-volume-ii-advanced-features-9780135462478)
+  - [Head First Design Patterns, 2nd Ed.](https://www.oreilly.com/library/view/head-first-design/9781492077992/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Core Java Vol. II — Ch. 5 & Head First Design Patterns — Ch. 4–5]: Kiểm toán toàn bộ tầng DAO/Service đảm bảo mọi `ResultSet`/`PreparedStatement`/`Connection` đều đóng trong `try-with-resources` (Zero leak) khi chạy 100 giao dịch liên tiếp.
+- BT2 [Tổng hợp Tuần 6]: Hoàn thành 5 bài tập thực hành Tuần 6 (Sheet `Bai_Tap_Tuan_120`: W06-BT1..BT5).
+
+**Đầu ra cần đạt:** Tầng Backend JDBC vững chắc + 5/5 BT Tuần W06
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W06-BT1` | Database / SQL | Trung bình | Cài đặt nghiệp vụ Chuyển khoản giữa 2 tài khoản bằng JDBC Transaction, đảm bảo nếu tài khoản nhận lỗi thì hoàn tiền tài khoản gửi. | Tổng số dư 2 tài khoản luôn bảo toàn trong mọi tình huống |
+| `W06-BT2` | Database / SQL | Khá | Viết demo sử dụng `Savepoint` khi xử lý đơn hàng gồm 5 mặt hàng: 1 mặt hàng lỗi chỉ hủy dòng đó, 4 dòng kia vẫn commit. | 4 dòng hợp lệ được lưu, dòng lỗi được rollback đúng |
+| `W06-BT3` | Database / SQL | Trung bình | Tạo 1 Stored Function/Procedure thống kê tổng chi tiêu của khách hàng và gọi từ Java qua `CallableStatement`. | Nhận đúng giá trị trả về kiểu `BigDecimal` |
+| `W06-BT4` | Kiến trúc & Tối ưu | Trung bình | Thiết kế `GenericDao<T, ID>` và cài đặt cụ thể cho 2 bảng có quan hệ 1-N, không để rò rỉ đối tượng `java.sql.*` lên tầng UI. | Tầng UI chỉ làm việc với Model/DTO và Service |
+| `W06-BT5` | Kiến trúc & Tối ưu | Khá | Xây dựng lớp `TransactionManager` dùng chung 1 `Connection` cho 2 DAO khác nhau trong cùng một lời gọi Service. | Rollback thành công trên cả 2 bảng khi DAO thứ 2 ném lỗi |

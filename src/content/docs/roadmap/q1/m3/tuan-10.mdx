@@ -1,0 +1,181 @@
+---
+title: "Tuần 10 — FXML, Scene Builder & Thiết kế Giao diện Hiện đại với JavaFX CSS"
+description: "Quý 1 • Tháng 3 (08/03/2027 – 13/03/2027)"
+sidebar:
+  label: "Tuần 10"
+  order: 10
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 1" variant="note" /> 
+<Badge text="Tháng 3" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 08/03/2027 – 13/03/2027
+
+  **Trọng tâm Database:** Thiết kế lược đồ CSDL cho Ứng dụng Tài chính Cá nhân (Tài khoản, Danh mục, Giao dịch, Ngân sách)
+
+  **Trọng tâm Java GUI:** FXML, @FXML Controller, Scene Builder, Custom FXML Component, JavaFX CSS & Theme Switcher
+
+  **Đầu ra:** Thiết kế giao diện tách biệt 100% logic bằng FXML + CSS hỗ trợ Light/Dark mode
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Learn JavaFX 17 — Ch. 9 (Styling Nodes with CSS, Looked-up Colors) & Ch. 16 (FXML, fx:root, ControllerFactory)
+- 2. Mastering JavaFX 10 — Ch. 3 (JavaFX CSS) & Ch. 4 (Reusable Components & SVGPath)
+- 3. JavaFX 9 by Example, 3rd Ed. — Ch. 5 (FXML & Scene Builder)
+- 4. Beginning Database Design Solutions, 2nd Ed. (Ch. 5–8) & SQL Pocket Guide (Ch. 8)
+
+- [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+- [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+- [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+- [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+- [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Learn JavaFX 17 Ch. 16 & Mastering JavaFX 10 Ch. 4]: Thiết kế 4 màn hình bằng Scene Builder (`.fxml`), tạo Custom Reusable Component `StatCard` dùng `<fx:root>` và cấu hình `FXMLLoader.setControllerFactory(...)` để tiêm `Service`/`DAO`.
+- BT2 [Learn JavaFX 17 Ch. 9 & Mastering JavaFX 10 Ch. 3]: Tạo 2 tệp `light-theme.css` và `dark-theme.css` dùng biến màu `.root` chuyển đổi Light/Dark Mode tức thì kèm icon vector `SVGPath`, kết nối lược đồ DB Tài chính 3NF.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 08/03/2027 (2h)
+
+**Mã buổi:** `M3-W10-D1` · **Chủ đề:** Tách biệt Giao diện với FXML, `FXMLLoader`, `@FXML` & Sử dụng Scene Builder
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 16 (Understanding FXML: Loading FXML Documents, fx:controller, @FXML Injection, initialize())
+- 2. JavaFX 9 by Example, 3rd Ed. — Ch. 5 (FXML and Scene Builder)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [JavaFX 9 by Example, 3rd Ed.](https://doi.org/10.1007/978-1-4842-1961-4)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 16 & JavaFX 9 by Example — Ch. 5]: Dùng Scene Builder dựng 2 tệp `main-layout.fxml` và `transaction-form.fxml`, khai báo `fx:id`, `fx:controller` và ánh xạ sự kiện `#onSaveClicked` vào lớp Controller.
+- BT2 [Theo Learn JavaFX 17 — Ch. 16 (FXMLLoader)]: Viết lớp `ViewNavigator` sử dụng `FXMLLoader` nạp động các màn hình FXML con vào vùng Center của `BorderPane` chính.
+
+**Đầu ra cần đạt:** Hệ thống điều hướng đa màn hình bằng FXML
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 09/03/2027 (2h)
+
+**Mã buổi:** `M3-W10-D2` · **Chủ đề:** Truyền dữ liệu giữa các FXML Controller & Tạo Custom Reusable FXML Components
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 16 (Custom Controls with fx:root & ControllerFactory)
+- 2. Mastering JavaFX 10 — Ch. 4 (FXML Architecture & Reusable Custom Components)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 16 (fx:root) & Mastering JavaFX 10 — Ch. 4]: Tạo Custom Reusable Component `StatCard extends VBox` kết hợp `stat-card.fxml` (`<fx:root type="javafx.scene.layout.VBox">`) để hiển thị 3 thẻ KPI (Tổng thu, Tổng chi, Số dư).
+- BT2 [Theo Learn JavaFX 17 — Ch. 16 (setControllerFactory)]: Cấu hình `loader.setControllerFactory(...)` để truyền trực tiếp các đối tượng `Service`/`DAO` vào Constructor của FXML Controller thay vì dùng biến `static`.
+
+**Đầu ra cần đạt:** Custom Component tái sử dụng + ControllerFactory
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 10/03/2027 (2h)
+
+**Mã buổi:** `M3-W10-D3` · **Chủ đề:** JavaFX CSS Cốt lõi: Selectors, Pseudo-classes (`:hover`, `:focused`, `:selected`), Variables (`-fx-`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 9 (Styling Nodes with CSS: Selectors, Pseudo-Classes, Inheritance, Looked-up Colors)
+- 2. Mastering JavaFX 10 — Ch. 3 (JavaFX CSS & Priority/Cascading Rules)
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 9 & Mastering JavaFX 10 — Ch. 3]: Viết file `styles.css` tạo giao diện phẳng hiện đại (bo góc `-fx-background-radius`, đổ bóng `-fx-effect: dropshadow(...)`, hiệu ứng `:hover` / `:focused` cho Sidebar và nút bấm).
+- BT2 [Theo Learn JavaFX 17 — Ch. 9 (Pseudo-Classes & Style Classes)]: Tùy biến CSS cho hàng bảng `.table-row-cell:selected`, thanh cuộn `.scroll-bar` và gắn/gỡ động class `.input-error` khi nhập sai.
+
+**Đầu ra cần đạt:** File `styles.css` hoàn chỉnh, thẩm mỹ cao
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 11/03/2027 (2h)
+
+**Mã buổi:** `M3-W10-D4` · **Chủ đề:** Chuyển đổi giao diện Sáng/Tối (Light/Dark Theme) động bằng CSS & Biểu tượng Vector (SVGPath/Ikonli)
+
+**Sách &amp; mục cụ thể:**
+- 1. Mastering JavaFX 10 — Ch. 3–4 (CSS Looked-Up Color Variables, Dynamic Stylesheet Switching & SVGPath)
+- 2. Learn JavaFX 17 — Ch. 9 (Looked-up Colors & Stylesheets)
+
+**Liên kết chính thức:**
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Mastering JavaFX 10 — Ch. 3 & Learn JavaFX 17 — Ch. 9]: Định nghĩa bộ biến màu trong `.root` ở 2 tệp `light-theme.css` và `dark-theme.css`, viết nút chuyển Light/Dark Mode tức thì bằng `scene.getStylesheets().setAll(...)`.
+- BT2 [Theo Mastering JavaFX 10 — Ch. 4]: Tích hợp biểu tượng vector sắc nét (`SVGPath` hoặc thư viện Ikonli) cho toàn bộ thanh menu và nút thao tác để icon tự đổi màu theo theme.
+
+**Đầu ra cần đạt:** Tính năng đổi Light/Dark Mode + Icon Vector
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 12/03/2027 (2h)
+
+**Mã buổi:** `M3-W10-D5` · **Chủ đề:** Thiết kế CSDL Tài chính Cá nhân (Ví/Tài khoản, Danh mục Thu/Chi, Giao dịch, Hạn mức Ngân sách)
+
+**Sách &amp; mục cụ thể:**
+- 1. Beginning Database Design Solutions, 2nd Ed. — Ch. 5–8 (Normalization 3NF & Physical Schema Design)
+- 2. SQL Pocket Guide, 4th Ed. — Ch. 8 (GROUP BY, SUM, CASE WHEN for Financial Reporting)
+
+**Liên kết chính thức:**
+  - [Beginning Database Design Solutions, 2nd Ed.](https://www.wiley.com/en-us/shop/general-introductory-computer-science/beginning-database-design-solutions-understanding-and-implementing-database-design-concepts-for-the-cloud-and-beyond-2nd-edition-p-9781394155729)
+  - [SQL Pocket Guide, 4th Ed.](https://www.oreilly.com/library/view/sql-pocket-guide/9781492090397/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Beginning DB Design Solutions — Ch. 5–8]: Thiết kế lược đồ CSDL 3NF cho App Tài chính Cá nhân (`wallets`, `categories`, `transactions`, `budgets`) và viết script `finance_schema.sql`; cài đặt giao dịch chuyển tiền giữa 2 ví bằng JDBC Transaction.
+- BT2 [Theo SQL Pocket Guide — Ch. 8]: Viết truy vấn SQL thống kê tổng Thu/Chi theo từng tháng và tính tỷ lệ % đã chi so với hạn mức `budgets` của từng danh mục.
+
+**Đầu ra cần đạt:** Schema DB Tài chính + Bộ SQL báo cáo
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 13/03/2027 (2h)
+
+**Mã buổi:** `M3-W10-D6` · **Chủ đề:** Ôn tập Tuần 10: FXML/CSS + Hoàn thành 5 bài thực hành Tuần 10
+
+**Sách &amp; mục cụ thể:**
+- 1. Learn JavaFX 17 — Ch. 9 (CSS) & Ch. 16 (FXML)
+- 2. Mastering JavaFX 10 — Ch. 3–4
+
+**Liên kết chính thức:**
+  - [Learn JavaFX 17](https://doi.org/10.1007/978-1-4842-7848-2)
+  - [Mastering JavaFX 10](https://www.oreilly.com/library/view/mastering-javafx-10/9781788293822/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Learn JavaFX 17 — Ch. 9, 16 & Mastering JavaFX 10 — Ch. 3–4]: Hoàn thiện bộ khung 4 màn hình FXML (Dashboard, Giao dịch, Ví tiền, Ngân sách) có thanh chuyển đổi Light/Dark Mode hoạt động mượt.
+- BT2 [Tổng hợp Tuần 10]: Hoàn thành 5 bài tập thực hành Tuần 10 (Sheet `Bai_Tap_Tuan_120`: W10-BT1..BT5).
+
+**Đầu ra cần đạt:** Khung UI 4 màn hình FXML/CSS + 5/5 BT Tuần W10
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W10-BT1` | Java GUI | Cơ bản | Thiết kế màn hình quản lý bằng Scene Builder (FXML) và viết `SceneManager` nạp động các màn hình con vào vùng Center. | Chuyển tab nhanh chóng, code Controller gọn gàng |
+| `W10-BT2` | Java GUI | Trung bình | Xây dựng Custom FXML Component (`fx:root`) cho thẻ thống kê KPI có các thuộc tính tùy chỉnh (Tiêu đề, Giá trị, Màu sắc). | Nhúng và tái sử dụng được ở ít nhất 3 vị trí khác nhau |
+| `W10-BT3` | Java GUI | Trung bình | Tạo bộ file CSS riêng cho Light Theme và Dark Theme sử dụng looked-up colors (`-fx-primary`, `-fx-bg`) và nút chuyển đổi tức thì. | Đổi màu toàn bộ app mượt mà không cần mở lại cửa sổ |
+| `W10-BT4` | Kiến trúc & Tối ưu | Khá | Viết `ControllerFactory` cho `FXMLLoader` để truyền các đối tượng Service qua Constructor của FXML Controller. | Không dùng biến `static` để truyền Service vào Controller |
+| `W10-BT5` | Database / SQL | Trung bình | Thiết kế hoàn chỉnh script DDL + câu truy vấn báo cáo dòng tiền theo tháng cho dự án Quản lý Tài chính Cá nhân. | Hỗ trợ đa ví tiền và giao dịch chuyển tiền nội bộ |

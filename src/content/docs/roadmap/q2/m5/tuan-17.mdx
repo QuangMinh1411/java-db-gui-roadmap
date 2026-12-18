@@ -1,0 +1,172 @@
+---
+title: "Tuần 17 — Jakarta Persistence (JPA) & Hibernate ORM Cốt lõi"
+description: "Quý 2 • Tháng 5 (26/04/2027 – 01/05/2027)"
+sidebar:
+  label: "Tuần 17"
+  order: 17
+tableOfContents:
+  minHeadingLevel: 2
+  maxHeadingLevel: 3
+---
+
+import { Badge, Card, LinkButton } from '@astrojs/starlight/components';
+
+<Badge text="Quý 2" variant="note" /> 
+<Badge text="Tháng 5" variant="tip" /> 
+<Badge text="12 giờ KH" variant="caution" />
+
+<Card title="Mốc đầu ra tuần" icon="approve-check">
+  **Thời gian:** 26/04/2027 – 01/05/2027
+
+  **Trọng tâm Database:** ORM, Entity Mapping, EntityManager, Persistence Context, Entity Lifecycle, JPQL
+
+  **Trọng tâm Java GUI:** Kết nối JavaFX ViewModel với tầng JPA/Hibernate thay cho SQL thủ công
+
+  **Đầu ra:** Ánh xạ thành thạo Entity sang bảng DB và thao tác CRUD bằng JPA/Hibernate
+</Card>
+
+<LinkButton href="../../../../tracker/" variant="secondary" icon="open-book">Cập nhật tiến độ tuần này trong Tracker</LinkButton>
+
+## Tài liệu tham khảo trọng tâm tuần
+
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 1–2 (ORM Bootstrapping), Ch. 4–5 (Entities, SEQUENCE, @Embeddable, @Enumerated), Ch. 10 (Entity Lifecycle & Dirty Checking), Ch. 11 (@Version), Ch. 13 (@MappedSuperclass, Soft Delete), Ch. 15 (JPQL)
+- 2. High-Performance Java Persistence — Part II: Ch. 8–9 (Identifiers), Ch. 12 (Flushing), Ch. 14 (DTO Projections)
+
+- [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+- [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+### 2 Bài tập trọng tâm tuần
+
+- BT1 [Java Persistence with Spring Data & Hibernate Ch. 4–5, 11, 13 & High-Performance Java Persistence Ch. 9]: Cấu hình Hibernate 6 + HikariCP, ánh xạ hệ thống Nhân sự dùng `GenerationType.SEQUENCE`, `@Embeddable Address`, `@MappedSuperclass` Auditing + `@Version` và Soft Delete.
+- BT2 [Java Persistence Ch. 10, 15 & High-Performance Java Persistence Ch. 12, 14]: Minh họa Automatic Dirty Checking vs `Detached` Entity từ Form JavaFX, và viết truy vấn JPQL dùng DTO Projection (`SELECT new ...`) đổ trực tiếp lên `TableView`.
+
+## Kế hoạch chi tiết 6 buổi học
+
+<div id="buoi-1" class="rt-anchor"></div>
+
+### Buổi 1: Thứ 2 — 26/04/2027 (2h)
+
+**Mã buổi:** `M5-W17-D1` · **Chủ đề:** Kiến trúc JPA/Hibernate, Cấu hình `persistence.xml` / Hibernate Bootstrapping với HikariCP
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 1 (Understanding Object/Relational Persistence) & Ch. 2 (Starting a Project: Hibernate & JPA Bootstrapping, persistence.xml)
+- 2. High-Performance Java Persistence — Part II: Ch. 8 (Why JPA and Hibernate?) & Ch. 2 (Integrating HikariCP)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 1–2 & High-Performance Java Persistence — Ch. 8]: Cấu hình Hibernate 6 + JPA kết nối PostgreSQL thông qua `HikariCP`, bật ghi log SQL và tham số bind chuẩn để kiểm soát mọi câu lệnh ORM sinh ra.
+- BT2 [Theo Java Persistence with Spring Data & Hibernate — Ch. 2]: Khởi tạo `EntityManagerFactory` dạng Singleton dùng chung vòng đời ứng dụng Desktop và đảm bảo gọi `emf.close()` trong `Application.stop()`.
+
+**Đầu ra cần đạt:** Cấu hình Hibernate + HikariCP chạy chuẩn
+
+<div id="buoi-2" class="rt-anchor"></div>
+
+### Buổi 2: Thứ 3 — 27/04/2027 (2h)
+
+**Mã buổi:** `M5-W17-D2` · **Chủ đề:** Entity Mapping: `@Entity`, `@Table`, `@Id`, Chiến lược sinh khóa (`SEQUENCE` vs `IDENTITY`), `@Column`, `@Enumerated`
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 4 (Working with Spring Data JPA / Entities) & Ch. 5 (Mapping Persistent Classes: @Entity, @Table, Identifier Strategies, @Embeddable, @Enumerated)
+- 2. High-Performance Java Persistence — Part II: Ch. 9 (Identifiers: SEQUENCE vs IDENTITY & Batching Impact)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 5 & High-Performance Java Persistence — Ch. 9]: Ánh xạ các Entity cho hệ thống Nhân sự (`Department`, `Employee`, `SalaryGrade`, `Attendance`) dùng `@GeneratedValue(strategy = GenerationType.SEQUENCE)` (giải thích lý do tránh `IDENTITY` khi cần JDBC Batching).
+- BT2 [Theo Java Persistence with Spring Data & Hibernate — Ch. 5]: Ánh xạ lớp giá trị `@Embeddable Address` vào `Employee` và dùng `@Enumerated(EnumType.STRING)` cho trạng thái nhân viên để tránh hỏng dữ liệu khi thêm giá trị Enum mới.
+
+**Đầu ra cần đạt:** Bộ Entity Nhân sự ánh xạ chuẩn JPA
+
+<div id="buoi-3" class="rt-anchor"></div>
+
+### Buổi 3: Thứ 4 — 28/04/2027 (2h)
+
+**Mã buổi:** `M5-W17-D3` · **Chủ đề:** Vòng đời Entity (Transient, Managed, Detached, Removed) & Persistence Context (Dirty Checking)
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 10 (Managing Data: The Persistence Lifecycle — Transient, Persistent/Managed, Detached, Removed; Persistence Context & Dirty Checking)
+- 2. High-Performance Java Persistence — Part II: Ch. 12 (Flushing & Dirty Checking)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 10 & High-Performance Java Persistence — Ch. 12]: Viết test minh họa cơ chế Automatic Dirty Checking — chỉ cần gọi `employee.setSalary(...)` trên Managed Entity trong Transaction là Hibernate tự sinh `UPDATE` khi flush mà không cần gọi `merge()`.
+- BT2 [Theo Java Persistence with Spring Data & Hibernate — Ch. 10 (Working with Detached State)]: Xử lý chuẩn vòng đời `Detached` Entity khi nạp nhân viên lên Form JavaFX, người dùng chỉnh sửa rồi bấm Lưu (đồng bộ qua `merge()` hoặc nạp lại Managed Entity cập nhật từng trường).
+
+**Đầu ra cần đạt:** Nắm chắc 4 trạng thái vòng đời Entity
+
+<div id="buoi-4" class="rt-anchor"></div>
+
+### Buổi 4: Thứ 5 — 29/04/2027 (2h)
+
+**Mã buổi:** `M5-W17-D4` · **Chủ đề:** Truy vấn hướng đối tượng với **JPQL** & **DTO Projection** (`SELECT new ...`)
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 15 (Querying with JPQL: Parameters, Paging, Projection)
+- 2. High-Performance Java Persistence — Part II: Ch. 14 (Fetching: DTO Projections vs Entity Fetching)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+  - [High-Performance Java Persistence](https://vladmihalcea.com/books/high-performance-java-persistence/)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 15 (JPQL)]: Viết 5 câu truy vấn JPQL có tham số đặt tên (`:deptId`, `:keyword`, `:minSalary`) kết hợp phân trang (`setFirstResult()`, `setMaxResults()`).
+- BT2 [Theo High-Performance Java Persistence — Ch. 14 (DTO Projections)]: Dùng JPQL Constructor Expression (`SELECT new com.app.dto.EmployeeRowDTO(...)`) tải đúng các cột cần thiết cho `TableView` JavaFX (không đưa vào Persistence Context giúp giảm RAM và tăng tốc).
+
+**Đầu ra cần đạt:** Truy vấn JPQL + DTO Projection cho TableView
+
+<div id="buoi-5" class="rt-anchor"></div>
+
+### Buổi 5: Thứ 6 — 30/04/2027 (2h)
+
+**Mã buổi:** `M5-W17-D5` · **Chủ đề:** Auditing (`@PrePersist`, `@PreUpdate`), Optimistic Locking với `@Version` & Soft Delete
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 11 (Transactions and Concurrency: Versioning / @Version, Optimistic Locking) & Ch. 13 (Filtering Data / @MappedSuperclass, Callbacks @PrePersist/@PreUpdate)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 11, 13]: Tạo lớp cha `@MappedSuperclass BaseAuditEntity` có `@PrePersist` / `@PreUpdate` tự cập nhật `createdAt`/`updatedAt` và cột `@Version` cho Optimistic Locking.
+- BT2 [Theo Java Persistence with Spring Data & Hibernate — Ch. 13 (Filtering Data)]: Áp dụng `@SQLDelete` và `@SQLRestriction("deleted = false")` của Hibernate 6 để cài đặt Xóa mềm (Soft Delete) cho nhân viên nghỉ việc.
+
+**Đầu ra cần đạt:** Base Entity hỗ trợ Audit, Version & Soft Delete
+
+<div id="buoi-6" class="rt-anchor"></div>
+
+### Buổi 6: Cuối tuần (T7-CN) — 01/05/2027 (2h)
+
+**Mã buổi:** `M5-W17-D6` · **Chủ đề:** Ôn tập Tuần 17: JPA Core & Lifecycle + Hoàn thành 5 bài thực hành Tuần 17
+
+**Sách &amp; mục cụ thể:**
+- 1. Java Persistence with Spring Data and Hibernate — Ch. 2, 5, 10–11, 15 (JPA Core Review)
+
+**Liên kết chính thức:**
+  - [Java Persistence with Spring Data and Hibernate](https://www.manning.com/books/java-persistence-with-spring-data-and-hibernate)
+
+**2 Bài tập áp dụng:**
+- BT1 [Theo Java Persistence with Spring Data & Hibernate — Ch. 5, 10, 15]: Dựng 1 màn hình JavaFX CRUD Nhân viên kết nối `EmployeeJpaRepository` sử dụng hoàn toàn JPA/JPQL/DTO Projection (không viết SQL tay).
+- BT2 [Tổng hợp Tuần 17]: Hoàn thành 5 bài tập thực hành Tuần 17 (Sheet `Bai_Tap_Tuan_120`: W17-BT1..BT5).
+
+**Đầu ra cần đạt:** Màn hình CRUD JavaFX + JPA + 5/5 BT Tuần W17
+
+
+<div id="bai-tap-tuan" class="rt-anchor"></div>
+
+## 5 Bài tập thực hành tuần
+
+| Mã BT | Mảng kiến thức | Độ khó | Nội dung | Tiêu chí đạt |
+| :--- | :--- | :--- | :--- | :--- |
+| `W17-BT1` | Database / SQL | Cơ bản | Cấu hình Hibernate 6 kết hợp HikariCP và bật logging hiển thị rõ cả câu SQL lẫn giá trị tham số truyền vào. | Nhìn thấy rõ câu lệnh SQL thật trong console/log |
+| `W17-BT2` | Database / SQL | Trung bình | Ánh xạ 4 Entity Nhân sự dùng `@SequenceGenerator`, `@Embeddable` và `@Enumerated(EnumType.STRING)` khớp với schema Flyway. | Bật `hibernate.hbm2ddl.auto=validate` vượt qua 100% không lỗi |
+| `W17-BT3` | Database / SQL | Trung bình | Viết 4 đoạn code minh họa 4 trạng thái vòng đời Entity (Transient, Managed, Detached, Removed) và cơ chế Dirty Checking. | Giải thích được khi nào Hibernate tự phát sinh `UPDATE` |
+| `W17-BT4` | Database / SQL | Trung bình | Viết 3 truy vấn JPQL sử dụng DTO Projection (`SELECT new ...`) và so sánh lượng cột tải về so với load cả Entity. | Chỉ SELECT đúng các cột cần hiển thị lên bảng |
+| `W17-BT5` | Database / SQL | Khá | Cài đặt `@MappedSuperclass` hỗ trợ tự động lưu `createdAt`/`updatedAt`, `@Version` và Soft Delete (`deleted = true`). | Lệnh xóa chỉ cập nhật cờ `deleted`, câu SELECT mặc định tự bỏ qua bản ghi đã xóa |
